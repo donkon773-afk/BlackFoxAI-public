@@ -1,0 +1,453 @@
+<title>Атлас нейросети</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="builder.css">
+<link rel="stylesheet" href="terms.css">
+<link rel="stylesheet" href="atlas2.css">
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="topbar">
+  <a class="brand" href="#map">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M2 11h28" stroke="var(--inf)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M2 21h28" stroke="var(--train)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M16 3v26" stroke="var(--ring)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="16" cy="11" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+      <circle cx="16" cy="21" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+    </svg>
+    <span>Атлас нейросети</span>
+  </a>
+  <p class="topbar-note">30 разделов и карта: от первого нейрона и истории ИИ до кластера GPU, от локального ПК до облачного API. Схемы, симуляции, конструктор, формулы, первоисточники. Продолжение: <a href="../neural/index.html" target="_blank" rel="noopener">Атлас кластера BlackFox ↗</a><!--ts-link--> · Модель Jev, которая отвечает в строгом формате: <a href="../typesafe/index.html" target="_blank" rel="noopener">Атлас TypeSafe ↗</a><!--/ts-link--></p>
+</header>
+
+<div class="shell">
+
+<nav class="rail" aria-label="Станции атласа">
+  <div class="rail-inner">
+    <div class="rail-group">
+      <p class="grp">Основы</p>
+      <ol>
+        <li><a href="#map" style="--c:var(--ink)"><span class="dot"></span><span class="n">00</span><span class="t">Карта метро</span></a></li>
+        <li><a href="#overview" style="--c:var(--base)"><span class="dot"></span><span class="n">01</span><span class="t">Общая картина</span></a></li>
+        <li><a href="#history" style="--c:var(--arch)"><span class="dot"></span><span class="n">02</span><span class="t">История ИИ</span></a></li>
+        <li><a href="#neuron" style="--c:var(--base)"><span class="dot"></span><span class="n">03</span><span class="t">Нейрон</span></a></li>
+        <li><a href="#network" style="--c:var(--base)"><span class="dot"></span><span class="n">04</span><span class="t">Как сеть учится</span></a></li>
+        <li><a href="#descent" style="--c:var(--base)"><span class="dot"></span><span class="n">05</span><span class="t">Градиентный спуск</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Архитектуры</p>
+      <ol>
+        <li><a href="#archmap" style="--c:var(--arch)"><span class="dot"></span><span class="n">06</span><span class="t">Карта архитектур</span></a></li>
+        <li><a href="#cnn" style="--c:var(--arch)"><span class="dot"></span><span class="n">07</span><span class="t">Свёрточные сети</span></a></li>
+        <li><a href="#rnn" style="--c:var(--arch)"><span class="dot"></span><span class="n">08</span><span class="t">Рекуррентные сети</span></a></li>
+        <li><a href="#generative" style="--c:var(--arch)"><span class="dot"></span><span class="n">09</span><span class="t">Генеративные модели</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Путь токена</p>
+      <ol>
+        <li><a href="#tokens" style="--c:var(--inf)"><span class="dot"></span><span class="n">10</span><span class="t">Токенизация</span></a></li>
+        <li><a href="#embed" style="--c:var(--inf)"><span class="dot"></span><span class="n">11</span><span class="t">Эмбеддинги</span></a></li>
+        <li><a href="#rope" style="--c:var(--inf)"><span class="dot"></span><span class="n">12</span><span class="t">Позиции и RoPE</span></a></li>
+        <li><a href="#attention" style="--c:var(--inf)"><span class="dot"></span><span class="n">13</span><span class="t">Attention</span></a></li>
+        <li><a href="#block" style="--c:var(--ring)"><span class="dot"></span><span class="n">14</span><span class="t">Transformer-блок</span></a></li>
+        <li><a href="#sampling" style="--c:var(--inf)"><span class="dot"></span><span class="n">15</span><span class="t">Выбор токена</span></a></li>
+        <li><a href="#generation" style="--c:var(--dec)"><span class="dot"></span><span class="n">16</span><span class="t">Prefill, decode, KV-cache</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Создание и обучение</p>
+      <ol>
+        <li><a href="#pipeline" style="--c:var(--pipe)"><span class="dot"></span><span class="n">17</span><span class="t">Путь из 12 этапов</span></a></li>
+        <li><a href="#training" style="--c:var(--train)"><span class="dot"></span><span class="n">18</span><span class="t">Как обучают LLM</span></a></li>
+        <li><a href="#finetune" style="--c:var(--train)"><span class="dot"></span><span class="n">19</span><span class="t">Дообучение</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Память и железо</p>
+      <ol>
+        <li><a href="#hardware" style="--c:var(--hw)"><span class="dot"></span><span class="n">20</span><span class="t">Память и железо</span></a></li>
+        <li><a href="#quant" style="--c:var(--mem)"><span class="dot"></span><span class="n">21</span><span class="t">Квантизация</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Работа с моделями</p>
+      <ol>
+        <li><a href="#local" style="--c:var(--srv)"><span class="dot"></span><span class="n">22</span><span class="t">Локальный запуск</span></a></li>
+        <li><a href="#cloud" style="--c:var(--srv)"><span class="dot"></span><span class="n">23</span><span class="t">Облако и API</span></a></li>
+        <li><a href="#prompting" style="--c:var(--srv)"><span class="dot"></span><span class="n">24</span><span class="t">Как говорить с моделью</span></a></li>
+        <li><a href="#ext" style="--c:var(--ext)"><span class="dot"></span><span class="n">25</span><span class="t">RAG, инструменты, агенты</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Мастерская</p>
+      <ol>
+        <li><a href="#builder" style="--c:var(--ink)"><span class="dot"></span><span class="n">26</span><span class="t">Конструктор</span></a></li>
+        <li><a href="#quiz" style="--c:var(--base)"><span class="dot"></span><span class="n">27</span><span class="t">Проверка понимания</span></a></li>
+      </ol>
+    </div>
+    <div class="rail-group">
+      <p class="grp">Справочник</p>
+      <ol>
+        <li><a href="#formulas" style="--c:var(--base)"><span class="dot"></span><span class="n">28</span><span class="t">Все формулы</span></a></li>
+        <li><a href="#sources" style="--c:var(--base)"><span class="dot"></span><span class="n">29</span><span class="t">Источники</span></a></li>
+        <li><a href="#glossary" style="--c:var(--base)"><span class="dot"></span><span class="n">30</span><span class="t">Глоссарий</span></a></li>
+      </ol>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============================ 00 КАРТА ============================ -->
+<section id="map" class="sec first">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--ink)"></span><span class="num">00</span> Карта метро · 7 линий · 89 станций</p>
+    <h1>Атлас нейросети</h1>
+    <p class="lead">Как языковая модель (вроде ChatGPT) превращает ваш вопрос в ответ, как её обучают, где хранятся её «знания» и на каком железе всё это работает — на вашем компьютере или в огромном облачном центре. Атлас можно читать с нуля: трудные слова подчёркнуты пунктиром, и если нажать на такое слово, появится объяснение. В конце каждого раздела все эти слова собраны в список.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Схема ниже нарисована как карта метро. Каждая цветная линия соответствует одной части системы: пути текста через модель, обучению, памяти, железу. Станции на линии — это шаги. Можно проехать маршрут по порядку, а можно сразу выйти на нужной станции.</p></div>
+  </div>
+
+  <div class="metro" id="metro">
+    <div class="metro-bar">
+      <div class="chips" id="metro-lines" aria-label="Показать или скрыть линии"></div>
+      <div class="row">
+        <button class="btn sm" id="m-xfer" type="button" aria-pressed="false">Все пересадки</button>
+        <button class="btn sm" id="m-trains" type="button" aria-pressed="true">Поезда</button>
+        <button class="btn sm" id="m-out" type="button" aria-label="Уменьшить">−</button>
+        <span class="mono small" id="m-zoom" aria-live="polite">100 %</span>
+        <button class="btn sm" id="m-in" type="button" aria-label="Увеличить">+</button>
+        <button class="btn sm" id="m-fit" type="button">Вписать</button>
+        <button class="btn sm" id="m-full" type="button">На весь экран</button>
+      </div>
+    </div>
+    <div class="metro-view" id="metro-view" tabindex="0" aria-label="Карта: перетаскивайте, чтобы двигать"></div>
+    <div class="metro-panel" id="metro-panel" aria-live="polite"></div>
+  </div>
+  <p class="note" style="margin-top:10px"><b>Как пользоваться картой.</b> Перетаскивайте её мышью или пальцем; Ctrl + колесо мыши меняет масштаб. Нажмите на станцию — под картой появится объяснение. Пунктирные дуги («пересадки») показывают, как данные переходят из одной части системы в другую. Поезд на синей линии везёт ваш текст и показывает, во что он превращается на каждой станции.</p>
+
+  <h3>Короткие ответы на частые вопросы</h3>
+  <div class="prose">
+    <details class="faq"><summary>Что такое attention?</summary>
+      <p>Механизм, который позволяет каждому токену «посмотреть» на все предыдущие токены и взять у них нужную информацию. Для каждой пары токенов считается оценка важности, оценки превращаются в веса через softmax, и токен получает взвешенную смесь чужих векторов. Подробно — в <a href="#attention">разделе 13</a>.</p></details>
+    <details class="faq"><summary>Почему использовать модель дешевле, чем обучать?</summary>
+      <p>Когда модель просто отвечает (это называется инференс), данные один раз проходят через неё от входа к выходу — примерно 2 арифметические операции на каждый параметр на каждое слово. При обучении нужно ещё пройти обратно, вычислить поправки и обновить все параметры — уже около 6 операций. И памяти нужно в несколько раз больше: кроме самих весов, приходится хранить поправки и служебные данные (≈ 16 байт на параметр против 2 байт при обычной работе). Главное же — обучение идёт на триллионах слов, а ответ содержит всего несколько сотен.</p></details>
+    <details class="faq"><summary>Почему KV-cache так важен для генерации?</summary>
+      <p>Чтобы написать каждое новое слово, модель должна оглянуться на все предыдущие. Без кэша ей пришлось бы каждый раз заново пересчитывать весь текст с самого начала, и работа росла бы очень быстро. KV-cache — это конспект: модель хранит уже посчитанные данные (ключи K и значения V) по каждому прочитанному слову и на каждом шаге дописывает в него только одну строку. Цена — память: у Llama-3-8B это 128 КБ на каждое слово контекста. См. <a href="#generation">раздел 16</a>.</p></details>
+    <details class="faq"><summary>Что такое квантизация?</summary>
+      <p>Хранение весов меньшим числом бит: не 16, а 8 или 4 бита на число. Модель становится в 2–4 раза меньше и генерирует быстрее (меньше байт нужно читать из памяти), а качество падает незначительно, если метод аккуратный. Так 8-миллиардная модель помещается в 12 ГБ видеокарты. См. <a href="#quant">раздел 21</a>.</p></details>
+    <details class="faq"><summary>Что такое LoRA и адаптеры?</summary>
+      <p>Способ дообучения, при котором исходные веса замораживаются, а обучаются только две маленькие матрицы на каждый слой. Их произведение даёт поправку к большой матрице. Обучаемых параметров становится в сотни и тысячи раз меньше, и дообучать можно на одной видеокарте.</p></details>
+    <details class="faq"><summary>Что такое перплексия и как вообще оценивают модели?</summary>
+      <p>Перплексия показывает, насколько модель растеряна: из скольких равновероятных вариантов она в среднем выбирает следующее слово (формула: e<sup>loss</sup>). Чем меньше, тем лучше модель знает язык. Но для практических умений смотрят на бенчмарки — наборы заданий, как экзамены: MMLU проверяет знания, GSM8K — школьные задачи по математике, HumanEval — умение писать код. Для перевода и пересказа есть автоматические оценки BLEU и ROUGE, а «насколько ответ нравится людям» проверяют слепыми попарными сравнениями, как на сайте LMArena.</p></details>
+    <details class="faq"><summary>Почему модель иногда уверенно ошибается («галлюцинирует»)?</summary>
+      <p>Модель выбирает правдоподобное продолжение текста, а не проверенный факт. Если в обучающих данных факт встречался редко, модель может сгенерировать похоже звучащую, но ложную версию. Помогают: поиск по источникам (RAG), просьба ссылаться на источники и разрешение отвечать «не знаю», низкая температура для фактических вопросов.</p></details>
+    <details class="faq"><summary>Модель запоминает мои разговоры?</summary>
+      <p>Сами веса во время разговора не меняются. Модель «помнит» только то, что лежит в текущем контексте. Функции «памяти» в чат-сервисах устроены как внешнее хранилище заметок, которые программа снова подкладывает в контекст. А вот что провайдер делает с логами запросов — вопрос его политики хранения данных, а не устройства нейросети.</p></details>
+    <details class="faq"><summary>Чем локальная модель отличается от облачной?</summary>
+      <p>Устройство то же: веса, токенизатор, Transformer. Разница в том, где лежат веса и кто платит за вычисления. Локально данные не покидают компьютер и нет оплаты за токены, но размер модели ограничен вашей памятью. В облаке доступны самые большие модели на кластерах GPU, но вы платите за токены и передаёте данные провайдеру. См. <a href="#local">22</a> и <a href="#cloud">23</a>.</p></details>
+  </div>
+</section>
+
+<!-- ============================ 01 ОБЩАЯ КАРТИНА ============================ -->
+<section id="overview" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">01</span> Основы</p>
+    <h2>Общая картина: что такое нейросеть и языковая модель</h2>
+    <p class="lead">Нейросеть — это большая математическая формула с миллиардами настраиваемых чисел. Языковая модель — такая формула, настроенная на одну задачу: по началу текста угадать, какой кусочек текста будет следующим.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Нейросеть можно сравнить с огромным пультом, на котором миллиарды регуляторов. Сам по себе пульт ничего не знает. Во время обучения много раз проверяют, что он выдаёт, и понемногу подкручивают регуляторы, пока результат не станет правильным.</p><p>Языковая модель — такой пульт, настроенный на одну игру: угадать следующее слово. Отвечая на вопрос, модель играет в неё снова и снова: угадывает слово, дописывает его и переходит к следующему.</p></div>
+  </div>
+  <div class="prose">
+    <p>На вход нейросети подаются числа, на выходе получаются числа. Внутри — <strong>параметры</strong> (их ещё называют весами): числа, от которых зависит, что функция делает. Сама по себе функция ничего не «знает». Знания появляются, когда параметры подобраны так, что функция хорошо предсказывает реальные данные. Процесс подбора называется <strong>обучением</strong>, а использование уже обученной функции — <strong>инференсом</strong>.</p>
+    <p><strong>Большая языковая модель</strong> (LLM, large language model) решает одну задачу: по тексту предсказать следующий <strong>токен</strong> (кусочек слова). Весь ответ получается повторением этого шага: предсказали токен, дописали его в конец, предсказали следующий. Такой способ генерации называется <strong>авторегрессией</strong>. Когда модель пишет длинное рассуждение, она делает это тем же механизмом: токен за токеном.</p>
+    <p>Открытые LLM (Llama, Qwen, Mistral, DeepSeek) построены на архитектуре <strong>Transformer</strong> в варианте <strong>decoder-only</strong> — это видно по их опубликованным конфигурациям. О закрытых моделях известно меньше: GPT-4 описан в <a href="https://arxiv.org/abs/2303.08774" target="_blank" rel="noopener">техническом отчёте</a> как модель «в стиле Transformer», предсказывающая следующий токен, без других подробностей; Gemini — как модели на основе декодеров Transformer (<a href="https://arxiv.org/abs/2312.11805" target="_blank" rel="noopener">отчёт Gemini</a>); архитектуру Claude Anthropic не публикует. Дальше в атласе — типичное устройство открытых моделей: стопка одинаковых блоков, где каждый блок состоит из <strong>attention</strong> (обмен информацией между токенами) и <strong>MLP</strong> (обработка каждого токена по отдельности). Архитектуру предложили исследователи Google в 2017 году в статье «Attention Is All You Need».</p>
+    <p>Внутри всё сводится к умножению больших матриц. Поэтому нейросети работают на видеокартах: GPU умеют выполнять триллионы умножений в секунду параллельно.</p>
+  </div>
+
+  <h3>Обозначения, которые встретятся везде</h3>
+  <div class="prose">
+    <p>Этот блок справочный: если формулы не нужны, его можно пропустить. Данные внутри модели — это тензоры, то есть таблицы чисел (иногда «стопки» таблиц). Чтобы коротко описывать их размеры, используют буквы:</p>
+    <dl class="sym">
+      <dt>B</dt><dd><strong>batch</strong> — сколько последовательностей обрабатывается одновременно (например, 8 запросов разных пользователей).</dd>
+      <dt>T</dt><dd><strong>tokens</strong> — длина последовательности в токенах (сколько токенов в контексте).</dd>
+      <dt>D</dt><dd><strong>hidden size</strong> (d<sub>model</sub>) — длина вектора, которым представлен один токен: 4096 у Llama-3-8B.</dd>
+      <dt>X ∈ ℝ<sup>B×T×D</sup></dt><dd>«X — тензор вещественных чисел формы B на T на D»: B таблиц по T строк и D столбцов. Каждая строка — вектор одного токена.</dd>
+      <dt>|V|</dt><dd>размер словаря токенов: 128 256 у Llama 3.</dd>
+      <dt>L или N</dt><dd>число слоёв (Transformer-блоков): 32 у 8B-модели, 80 у 70B, 126 у 405B.</dd>
+      <dt>h, n<sub>kv</sub>, d<sub>head</sub></dt><dd>число голов внимания для запросов, число голов для ключей/значений и размер одной головы (D = h · d<sub>head</sub>).</dd>
+      <dt>d<sub>ff</sub></dt><dd>ширина внутреннего слоя MLP (14 336 у Llama-3-8B, то есть 3,5 · D).</dd>
+      <dt>P или N</dt><dd>число параметров модели («8B» = 8 миллиардов).</dd>
+      <dt>θ, η</dt><dd>θ — все параметры модели вместе; η — скорость обучения (learning rate).</dd>
+    </dl>
+  </div>
+
+  <div class="viz" id="pl-viz">
+    <div class="viz-head">
+      <div><p class="viz-title">Живой конвейер: что происходит с текстом внутри модели</p>
+        <p class="viz-sub">Нажмите ▶ или выберите этап. Числа ID и векторов условные, формы тензоров — как у Llama-3-8B (D = 4096, |V| = 128 256, 32 слоя).</p></div>
+      <div class="row"><button class="btn pri sm" id="pl-play" type="button">▶ Пройти путь</button><button class="btn sm" id="pl-prev" type="button" aria-label="Предыдущий этап">←</button><button class="btn sm" id="pl-next" type="button" aria-label="Следующий этап">→</button></div>
+    </div>
+    <div class="pipe" id="pl-stages"></div>
+    <div class="pipe-detail"><div id="pl-vis"></div><div id="pl-text" class="prose small"></div></div>
+  </div>
+
+  <h3>Два режима одной модели</h3>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th></th><th>Инференс (генерация)</th><th>Обучение</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Что происходит с весами</strong></td><td>Только читаются, не меняются</td><td>Меняются на каждом шаге</td></tr>
+        <tr><td><strong>Проходы</strong></td><td>Прямой (forward)</td><td>Прямой + обратный (backward) + шаг оптимизатора</td></tr>
+        <tr><td><strong>Вычисления на токен</strong></td><td class="num">≈ 2 · P FLOP</td><td class="num">≈ 6 · P FLOP</td></tr>
+        <tr><td><strong>Память</strong></td><td>Веса + KV-cache + немного активаций</td><td>Веса + градиенты + состояния AdamW + активации (≈ 16 байт на параметр + активации)</td></tr>
+        <tr><td><strong>Масштаб</strong></td><td>Сотни–тысячи токенов на ответ</td><td>Триллионы токенов (Llama 3 — около 15 трлн)</td></tr>
+        <tr><td><strong>Где выполняется</strong></td><td>Ваш ПК, телефон, облачный сервер</td><td>Кластеры из тысяч GPU (Llama 3 405B — до 16 384 H100)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Семейство архитектур: не только Transformer</h3>
+  <p class="prose">LLM — самая заметная, но не единственная ветвь. Основные идеи, из которых выросли современные модели:</p>
+  <div class="cards">
+    <div class="card"><span class="tag">1958 → 1986</span><h4>Полносвязная сеть (MLP)</h4><p>Слои нейронов, каждый связан со всеми входами. Перцептрон Розенблатта (1958), обучение обратным распространением ошибки (Rumelhart, Hinton, Williams, 1986). Внутри каждого Transformer-блока тоже есть MLP.</p></div>
+    <div class="card"><span class="tag">1989 → 2012</span><h4>Свёрточные сети (CNN)</h4><p>Маленький фильтр скользит по изображению и ищет локальные узоры. LeNet (LeCun, 1989–1998), AlexNet (2012) запустил эпоху глубокого обучения. Основа компьютерного зрения до прихода ViT.</p></div>
+    <div class="card"><span class="tag">1997</span><h4>Рекуррентные сети (RNN, LSTM)</h4><p>Читают текст по одному слову, передавая «память» от шага к шагу. LSTM (Hochreiter, Schmidhuber, 1997) решила проблему забывания. Плохо распараллеливаются, поэтому уступили Transformer.</p></div>
+    <div class="card"><span class="tag">2017</span><h4>Transformer</h4><p>Внимание вместо рекуррентности: все токены обрабатываются параллельно, каждый может напрямую обратиться к любому другому. Основа GPT, BERT, ViT (картинки как патчи), Whisper (речь).</p></div>
+    <div class="card"><span class="tag">2020</span><h4>Диффузионные модели</h4><p>Учатся постепенно убирать шум из изображения (DDPM, Ho и др., 2020). На них работают Stable Diffusion, генераторы видео. Внутри часто тоже Transformer (DiT).</p></div>
+    <div class="card"><span class="tag">2017 → 2024</span><h4>Mixture of Experts (MoE)</h4><p>Вместо одного MLP — много «экспертов», и роутер для каждого токена выбирает 1–2 из них. Параметров много, а вычислений на токен мало. Mixtral, DeepSeek-V3, gpt-oss.</p></div>
+    <div class="card"><span class="tag">2023</span><h4>Модели пространства состояний (Mamba)</h4><p>Альтернатива attention с линейной, а не квадратичной стоимостью по длине текста (Gu, Dao, 2023). Используются и в гибридах вместе с attention.</p></div>
+  </div>
+
+  <div class="viz" id="compute-viz">
+    <div class="viz-head">
+      <div><p class="viz-title">Сколько вычислений ушло на обучение известных моделей (открытые данные)</p>
+        <p class="viz-sub">Логарифмическая шкала: каждая линия сетки — в 10 раз больше. Закрашенные точки — значения из статей авторов, полые — оценка по формуле C ≈ 6·N·D из опубликованных N (параметры) и D (токены).</p></div>
+    </div>
+    <canvas id="compute-chart" style="height:340px" aria-label="График роста вычислений на обучение моделей с 2017 по 2024 год"></canvas>
+    <div class="tbl-wrap">
+      <table class="tbl" id="compute-table">
+        <thead><tr><th>Модель</th><th>Год</th><th class="num">Параметры</th><th class="num">Токены обучения</th><th class="num">FLOP</th><th>Откуда число</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">За 7 лет вычисления на обучение одной модели выросли примерно в миллион раз. Систематические данные по сотням моделей собирает <a href="https://epoch.ai/data" target="_blank" rel="noopener">Epoch AI</a>, обзоры — <a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Stanford AI Index</a>.</p>
+  </div>
+
+  <div class="key" style="--c:var(--base)"><h4>Главное</h4><ul>
+    <li>Нейросеть — функция с параметрами; обучение подбирает параметры, инференс их использует.</li>
+    <li>LLM предсказывает следующий токен; длинный ответ — это повторение одного шага.</li>
+    <li>Открытые LLM — decoder-only Transformer: стопка блоков «attention + MLP».</li>
+    <li>Форма данных внутри: B × T × D. Почти все вычисления — умножение матриц.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., 2017</a> · <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Brown et al., 2020 (GPT-3)</a> · <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022 (Chinchilla)</a> · <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama Team, 2024 (Llama 3)</a> · <a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">DeepSeek-AI, 2024 (V3)</a> · <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Rumelhart et al., 1986</a> · <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Ho et al., 2020</a> · <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Gu &amp; Dao, 2023</a> · <a href="#sources">полный список</a></p>
+</section>
+
+<!-- ============================ 02 ИСТОРИЯ ============================ -->
+<section id="history" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--arch)"></span><span class="num">02</span> Основы · история</p>
+    <h2>История ИИ: от логического нейрона до современных моделей</h2>
+    <p class="lead">Нейросетям больше восьмидесяти лет. Идеи появлялись задолго до того, как для них нашлись данные и вычислительные мощности, поэтому история похожа не на прямую дорогу, а на несколько линий, которые то расходятся, то снова встречаются.</p>
+  <div class="plainbox" style="--plain-c:var(--arch)"><b>Простыми словами</b><p>Сначала учёные придумали искусственный нейрон. Потом много лет искали способ обучать сети из многих слоёв. Когда появились большие наборы данных и видеокарты, глубокие сети внезапно заработали.</p><p>Последний поворот случился в 2017 году: механизм внимания позволил обучать модели на огромных текстах. Из него выросли ChatGPT, Claude, Llama и другие языковые модели.</p></div>
+  </div>
+
+  <div class="viz" id="hist-viz" style="--c:var(--arch)">
+    <div class="viz-head"><div><p class="viz-title">Лента событий</p>
+      <p class="viz-sub">Каждая строка — семейство идей, каждая точка — публикация. Нажмите на точку, чтобы прочитать, что произошло, и открыть первоисточник. Стрелки на клавиатуре листают события по порядку.</p></div></div>
+    <div class="hist-bar">
+      <div class="chips" id="hist-eras" role="group" aria-label="Эпохи"></div>
+      <div class="chips" id="hist-fams" role="group" aria-label="Семейства идей"></div>
+      <div class="row"><button class="btn sm" id="hist-all" type="button">Показать все семейства</button><span class="small muted" id="hist-count" aria-live="polite"></span></div>
+    </div>
+    <div class="hist-view" id="hist-view" tabindex="0" aria-label="Лента событий: стрелки влево и вправо листают события"></div>
+    <div class="hist-detail" id="hist-detail" aria-live="polite"></div>
+    <div class="chips" id="hist-list" style="margin-top:12px" role="group" aria-label="События выбранной эпохи"></div>
+  </div>
+
+  <p class="honest"><b>Честная оговорка.</b> Лента не перечисляет всё. Мы выбрали работы, которые меняли направление развития, и сверили каждую дату, автора и число по первоисточнику. Год означает публикацию, а не единоличное изобретение: у многих идей были предшественники. Подробно события разобраны до 2025 года, а модели 2026 года выходят слишком часто и описаны авторами слишком неполно, чтобы честно выбрать главное. Дата актуальности — <span class="asof">31.10.2026</span>.</p>
+
+  <div class="prose">
+    <h3>Пять эпох в двух словах</h3>
+    <ul>
+      <li><strong>1943–1969. Первые идеи.</strong> Нейрон описали как логический переключатель, Розенблатт построил обучаемый перцептрон. Учить умели только один слой весов.</li>
+      <li><strong>1970–2005. Как учить многослойные сети.</strong> Появилось обратное распространение ошибки. Свёрточные сети начали читать рукописные цифры, рекуррентные — последовательности, LSTM научилась помнить долго.</li>
+      <li><strong>2006–2016. Глубокое обучение.</strong> Большие наборы размеченных данных (ImageNet) и видеокарты дали прорыв в распознавании изображений, затем в переводе и игре в го.</li>
+      <li><strong>2017–2021. Transformer и масштаб.</strong> Механизм внимания вытеснил рекуррентные сети. Модели стали предобучать на огромных текстах, и выяснилось, что качество растёт с размером предсказуемо.</li>
+      <li><strong>2022–2025. Ассистенты и рассуждение.</strong> Модели дообучили отвечать по инструкциям и по оценкам людей, появились сильные модели с открытыми весами, обучение с подкреплением научило модели рассуждать перед ответом.</li>
+    </ul>
+    <p>Закрытые модели (GPT-4, Claude, Gemini) в ленте описаны только по тому, что опубликовали их авторы. Устройство таких моделей нельзя достоверно восстановить по их ответам.</p>
+  </div>
+
+  <div class="key" style="--c:var(--arch)"><h4>Главное</h4><ul>
+    <li>Ключевые идеи нейросетей появились десятилетия назад; прорывы случились, когда к ним добавились данные и вычисления.</li>
+    <li>Обучение многих слоёв стало возможным благодаря обратному распространению ошибки и, позже, остаточным связям.</li>
+    <li>Почти все современные языковые модели — потомки Transformer 2017 года.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> у каждого события в ленте своя ссылка на первоисточник; полный список — в <a href="#sources">разделе «Источники»</a>.</p>
+</section>
+
+<!-- ============================ 02 НЕЙРОН ============================ -->
+<section id="neuron" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">03</span> Основы</p>
+    <h2>Нейрон: умножить, сложить, изогнуть</h2>
+    <p class="lead">Искусственный нейрон — крошечная формула. Из миллиардов таких формул, собранных в большие таблицы чисел (матрицы), и состоит языковая модель.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Нейрон похож на человека, который решает, идти ли гулять. Он учитывает несколько обстоятельств: погоду, усталость, компанию. У каждого обстоятельства свой вес: хорошая погода сильно склоняет к прогулке, усталость отговаривает. Человек мысленно складывает всё с учётом весов и идёт гулять, если сумма превышает порог.</p><p>Искусственный нейрон делает то же самое: умножает каждый вход на вес, складывает результаты и пропускает сумму через функцию активации. Веса подбираются при обучении.</p></div>
+  </div>
+  <div class="prose">
+    <p>Каждый вход <span class="fv">x<sub>i</sub></span> умножается на свой <strong>вес</strong> <span class="fv">w<sub>i</sub></span>. Вес говорит, насколько важен этот вход и с каким знаком: положительный вес усиливает сигнал, отрицательный подавляет. Произведения складываются, к сумме прибавляется <strong>смещение</strong> <span class="fv">b</span> (bias), которое сдвигает порог срабатывания. Получается число <span class="fv">z</span>. Затем <span class="fv">z</span> проходит через <strong>функцию активации</strong> <span class="fv">f</span>.</p>
+  </div>
+  <div class="f">y = f( w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + … + w<sub>n</sub>x<sub>n</sub> + b ) = f( <b>w</b>·<b>x</b> + b )<span class="c">взвешенная сумма, затем нелинейность</span></div>
+
+  <div class="viz" id="neuron-viz" style="--c:var(--base)">
+    <div class="viz-head"><div><p class="viz-title">Нейрон своими руками</p><p class="viz-sub">Толщина связи — величина веса, цвет — знак (синий плюс, красный минус). Справа — график выбранной активации и текущая точка на нём.</p></div></div>
+    <div class="ctrls" id="nr-ctrls"></div>
+    <div class="split-wide">
+      <div class="svg-scroll"><svg id="nr-svg" viewBox="0 0 640 300" style="width:100%;min-width:420px" role="img" aria-label="Схема нейрона с тремя входами"></svg></div>
+      <div><svg id="nr-plot" viewBox="0 0 320 230" style="width:100%" role="img" aria-label="График функции активации"></svg><p class="small" id="nr-actnote"></p></div>
+    </div>
+    <div class="f wrap" id="nr-formula"></div>
+  </div>
+
+  <div class="prose">
+    <h3>Зачем нужна нелинейность</h3>
+    <p>Без функции активации нейрон — просто взвешенная сумма. А сумма сумм — снова сумма: сколько слоёв ни ставь, вся сеть свелась бы к одной простой формуле и описывала бы только прямые линии и плоскости. Функция активации изгибает результат, и сеть из многих слоёв получает возможность описывать сколь угодно сложные зависимости — как из коротких прямых отрезков можно собрать любую кривую.</p>
+    <p>Теорема об универсальной аппроксимации (Cybenko, 1989; Hornik, 1989) утверждает: сеть даже с одним скрытым слоем и достаточным числом нейронов может сколь угодно точно приблизить любую непрерывную функцию. Но теорема не говорит, как найти нужные веса. Их находит обучение (разделы 04–05).</p>
+    <h3>Функции активации в современных моделях</h3>
+    <ul>
+      <li><strong>ReLU</strong>: <span class="m">max(0, z)</span> — пропускает положительное, обнуляет отрицательное. Простая и быстрая; стандарт компьютерного зрения 2010-х.</li>
+      <li><strong>GELU</strong>: <span class="m">z · Φ(z)</span>, где Φ — функция нормального распределения. Гладкая версия ReLU (Hendrycks, Gimpel, 2016). Использовалась в BERT и GPT-2.</li>
+      <li><strong>SiLU / Swish</strong>: <span class="m">z · σ(z)</span>. Входит в блок SwiGLU, который стоит в Llama, Mistral, Qwen и многих других LLM.</li>
+      <li><strong>Сигмоида</strong>: <span class="m">σ(z) = 1 / (1 + e<sup>−z</sup>)</span> — сжимает всё в диапазон (0, 1). Используется как вентиль и для вероятности в бинарной классификации.</li>
+      <li><strong>tanh</strong> — похожа на сигмоиду, но диапазон (−1, 1). Классика рекуррентных сетей.</li>
+    </ul>
+    <h3>От нейрона к слою и к матрице</h3>
+    <p>Слой — это много нейронов, которые получают одни и те же входы. Их веса удобно сложить в одну таблицу — матрицу <span class="fv">W</span>, и тогда весь слой считается одним действием, умножением матриц: <span class="m">Y = f(X·W + b)</span>. Если X — это T токенов по D чисел (T×D), а W — таблица D×D′, то на выходе получится T×D′. В Llama-3-8B самая большая матрица одного слоя — 4096 × 14 336, это 58,7 млн весов. Так что «нейрон» в большой модели — это просто один столбец такой таблицы. Видеокарты умеют перемножать огромные таблицы очень быстро, на специальных блоках Tensor Cores (операция GEMM), — поэтому нейросети и работают на них.</p>
+    <p class="muted small">Сходство с биологическим нейроном условное: живой нейрон — сложная электрохимическая система с импульсами во времени. Искусственный нейрон взял у него только идею «взвесить входы и сработать выше порога».</p>
+  </div>
+  <div class="key" style="--c:var(--base)"><h4>Главное</h4><ul>
+    <li>Нейрон: y = f(w·x + b). Веса и смещение — обучаемые параметры.</li>
+    <li>Без нелинейной активации глубина сети бесполезна.</li>
+    <li>Слой нейронов = умножение матриц; поэтому нейросети считают на GPU.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://doi.org/10.1007/BF02551274" target="_blank" rel="noopener">Cybenko, 1989</a> · <a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener">Hendrycks &amp; Gimpel, 2016 (GELU)</a> · <a href="https://arxiv.org/abs/1710.05941" target="_blank" rel="noopener">Ramachandran et al., 2017 (Swish)</a> · <a href="https://arxiv.org/abs/2002.05202" target="_blank" rel="noopener">Shazeer, 2020 (SwiGLU)</a></p>
+</section>
+
+<!-- ============================ 03 СЕТЬ УЧИТСЯ ============================ -->
+<section id="network" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">04</span> Основы</p>
+    <h2>Как сеть учится: прогноз, ошибка, поправка</h2>
+    <p class="lead">Обучение — это автоматический подбор весов. Сеть делает прогноз, мы измеряем ошибку, вычисляем, насколько каждый вес виноват в этой ошибке, и чуть-чуть сдвигаем все веса так, чтобы ошибка уменьшилась. И так тысячи раз.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Так учатся бросать мяч в корзину с закрытыми глазами. Вы бросаете (прогноз), друг говорит, насколько и в какую сторону вы промахнулись (ошибка), вы соображаете, как поправить руку (обратный проход), и бросаете чуть иначе (шаг обучения). После тысяч повторений мяч начинает попадать в корзину.</p></div>
+  </div>
+  <div class="prose">
+    <ol>
+      <li><strong>Прямой проход (forward pass).</strong> Данные проходят через слои, на выходе — прогноз.</li>
+      <li><strong>Функция потерь (loss).</strong> Одно число, которое говорит, насколько прогноз плох, — штрафные очки. Здесь это бинарная кросс-энтропия: <span class="m">L = −[y·ln p + (1−y)·ln(1−p)]</span>, где p — вероятность, которую сеть дала классу 1, а y — правильный ответ (0 или 1). Если сеть уверенно ошиблась, штраф огромный.</li>
+      <li><strong>Обратный проход (backpropagation).</strong> Для каждого веса вычисляется: «если чуть-чуть увеличить этот вес, ошибка вырастет или уменьшится, и насколько?» Это и есть производная. Считают её от выхода к входу, слой за слоем, по правилу производной сложной функции (chain rule) — отсюда название «обратное распространение ошибки» (Rumelhart, Hinton, Williams, 1986).</li>
+      <li><strong>Шаг оптимизатора.</strong> Каждый вес сдвигается против своей производной: <span class="m">w ← w − η · ∂L/∂w</span>, где η — скорость обучения.</li>
+    </ol>
+    <p>Ниже — настоящая маленькая нейросеть, которая учится прямо в браузере. Точки двух цветов — обучающие примеры. Фон показывает, какой класс сеть предсказывает в каждой точке плоскости, насыщенность цвета — уверенность. Граница между цветами — то, что сеть «поняла» о данных.</p>
+  </div>
+
+  <div class="viz" id="pg-viz" style="--c:var(--base)">
+    <div class="viz-head"><div><p class="viz-title">Нейросеть учится в реальном времени</p><p class="viz-sub">2 входа (координаты точки) → скрытые слои → 1 выход (вероятность синего класса). Обучение запускается, когда блок появляется на экране.</p></div>
+      <div class="row"><button class="btn pri sm" id="pg-run" type="button">⏸ Пауза</button><button class="btn sm" id="pg-step" type="button">Шаг</button><button class="btn sm" id="pg-reset" type="button">Новые веса</button></div></div>
+    <div class="ctrls">
+      <div class="ctrl"><span class="lbl">Данные</span><select id="pg-data"><option value="circle">Круг</option><option value="xor">XOR (четверти)</option><option value="spiral">Спираль</option></select></div>
+      <div class="ctrl"><label for="pg-layers">Скрытых слоёв <output id="pg-layers-o">2</output></label><input type="range" id="pg-layers" min="1" max="3" value="2"></div>
+      <div class="ctrl"><label for="pg-width">Нейронов в слое <output id="pg-width-o">6</output></label><input type="range" id="pg-width" min="2" max="8" value="6"></div>
+      <div class="ctrl"><span class="lbl">Активация</span><select id="pg-act"><option value="tanh">tanh</option><option value="relu">ReLU</option></select></div>
+      <div class="ctrl"><span class="lbl">Оптимизатор</span><select id="pg-opt"><option value="adam">Adam</option><option value="sgd">SGD</option></select></div>
+      <div class="ctrl"><label for="pg-lr">Скорость обучения η <output id="pg-lr-o">0,03</output></label><input type="range" id="pg-lr" min="-3" max="0" step="0.05" value="-1.52"></div>
+    </div>
+    <div class="split-wide">
+      <div><canvas id="pg-field" style="aspect-ratio:1;max-width:460px;margin-inline:auto;border-radius:10px" aria-label="Поле решений нейросети"></canvas></div>
+      <div style="display:grid;gap:14px">
+        <div class="stats"><div class="stat"><span>Эпоха</span><b id="pg-epoch">0</b></div><div class="stat"><span>Loss</span><b id="pg-loss">—</b></div><div class="stat"><span>Точность</span><b id="pg-acc">—</b></div><div class="stat"><span>Параметров</span><b id="pg-params">—</b></div></div>
+        <div><p class="note" style="margin:0 0 4px">Сеть: толщина связи ∝ |вес|, цвет — знак</p><canvas id="pg-net" style="height:190px" aria-label="Схема сети с весами"></canvas></div>
+        <div><p class="note" style="margin:0 0 4px">Кривая обучения (loss по эпохам)</p><canvas id="pg-curve" style="height:120px" aria-label="График функции потерь"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h3>Что попробовать</h3>
+    <ul>
+      <li><strong>Спираль с 1 слоем по 2 нейрона.</strong> Сеть не справится: не хватает ёмкости. Добавьте слоёв и нейронов, и граница закрутится.</li>
+      <li><strong>Скорость обучения на максимум.</strong> Loss начнёт скакать: шаги слишком большие, сеть перепрыгивает минимум.</li>
+      <li><strong>SGD против Adam.</strong> Adam подбирает размер шага для каждого веса отдельно и обычно сходится быстрее.</li>
+      <li><strong>ReLU против tanh.</strong> С ReLU граница становится ломаной: сеть собирает её из кусков прямых.</li>
+    </ul>
+    <p>Больше ручок — признаки, до шести слоёв, инициализация, батч, L2, dropout, расписание η, отложенная выборка, проверка градиентов и готовые сценарии («затухание градиента», «мёртвые ReLU», «переобучение») — в <a href="#builder">конструкторе, раздел 26</a>.</p>
+    <h3>Словарь обучения</h3>
+    <ul>
+      <li><strong>Эпоха</strong> — один полный проход по всем обучающим данным. LLM обычно видит большую часть данных всего один раз.</li>
+      <li><strong>Батч</strong> — порция примеров, по которой считается один шаг. Здесь — все 200 точек сразу; в LLM — миллионы токенов.</li>
+      <li><strong>Инициализация</strong> — стартовые случайные веса. Их масштаб подбирают по числу входов (Glorot, Bengio, 2010; He и др., 2015), иначе сигнал затухает или взрывается с глубиной.</li>
+      <li><strong>Переобучение</strong> — сеть запоминает обучающие примеры вместо общего правила: на обучающих данных ошибка падает, на новых растёт. Проверяют на отложенных данных (валидация).</li>
+      <li><strong>Обобщение</strong> — способность работать на примерах, которых сеть не видела. Ради него всё и затевается.</li>
+    </ul>
+  </div>
+  <div class="key" style="--c:var(--base)"><h4>Главное</h4><ul>
+    <li>Цикл обучения: forward → loss → backward → шаг оптимизатора.</li>
+    <li>Backpropagation вычисляет вклад каждого веса в ошибку за один обратный проход.</li>
+    <li>Ёмкость сети (слои, нейроны) и скорость обучения решают, найдёт ли она правило.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams, 1986</a> · <a href="https://proceedings.mlr.press/v9/glorot10a.html" target="_blank" rel="noopener">Glorot &amp; Bengio, 2010</a> · <a href="https://arxiv.org/abs/1502.01852" target="_blank" rel="noopener">He et al., 2015</a> · <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Kingma &amp; Ba, 2014 (Adam)</a></p>
+</section>
+
+<!-- ============================ 04 ГРАДИЕНТНЫЙ СПУСК ============================ -->
+<section id="descent" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">05</span> Основы</p>
+    <h2>Градиентный спуск: как найти дно в тумане</h2>
+    <p class="lead">Вы стоите в горах в густом тумане и хотите спуститься в долину. Видно только наклон под ногами. Разумная стратегия — шагать туда, где спуск круче. Это и есть градиентный спуск.</p>
+  </div>
+  <div class="prose">
+    <p><strong>Ландшафт потерь</strong> — это «рельеф местности», где высота — величина ошибки, а координаты — значения весов. У модели с двумя весами это обычная поверхность, как на карте ниже. У LLM с 8 млрд весов — «поверхность» в пространстве с 8 миллиардами измерений; представить её невозможно, но принцип тот же: ищем самую низкую точку.</p>
+    <p><strong>Градиент</strong> ∇L — вектор из производных по всем весам. Он указывает направление самого быстрого <em>роста</em> потерь, поэтому шаг делается в противоположную сторону. Длину шага задаёт <strong>скорость обучения η</strong>: слишком маленькая — спуск идёт бесконечно, слишком большая — алгоритм перепрыгивает долину и может «улететь».</p>
+    <p>Карта ниже — функция Розенброка, классический тест для оптимизаторов: минимум лежит на дне узкого изогнутого оврага. Простой градиентный спуск в таком овраге медленно ползёт по дну, зигзагами отражаясь от стенок. Три оптимизатора стартуют из одной точки.</p>
+  </div>
+  <div class="viz" id="gd-viz">
+    <div class="viz-head"><div><p class="viz-title">Три оптимизатора на одном ландшафте</p><p class="viz-sub">Чем насыщеннее цвет, тем ниже loss; тонкие линии — линии уровня. Минимум отмечен крестиком в точке (1; 1). Нажмите на карту, чтобы выбрать новую стартовую точку.</p></div>
+      <div class="row"><button class="btn pri sm" id="gd-run" type="button">▶ Запустить</button><button class="btn sm" id="gd-reset" type="button">Сброс</button></div></div>
+    <div class="ctrls">
+      <div class="ctrl" style="--c:var(--inf)"><label for="gd-lr">η для SGD и Momentum <output id="gd-lr-o">0,0020</output></label><input type="range" id="gd-lr" min="0.0005" max="0.012" step="0.0005" value="0.002"></div>
+      <div class="ctrl" style="--c:var(--hw)"><label for="gd-lra">η для Adam <output id="gd-lra-o">0,050</output></label><input type="range" id="gd-lra" min="0.005" max="0.25" step="0.005" value="0.05"></div>
+      <div class="ctrl"><span class="lbl">Шум мини-батчей</span><label class="check"><input type="checkbox" id="gd-noise"> добавить случайность в градиент</label></div>
+    </div>
+    <div class="split-wide">
+      <canvas id="gd-canvas" style="aspect-ratio:1.25;border-radius:10px;cursor:crosshair" aria-label="Карта ландшафта потерь с траекториями оптимизаторов"></canvas>
+      <div id="gd-legend" style="display:grid;gap:10px"></div>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>Три стратегии спуска</h3>
+  <div class="plainbox"><b>Простыми словами</b><p>Суть формул ниже можно передать словами. SGD просто шагает туда, куда ведёт наклон под ногами. Momentum катится как тяжёлый шар: разгоняется на длинном ровном спуске и меньше мечется из стороны в сторону. Adam подбирает свой размер шага для каждого регулятора: на крутых участках шагает осторожно, на пологих смелее. AdamW делает то же самое и вдобавок слегка притягивает все числа к нулю, чтобы они не разрастались.</p></div>
+  </div>
+  <div class="f">SGD:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;θ ← θ − η·g<span class="c">g = ∇L(θ) — градиент на текущем батче</span></div>
+  <div class="f">Momentum: v ← β·v + g;&nbsp; θ ← θ − η·v<span class="c">β ≈ 0,9: «инерция», шаги копят скорость вдоль оврага</span></div>
+  <div class="f">Adam:&nbsp;&nbsp;&nbsp;&nbsp;m ← β₁m + (1−β₁)g;&nbsp; v ← β₂v + (1−β₂)g²;&nbsp; θ ← θ − η·<span class="frac"><span>m̂</span><span>√v̂ + ε</span></span><span class="c">m̂, v̂ — поправка на старт: m/(1−β₁ᵗ), v/(1−β₂ᵗ)</span></div>
+  <div class="f">AdamW: θ ← θ − η·( <span class="frac"><span>m̂</span><span>√v̂ + ε</span></span> + λ·θ )<span class="c">λ — weight decay, «притягивает» веса к нулю отдельно от градиента</span></div>
+  <div class="prose">
+    <ul>
+      <li><strong>SGD</strong> (стохастический градиентный спуск) считает градиент не по всем данным, а по случайному мини-батчу. Градиент получается шумным, но шаги дешёвые; шум даже помогает выбираться из неудачных мест.</li>
+      <li><strong>Momentum</strong> (Поляк, 1964) добавляет инерцию: в овраге колебания поперёк гасятся, а движение вдоль дна накапливается.</li>
+      <li><strong>Adam</strong> (Kingma, Ba, 2014) хранит для каждого веса сглаженный градиент m и сглаженный квадрат градиента v. Деление на √v выравнивает шаги: веса с большими градиентами двигаются осторожнее, с маленькими — смелее.</li>
+      <li><strong>AdamW</strong> (Loshchilov, Hutter, 2017) — Adam с «развязанным» weight decay. Стандарт для обучения LLM. Например, в Llama 2: β₁ = 0,9, β₂ = 0,95, weight decay 0,1, ограничение нормы градиента 1,0, косинусное расписание η с разгоном 2000 шагов.</li>
+    </ul>
+    <p>Цена Adam — память: два дополнительных числа (m и v) на каждый параметр. Для модели на 70 млрд параметров это 560 ГБ только под состояния оптимизатора в FP32. Поэтому обучение требует в разы больше памяти, чем инференс (раздел 20).</p>
+  </div>
+  <div class="key" style="--c:var(--base)"><h4>Главное</h4><ul>
+    <li>Градиент показывает, куда loss растёт; шагаем в обратную сторону на η.</li>
+    <li>Скорость обучения — самый важный гиперпараметр: и слишком мало, и слишком много плохо.</li>
+    <li>LLM обучают AdamW с разгоном и затуханием скорости обучения.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Kingma &amp; Ba, 2014</a> · <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">Loshchilov &amp; Hutter, 2017</a> · <a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">Touvron et al., 2023 (Llama 2, гиперпараметры)</a> · <a href="https://doi.org/10.1016/0041-5553(64)90137-5" target="_blank" rel="noopener">Поляк, 1964 (метод тяжёлого шарика)</a></p>
+</section>

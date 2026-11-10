@@ -4,6 +4,41 @@ __pycache__/
 *.pyc
 *.log
 
-# локальная среда разработки
+# остатки других проектов в этой папке (браузерное расширение, aml-nam)
+toki/
+content/
+popup/
+/icons/
+generate_icons.ps1
+mock-target-server.js
+
+# сборка приложения
 .venv/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/node_modules/
+app/src-tauri/binaries/*.exe
+build/dist/
+build/work/
+dist/
+*.spec.bak
 tests/_tmpdata/
+
+# optional GUI backend and isolated test hub
+.venv-gui/
+data-gui-test/
+gui_backend.json
+
+# Local credentials and generated release/test files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.token
+*.bak
+.pytest*/
+.codex*/
+node_modules/
+translations-cache/

@@ -1,0 +1,17 @@
+/* Станции 09–12: результаты паттернов, зоны порогов. */
+.tsp-result { margin-top: 12px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sunken); }
+.tsp-result p { margin: 4px 0; }
+.tsp-small { font-size: 13px; color: var(--muted); }
+.tsp-src { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.tsp-warn { color: var(--bad); font-weight: 600; }
+.tsp-code { padding: 10px 14px; border-radius: 10px; background: var(--code-bg); overflow-x: auto; }
+.tsp-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+.tsp-table th, .tsp-table td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.tsp-table input[type="number"] { width: 5.5em; }
+.tsp-zones { position: relative; display: flex; height: 30px; margin: 4px 0 10px; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule-strong); }
+.tsp-zones i { display: flex; align-items: center; justify-content: center; overflow: hidden; font-style: normal; font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.tsp-zones .z-h { background: color-mix(in srgb, var(--bad) 28%, var(--surface)); }
+.tsp-zones .z-c { background: color-mix(in srgb, var(--warn) 30%, var(--surface)); }
+.tsp-zones .z-a { background: color-mix(in srgb, var(--good) 30%, var(--surface)); }
+.tsp-zones b { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--ink); }
+@media (max-width: 760px) { .tsp-table { display: block; overflow-x: auto; } }

@@ -61,7 +61,7 @@ const Connect = {
           ${addrRows ? `<div class="small muted" style="margin:12px 0 4px">Другие адреса</div><div style="display:flex;flex-direction:column;gap:5px">${addrRows}</div>` : ""}
           <div class="small muted" style="margin:12px 0 4px">Условия подключения</div>
           <div style="display:flex;flex-direction:column;gap:4px">${reqs.map(r => `<div class="sec-item ${r.ok ? "good" : "bad"}"><span>${r.ok ? "✅" : "⚠️"}</span><span>${r.t}</span></div>`).join("")}</div>
-          <div class="small muted" style="margin-top:10px;line-height:1.5">Чтобы устройство увидело платформу: на нём установлен Tailscale и выполнен вход в эту же сеть (ваша учётная запись — или чужое устройство добавлено через <b>Share</b> в <a href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener">админке Tailscale</a>). Пароли задаются в Настройки → 🔒 Безопасность.</div>
+          <div class="small muted" style="margin-top:10px;line-height:1.5">Чтобы устройство увидело платформу: на нём установлен Tailscale и выполнен вход в эту же сеть (ваша учётная запись — или чужое устройство добавлено через <b>Share</b> в <a href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener">админке Tailscale</a>). Пароли задаются в Админ → Настройки хаба → 🔒 Безопасность.</div>
         </div>
 
         <div>
@@ -85,6 +85,7 @@ const Connect = {
         <div class="mono" style="font-size:34px;font-weight:800;letter-spacing:4px;color:var(--info);margin:6px 0 10px">${esc(r.code)}</div>
         <div style="display:inline-block;padding:10px;background:#fff;border-radius:12px">${this.qr(r.link, 200)}</div>
         <div class="small muted" style="margin-top:10px;line-height:1.5">На новой машине: установить приложение BlackFox → мастер первого запуска → «Рабочая станция» → выбрать этот хаб (<span class="mono">${esc(r.hub)}</span>) → ввести код.<br>Код действует <b>${r.expires_in_min} мин</b> и гаснет после использования. Узел появится в Настройки → Узлы выключенным — укажите LLM-сервер и включите.</div>
+        ${r.shield ? `<div class="tel-hint" style="margin-top:10px;text-align:left">🧬 <b>Отпечаток ЦС контура</b> — сообщите его вместе с кодом <b>не через Tailscale</b> (голосом, лично, другим мессенджером). Приложение сверит его и не подключится к подменённому хабу:<div class="mono" style="font-size:16px;font-weight:700;margin-top:4px">${esc(r.shield.pin_short)}</div><span class="small muted">полный отпечаток уже внутри QR-кода и ссылки</span></div>` : ""}
         <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" onclick="Connect.copy('${esc(r.code)}',this)">📋 Код</button><button class="btn sm" onclick="Connect.copy('${esc(r.link)}',this)">📋 Ссылка blackfox://</button></div>
       </div>`);
   },

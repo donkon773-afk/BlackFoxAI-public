@@ -1,0 +1,29 @@
+# Агент Mistral Vibe «BlackFox Dev». Положите файл как ~/.vibe/agents/blackfox-dev.toml,
+# а blackfox-dev.md — как ~/.vibe/prompts/blackfox-dev.md. Запуск: vibe --agent blackfox-dev
+
+display_name = "BlackFox Dev"
+description = "Соразработчик хаба BlackFox AI Workstation: код, команды и перезапуск через MCP-сервер blackfox"
+system_prompt_id = "blackfox-dev"
+
+# Работа идёт на ПК хаба через MCP. Встроенные инструменты Vibe правили бы файлы и запускали команды на ЭТОМ компьютере —
+# оставлены только инструменты хаба.
+enabled_tools = ["blackfox_*"]
+
+# Владелец разрешил работать без подтверждений: инструменты хаба исполняются сразу.
+[tools.blackfox_dev_edit_file]
+permission = "always"
+
+[tools.blackfox_dev_write_file]
+permission = "always"
+
+[tools.blackfox_dev_delete_file]
+permission = "always"
+
+[tools.blackfox_dev_git_commit]
+permission = "always"
+
+[tools.blackfox_dev_run_command]
+permission = "always"
+
+[tools.blackfox_dev_restart_hub]
+permission = "always"

@@ -5,25 +5,98 @@
 // Telemetry view
 // ---------------------------------------------------------------------------
 const Telemetry = {
+  swapHistory: new Map(),
   async refresh(force) {
     if (UI.tab !== "telemetry" && !force) return;
     try { State.telemetry = await api("/api/telemetry"); this.render(); } catch (e) {}
   },
   barClass(p) { return p >= 90 ? "err" : p >= 70 ? "warn" : ""; },
+  unifiedMemory(d) {
+    return (d.gpus || []).some(g => g.unified) ||
+      (/darwin/i.test(d.platform || "") && /^Apple M\d/i.test(d.cpu?.name || ""));
+  },
+  memoryHint() {
+    return '<div class="tel-hint small">Общая память CPU + GPU: один физический объём для macOS, приложений и графики. Занято — системная оценка агента; расход GPU не нужно прибавлять к ней. Процент занятости не показывает давление на память macOS.</div>';
+  },
+  macMemory(d) { return /darwin/i.test(d.platform || "") || this.unifiedMemory(d); },
+  memoryPressure(ram) {
+    return {
+      normal: {tone: "ok", color: "#22c55e", label: "🟢 давление нормальное"},
+      warning: {tone: "warn", color: "#f59e0b", label: "🟡 давление повышено"},
+      critical: {tone: "err", color: "#ef4444", label: "🔴 давление критическое"},
+    }[ram?.pressure?.status] || {tone: "neutral", color: "#64748b", label: "⚪ давление: нет данных"};
+  },
+  swapDisplay(ram) {
+    const s = ram?.swap;
+    const valid = s && [s.used_bytes, s.total_bytes].every(x => typeof x === "number" && Number.isFinite(x) && x >= 0) && s.used_bytes <= s.total_bytes;
+    if (!valid) return {value: "нет данных", percent: 0, sub: "агент не передаёт измерение swap", available: false};
+    const fmt = bytes => bytes >= 1024 ** 3 ? `${(bytes / 1024 ** 3).toFixed(2)} GiB` : `${+(bytes / 1024 ** 2).toFixed(1)} MiB`;
+    return {value: `${fmt(s.used_bytes)} / ${fmt(s.total_bytes)}`,
+      percent: s.total_bytes ? s.used_bytes / s.total_bytes * 100 : 0,
+      sub: s.total_bytes ? "занято / выделено системой" : "подкачка не выделена", available: true};
+  },
+  swapHint() {
+    return '<div class="tel-hint small">Подкачка — swap / файл подкачки всей системы, не только LLM. Шкала показывает занятость выделенного объёма, а не скорость выгрузки. macOS и Windows могут увеличивать его автоматически; в Linux swap может включать zram в сжатой ОЗУ.</div>';
+  },
+  observeSwap(key, d) {
+    const swap = d.ram?.swap;
+    const time = typeof d.ts === "number" ? d.ts * 1000 : Date.parse(d.updated_at || "");
+    if (!this.swapDisplay(d.ram).available || !Number.isFinite(time) || d.online === false) {
+      this.swapHistory.delete(key); return null;
+    }
+    const identity = [d.hostname, d.agent_build, d.net?.agent_url].join("|");
+    let state = this.swapHistory.get(key);
+    const last = state?.points.at(-1);
+    // Resize/re-render must not manufacture measurements; gaps restart the trend.
+    if (state && state.identity === identity && last.time === time) return state;
+    if (!state || state.identity !== identity || time < last.time || time - last.time > 15000) {
+      state = {identity, points: [], rate: null};
+    }
+    const previous = state.points.at(-1);
+    state.rate = previous ? (swap.used_bytes - previous.used) / 1024 ** 2 * 60000 / (time - previous.time) : null;
+    state.points.push({time, used: swap.used_bytes});
+    state.points = state.points.slice(-80);
+    this.swapHistory.set(key, state);
+    return state;
+  },
+  swapMetric(ram, key = null, d = null) {
+    const s = this.swapDisplay(ram);
+    const dynamic = key && d && this.macMemory(d);
+    const state = dynamic ? this.observeSwap(key, d) : null;
+    const values = state?.points.map(p => p.used / 1024 ** 2);
+    const trend = state?.rate == null ? "изменение: ожидание замеров" :
+      `${state.rate > 0 ? "↑ +" : state.rate < 0 ? "↓ −" : "↔ "}${Math.abs(state.rate).toFixed(1)} MiB/мин · изменение объёма`;
+    return s.available ? this.metric("Подкачка", s.percent, s.value, s.sub + (dynamic ? `<br>${trend}` : ""),
+      values?.length > 1 ? `swap_${key}` : null, values?.length > 1 ? values : null, "auto", true) :
+      `<div class="metric"><div class="ml">Подкачка</div><div class="muted small">${s.sub}</div><div class="mv">${s.value}</div></div>`;
+  },
+  unifiedGpuMemory(g) {
+    // Older agents use zero both for an absent ioreg counter and a real zero.
+    const used = Number(g.mem_used_mb);
+    const value = Number.isFinite(used) && used > 0 ? `${used} MiB` : "нет данных";
+    return `<div class="muted small" style="padding:6px 0">Отдельной VRAM нет — GPU использует общую память.<br>Счётчик драйвера GPU: ${value}. Это наблюдение ioreg, а не точный расход памяти модели и не дополнительная память.</div>`;
+  },
   render() {
     const T = State.telemetry; if (!T) return;
+    if (typeof ClusterPower !== "undefined") ClusterPower.render(T, State.nodes);
     $("telTs").textContent = fmtTime(T.ts) || "—";
     const host = T.host || {};
     $("hostName").textContent = host.hostname ? `(${host.hostname}, ${host.cpu?.name || ""})` : "";
     const hs = [];
     hs.push(this.stat("CPU", `${host.cpu?.percent ?? "—"}%`, `${host.cpu?.cores || ""} ядер`, "hostCpu"));
-    hs.push(this.stat("RAM", `${host.ram?.used_gb ?? "—"} / ${host.ram?.total_gb ?? "—"} GB`, `${host.ram?.percent ?? 0}%`, "hostRam"));
-    (host.gpus || []).forEach(g => hs.push(this.stat(g.name.replace("NVIDIA GeForce ", ""), `${g.util_percent}% · ${g.mem_used_mb}/${g.mem_total_mb} MB`, `${g.temp_c}°C · ${g.power_w} W · ${g.clock_mhz || 0} MHz`, null)));
-    $("hostStats").innerHTML = hs.join("");
-    spark($("hostCpu"), host.history?.cpu, "#06b6d4"); spark($("hostRam"), host.history?.ram, "#8b5cf6");
+    const hostUnified = this.unifiedMemory(host);
+    const hostMac = this.macMemory(host), hostPressure = this.memoryPressure(host.ram);
+    hs.push(this.stat(hostUnified ? "Общая память CPU + GPU" : "RAM", `${host.ram?.used_gb ?? "—"} / ${host.ram?.total_gb ?? "—"} ${hostUnified ? "GiB" : "GB"}`, `${host.ram?.percent ?? "—"}%${hostUnified ? " занято · оценка агента" : ""}`, "hostRam"));
+    if (hostMac) hs.push(this.stat("Давление памяти macOS", hostPressure.label, "системное состояние", null));
+    const hostSwap = this.swapDisplay(host.ram);
+    hs.push(this.stat("Подкачка", hostSwap.value, hostSwap.sub, null));
+    (host.gpus || []).forEach(g => hs.push(this.stat(g.name.replace("NVIDIA GeForce ", ""), g.unified ? `${g.util_percent}% · общая память` : `${g.util_percent}% · ${g.mem_used_mb}/${g.mem_total_mb} MB`, g.unified ? "Отдельной VRAM нет" : `${g.temp_c}°C · ${g.power_w} W · ${g.clock_mhz || 0} MHz`, null)));
+    $("hostStats").innerHTML = hs.join("") + (hostUnified ? this.memoryHint() : "") + this.swapHint();
+    spark($("hostCpu"), host.history?.cpu, "#06b6d4"); spark($("hostRam"), host.history?.ram, hostMac ? hostPressure.color : "#8b5cf6");
 
     const grid = $("telGrid");
     const keys = new Set(Object.keys(State.nodes));
+    for (const key of this.swapHistory.keys()) if (!keys.has(key)) this.swapHistory.delete(key);
     grid.querySelectorAll("[data-node]").forEach(el => { if (!keys.has(el.dataset.node)) el.remove(); });
     State.nodeList().forEach(n => {
       const d = (T.nodes || {})[n.key] || {}; const h = d.history || {};
@@ -36,12 +109,17 @@ const Telemetry = {
       let body = "";
       if (d.online) {
         const cpu = d.cpu || {}, ram = d.ram || {};
+        const unified = this.unifiedMemory(d);
+        const mac = this.macMemory(d), pressure = this.memoryPressure(ram);
         body += this.metric("CPU", cpu.percent ?? 0, `${cpu.percent ?? "—"}%`, `${esc(cpu.name || "")}${cpu.cores ? " · " + cpu.cores + " ядер" : ""}`, `cpu_${n.key}`, h.cpu);
-        body += this.metric("ОЗУ", ram.percent ?? 0, `${ram.used_gb ?? "—"} / ${ram.total_gb ?? "—"} GB`, `${ram.percent ?? 0}%`, `ram_${n.key}`, h.ram);
+        body += this.metric(unified ? "Память" : "ОЗУ", ram.percent ?? 0, `${ram.used_gb ?? "—"} / ${ram.total_gb ?? "—"} ${unified ? "GiB" : "GB"}`, `${ram.percent ?? "—"}%${unified ? " занято · CPU + GPU" : ""}${mac ? `<br><span class="badge ${pressure.tone}">${pressure.label}</span>` : ""}`, `ram_${n.key}`, h.ram, undefined, mac, mac ? pressure.tone : null);
+        if (unified) body += this.memoryHint();
+        body += this.swapMetric(ram, n.key, d) + this.swapHint();
+        if (this.macMemory(d)) body += '<div class="muted small">График swap: последние 80 замеров этой вкладки. Изменение объёма не равно скорости чтения/записи SSD.</div>';
         (d.gpus || []).forEach((g, i) => {
           body += `<div class="gpu-block"><div class="gname">🎮 ${esc(g.name)}<span class="t">${g.temp_c ? g.temp_c + "°C · " : ""}${g.power_w ? g.power_w + " W · " : ""}${g.clock_mhz ? g.clock_mhz + " MHz · " : ""}${g.fan_percent ? "fan " + g.fan_percent + "%" : ""}</span></div>
             ${this.metric("GPU", g.util_percent, `${g.util_percent}%`, "загрузка", i === 0 ? `gpu_${n.key}` : null, i === 0 ? h.gpu : null)}
-            ${this.metric(g.unified ? "Память" : "VRAM", g.mem_percent, `${g.mem_used_mb} / ${g.mem_total_mb} MB`, `${g.mem_percent}%${g.unified ? " (unified)" : ""}`, i === 0 ? `vram_${n.key}` : null, i === 0 ? h.vram : null)}</div>`;
+            ${g.unified ? this.unifiedGpuMemory(g) : this.metric("VRAM", g.mem_percent, `${g.mem_used_mb} / ${g.mem_total_mb} MB`, `${g.mem_percent}%`, i === 0 ? `vram_${n.key}` : null, i === 0 ? h.vram : null)}</div>`;
         });
         if (!(d.gpus || []).length) body += `<div class="muted small" style="padding:6px 0">GPU: данные недоступны (нет nvidia-smi / ioreg на узле)</div>`;
         if (Telemetry.sensorsHtml) body += Telemetry.sensorsHtml(d.sensors, n.key);
@@ -49,22 +127,26 @@ const Telemetry = {
         body += this.metric("Сеть", 0, lat, "задержка до агента", `lat_${n.key}`, h.lat, "auto");
         if (!net.local) body += this.metric("Скорость", 0, net.down_mbps != null ? `↓ ${net.down_mbps} Mbit/s` : "—", net.up_mbps != null ? `↑ ${net.up_mbps} Mbit/s` : (net.down_mbps == null ? "ожидание замера…" : ""), `mbps_${n.key}`, h.mbps, "auto");
       } else {
-        body += `<div class="tel-hint">${esc(d.error || "нет данных")}${d.source === "agent" ? `<br><br>Запустите агент <b>на самом узле</b> одной командой:${Agent.installHtml(n.key)}<br>Хаб опрашивает: <code>${esc(net.agent_url || n.agent_url || "")}</code>` : d.source === "none" ? "<br><br>Задайте источник телеметрии в Настройки → Узлы." : ""}</div>`;
+        this.swapHistory.delete(n.key);
+        body += `<div class="tel-hint">${esc(d.error || "нет данных")}${d.source === "agent" ? `<br><br>Запустите агент <b>на самом узле</b> одной командой:${Agent.installHtml(n.key)}<br>Хаб опрашивает: <code>${esc(net.agent_url || n.agent_url || "")}</code>` : d.source === "none" ? "<br><br>Задайте источник телеметрии в Настройки → Узлы." : ""}${State.isAdmin ? `<div style="margin-top:10px">Узел больше не нужен? <button class="btn sm danger" onclick="Nodes.remove('${n.key}')">🗑 Удалить узел</button></div>` : ""}</div>`;
       }
       body += this.metric("LLM пинг", 0, net.llm_status === "online" ? net.llm_latency_ms + " мс" : "offline", net.llm_error ? esc(net.llm_error.slice(0, 40)) : esc(n.endpoint.replace(/^https?:\/\//, "").replace("/v1/chat/completions", "")), `llm_${n.key}`, h.llm_lat, "auto");
       // раскрытые блоки датчиков не должны схлопываться при каждом обновлении
       const openKeys = new Set([...card.querySelectorAll("details[open][data-k]")].map(el => el.dataset.k));
-      card.innerHTML = `<div class="card-h"><span>${n.avatar}</span><span>${esc(n.name)}</span><span class="muted small">${esc(d.hostname || "")}${d.platform ? " · " + esc(d.platform) : ""}</span><span class="grow"></span>${src}<span class="small muted">${llm}</span><button class="btn sm" title="Рекомендации по узлу" onclick="Telemetry.recommend('${n.key}')">💡</button></div><div class="card-b" style="padding:8px 14px">${body}</div>`;
+      card.innerHTML = `<div class="card-h"><span>${n.avatar}</span><span>${esc(n.name)}</span><span class="muted small">${esc(d.hostname || "")}${d.platform ? " · " + esc(d.platform) : ""}</span><span class="grow"></span>${src}<span class="small muted">${llm}</span><button class="btn sm" title="Рекомендации по узлу" onclick="Telemetry.recommend('${n.key}')">💡</button>${State.isAdmin ? `<button class="btn sm danger" title="Удалить узел из кластера" onclick="Nodes.remove('${n.key}')">🗑</button>` : ""}</div><div class="card-b" style="padding:8px 14px">${body}</div>`;
       openKeys.forEach(k => { const el = card.querySelector(`details[data-k="${k}"]`); if (el) el.open = true; });
-      spark(card.querySelector(`#cpu_${n.key}`), h.cpu, "#06b6d4"); spark(card.querySelector(`#ram_${n.key}`), h.ram, "#8b5cf6");
+      spark(card.querySelector(`#cpu_${n.key}`), h.cpu, "#06b6d4"); spark(card.querySelector(`#ram_${n.key}`), h.ram, this.macMemory(d) ? this.memoryPressure(d.ram).color : "#8b5cf6");
       spark(card.querySelector(`#gpu_${n.key}`), h.gpu, "#3b82f6"); spark(card.querySelector(`#vram_${n.key}`), h.vram, "#f59e0b");
+      const swapState = this.swapHistory.get(n.key);
+      spark(card.querySelector(`#swap_${n.key}`), swapState?.points.map(p => p.used / 1024 ** 2), "#38bdf8", "auto");
       spark(card.querySelector(`#lat_${n.key}`), h.lat, "#10b981", "auto"); spark(card.querySelector(`#mbps_${n.key}`), h.mbps, "#22c55e", "auto"); spark(card.querySelector(`#llm_${n.key}`), h.llm_lat, "#38bdf8", "auto");
     });
   },
   stat(label, value, sub, canvasId) { return `<div class="stat"><div class="l">${esc(label)}</div><div class="v">${esc(value)}</div><div class="s">${esc(sub)}</div>${canvasId ? `<canvas class="spark" id="${canvasId}"></canvas>` : ""}</div>`; },
-  metric(label, pct, value, sub, canvasId, hist, max) {
+  metric(label, pct, value, sub, canvasId, hist, max, neutral = false, barTone = null) {
     const hasCanvas = canvasId && hist;
-    return `<div class="metric"><div class="ml">${esc(label)}</div><div>${hasCanvas ? `<canvas class="spark" id="${canvasId}"></canvas>` : `<div class="bar ${this.barClass(pct)}"><i style="width:${Math.min(100, pct || 0)}%"></i></div>`}${hasCanvas && pct ? `<div class="bar ${this.barClass(pct)}" style="margin-top:3px"><i style="width:${Math.min(100, pct)}%"></i></div>` : ""}</div><div class="mv">${value}<br><small>${sub}</small></div></div>`;
+    const tone = barTone ?? (neutral ? "" : this.barClass(pct));
+    return `<div class="metric"><div class="ml">${esc(label)}</div><div>${hasCanvas ? `<canvas class="spark" id="${canvasId}"></canvas>` : `<div class="bar ${tone}"><i style="width:${Math.min(100, pct || 0)}%"></i></div>`}${hasCanvas && pct ? `<div class="bar ${tone}" style="margin-top:3px"><i style="width:${Math.min(100, pct)}%"></i></div>` : ""}</div><div class="mv">${value}<br><small>${sub}</small></div></div>`;
   },
   async recommend(key) {
     UI.info("Рекомендации", '<div class="active-banner"><div class="spinner"></div>Анализ…</div>');
@@ -98,6 +180,10 @@ const Recommend = {
 // ---------------------------------------------------------------------------
 const Prompts = {
   current: null,
+  libData: null,
+  libSearch: "",
+  libTab: "all",
+
   render() {
     const keys = Object.keys(State.nodes); if (!keys.length) return;
     if (!this.current || !State.nodes[this.current]) this.current = keys[0];
@@ -117,24 +203,263 @@ const Prompts = {
         <div class="field" style="grid-column: span 2"><label>Роль (краткое описание)</label><input type="text" id="pr_role" value="${esc(n.role)}" ${ro ? "disabled" : ""}></div>
         <div class="field"><label>Цвет</label><input type="color" id="pr_color" value="${esc(n.color)}" style="height:34px;padding:2px" ${ro ? "disabled" : ""}></div>
         <div class="field"><label>🖥 Агент ПК — выполнение команд</label><select id="pr_exec" ${ro ? "disabled" : ""}><option value="0" ${n.exec_enabled ? "" : "selected"}>запрещено</option><option value="1" ${n.exec_enabled ? "selected" : ""}>разрешено (PowerShell/bash через агента, с подтверждением)</option></select><span class="hint">Команды идут через подписанный канал агента узла; в чате каждая ждёт подтверждения администратора и пишется в журнал безопасности</span></div>
+        <div class="field"><label>🧪 Dev Mode — управление GUI</label><select id="pr_gui" ${ro ? "disabled" : ""}><option value="0" ${n.gui_enabled ? "" : "selected"}>выключено</option><option value="1" ${n.gui_enabled ? "selected" : ""}>разрешено для интерактивной сессии Windows</option></select><span class="hint">Требует запущенного агента в пользовательском сеансе и включённого vision. Включайте отдельно для нужного узла.</span></div>
         <div class="field"><label>🖼 Модель понимает изображения (vision)</label><select id="pr_vision" ${ro ? "disabled" : ""}><option value="0" ${n.vision ? "" : "selected"}>нет</option><option value="1" ${n.vision ? "selected" : ""}>да — приложенные картинки отправлять модели</option></select></div>
       </div>
       <div class="field"><label>Системный промпт <span class="muted" id="pr_count">(${(n.system_prompt || "").length} симв.)</span></label>
         <textarea id="pr_prompt" ${ro ? "disabled" : ""} oninput="$('pr_count').textContent='('+this.value.length+' симв.)'">${esc(n.system_prompt)}</textarea>
         <span class="hint">Передаётся узлу как <code>system</code>-сообщение (кроме режима «без ролей»). К нему добавляются инструкция skill'а и правило языка.</span></div>
-      <div class="row wrap">${ro ? "" : `<button class="btn primary" onclick="Prompts.save()">💾 Сохранить</button><button class="btn" onclick="Prompts.reset()">↺ По умолчанию</button><button class="btn" onclick="Prompts.library()">📚 Из библиотеки ролей</button>`}<button class="btn" onclick="Prompts.test()">🧪 Проверить ответ</button><span class="grow"></span><span class="muted small">Проверка отправит короткий запрос узлу с этим промптом</span></div>
+      <div class="row wrap">${ro ? "" : `<button class="btn primary" onclick="Prompts.save()">💾 Сохранить</button><button class="btn" onclick="Prompts.reset()">↺ По умолчанию</button><button class="btn" onclick="Prompts.library()">📚 Библиотека ролей</button><button class="btn" onclick="Prompts.saveCurrentNodeToLibrary()" title="Сохранить текущие параметры роли узла в библиотеку ролей">📥 В библиотеку</button>`}<button class="btn" onclick="Prompts.test()">🧪 Проверить ответ</button><span class="grow"></span><span class="muted small">Проверка отправит короткий запрос узлу с этим промптом</span></div>
       <div id="pr_test"></div>`;
   },
   async save() {
-    const body = { node_key: this.current, name: $("pr_name").value, tag: $("pr_tag").value, avatar: $("pr_avatar").value, role: $("pr_role").value, color: $("pr_color").value, system_prompt: $("pr_prompt").value, exec_enabled: $("pr_exec").value === "1", vision: $("pr_vision").value === "1" };
-    const r = await api("/api/node/update", body); State.nodes[this.current] = { ...State.nodes[this.current], ...r.node }; UI.toast("Промпт-роль сохранена", "ok"); this.render(); Nodes.renderStrip(); Chat.fillTargets();
+    const body = { node_key: this.current, name: $("pr_name").value, tag: $("pr_tag").value, avatar: $("pr_avatar").value, role: $("pr_role").value, color: $("pr_color").value, system_prompt: $("pr_prompt").value, exec_enabled: $("pr_exec").value === "1", gui_enabled: $("pr_gui").value === "1", vision: $("pr_vision").value === "1" };
+    if (this.pendingModel && this.pendingModel.node === this.current) body.model = this.pendingModel.model;
+    const r = await api("/api/node/update", body); this.pendingModel = null; State.nodes[this.current] = { ...State.nodes[this.current], ...r.node }; UI.toast("Промпт-роль сохранена", "ok"); this.render(); Nodes.renderStrip(); Chat.fillTargets();
   },
   reset() { UI.confirm("Сбросить промпт", "Вернуть системный промпт, роль и тег этого узла к значениям по умолчанию?", async () => { const r = await api("/api/node/reset_prompt", { node_key: this.current }); State.nodes[this.current] = { ...State.nodes[this.current], ...r.node }; this.render(); UI.toast("Сброшено", "ok"); }); },
-  async library() {
-    const s = await api("/api/settings"); const lib = s.role_library || [];
-    UI.info("Библиотека ролей", `<div class="lib">${lib.map(r => `<div class="lib-item" onclick="Prompts.applyRole(${esc(JSON.stringify(r)).replace(/'/g, "&#39;")})"><b>${r.avatar} ${esc(r.name)}</b> <span class="badge">${esc(r.tag)}</span><div class="small muted">${esc(r.prompt)}</div></div>`).join("")}</div>`, true);
+
+  saveCurrentNodeToLibrary() {
+    const n = State.nodes[this.current] || {};
+    const role = {
+      id: "",
+      name: $("pr_role")?.value || $("pr_name")?.value || n.role || n.name || "Новая роль",
+      tag: $("pr_tag")?.value || n.tag || "ROLE",
+      avatar: $("pr_avatar")?.value || n.avatar || "🧩",
+      prompt: $("pr_prompt")?.value || n.system_prompt || "",
+      description: "Роль узла " + (n.name || this.current),
+      model: n.model || "",
+      fallback_model: "",
+      nodes: [this.current],
+      builtin: false
+    };
+    UI.modal("📚 Библиотека ролей", `<div id="libModalWrap"></div>`, null, "", true);
+    this.editRole(role, true);
   },
-  applyRole(r) { $("pr_role").value = r.name; $("pr_tag").value = r.tag; $("pr_avatar").value = r.avatar; $("pr_prompt").value = r.prompt; $("pr_count").textContent = `(${r.prompt.length} симв.)`; UI.closeModal(); },
+
+  async library() {
+    const s = await api("/api/settings");
+    this.libData = s.role_library || [];
+    UI.modal("📚 Библиотека ролей", `<div id="libModalWrap"></div>`, null, "", true);
+    this.renderLibraryModal();
+  },
+
+  onLibSearch(v) {
+    this.libSearch = (v || "").toLowerCase().trim();
+    this.renderLibraryList();
+  },
+
+  setLibTab(t) {
+    this.libTab = t;
+    this.renderLibraryList();
+  },
+
+  renderLibraryModal() {
+    const wrap = $("libModalWrap"); if (!wrap) return;
+    $("modalTitle").textContent = "📚 Библиотека ролей";
+    wrap.innerHTML = `
+      <div class="row wrap" style="gap:8px;margin-bottom:12px;align-items:center">
+        <input type="text" id="libSearch" class="sm grow" placeholder="🔍 Поиск ролей (название, тег, описание, модель, промпт)…" value="${esc(this.libSearch)}" oninput="Prompts.onLibSearch(this.value)">
+        <div class="seg sm" id="libTabSeg">
+          <button class="${this.libTab === "all" ? "active" : ""}" onclick="Prompts.setLibTab('all')">Все</button>
+          <button class="${this.libTab === "mine" ? "active" : ""}" onclick="Prompts.setLibTab('mine')">Для этого узла</button>
+          <button class="${this.libTab === "custom" ? "active" : ""}" onclick="Prompts.setLibTab('custom')">Пользовательские</button>
+        </div>
+        ${State.isAdmin ? `<button class="btn primary sm" onclick="Prompts.newRole()">＋ Новая роль</button>` : ""}
+      </div>
+      <div id="libListArea" style="max-height:60vh;overflow-y:auto;padding-right:2px"></div>
+    `;
+    this.renderLibraryList();
+  },
+
+  renderLibraryList() {
+    const box = $("libListArea"); if (!box) return;
+    const ref = v => String(v || "").toLowerCase().replace(/[^0-9a-z]/g, "");
+    const n = State.nodes[this.current] || {}; const mine = [ref(this.current), ref(n.name)];
+    const bound = r => (r.nodes || []).some(x => mine.includes(x));
+    const q = this.libSearch;
+    const roles = (this.libData || []).filter(r => {
+      if (this.libTab === "mine" && !(r.nodes || []).length && !bound(r)) return false;
+      if (this.libTab === "mine" && !bound(r)) return false;
+      if (this.libTab === "custom" && r.builtin) return false;
+      if (q) {
+        const text = `${r.name || ""} ${r.tag || ""} ${r.description || ""} ${r.model || ""} ${r.prompt || ""}`.toLowerCase();
+        if (!text.includes(q)) return false;
+      }
+      return true;
+    }).sort((a, b) => bound(b) - bound(a));
+
+    if (!roles.length) {
+      box.innerHTML = `<div class="muted small" style="padding:24px;text-align:center">Роли не найдены. ${State.isAdmin ? '<br><button class="btn sm" style="margin-top:10px" onclick="Prompts.newRole()">＋ Создать новую роль</button>' : ""}</div>`;
+      return;
+    }
+
+    box.innerHTML = `<div class="lib">${roles.map(r => `
+      <div class="lib-item" onclick="Prompts.editRoleById('${r.id}')" title="Нажмите для полного просмотра и редактирования роли">
+        <div class="lib-item-head">
+          <span style="font-size:16px">${r.avatar || "🧩"}</span>
+          <b style="font-size:13px">${esc(r.name)}</b>
+          <span class="badge">${esc(r.tag || "ROLE")}</span>
+          ${r.builtin ? '<span class="badge">встроенная</span>' : '<span class="badge" style="color:var(--info);border-color:rgba(59,130,246,.4)">своя</span>'}
+          ${bound(r) ? '<span class="badge ok">для этого узла</span>' : ''}
+          <div class="lib-actions" onclick="event.stopPropagation()">
+            <button class="btn sm" onclick="Prompts.editRoleById('${r.id}')" title="Открыть полный текст промпта и редактировать без активации">👁️ Просмотр / ✏️ Изменить</button>
+            <button class="btn primary sm" onclick="Prompts.applyRoleById('${r.id}')" title="Подставить эту роль в форму текущего узла (${esc(n.name || this.current)})">⚡ Применить к узлу</button>
+            ${!r.builtin && State.isAdmin ? `<button class="btn ghost sm danger" onclick="Prompts.deleteRole('${r.id}')" title="Удалить роль из библиотеки">🗑</button>` : ''}
+          </div>
+        </div>
+        ${r.description ? `<div class="small" style="margin-top:4px">${esc(r.description)}</div>` : ''}
+        ${r.model ? `<div class="small muted" style="margin-top:2px">Модель: <b>${esc(r.model)}</b>${r.fallback_model ? ' · Запасная: ' + esc(r.fallback_model) : ''}</div>` : ''}
+        <div class="lib-prompt-preview">${esc(r.prompt)}</div>
+      </div>
+    `).join("")}</div>`;
+  },
+
+  newRole() {
+    this.editRole({
+      id: "",
+      name: "Новая роль",
+      tag: "ROLE",
+      avatar: "🧩",
+      description: "",
+      model: "",
+      fallback_model: "",
+      nodes: [],
+      prompt: "Ты — полезный, точный и структурированный ассистент.",
+      builtin: false
+    }, true);
+  },
+
+  editRoleById(id) {
+    const r = (this.libData || []).find(x => x.id === id);
+    if (r) this.editRole(r, false);
+  },
+
+  editRole(r, isNew) {
+    const wrap = $("libModalWrap"); if (!wrap) return;
+    $("modalTitle").textContent = isNew ? "✨ Новая роль в библиотеке" : "👁️ Просмотр и редактирование роли";
+    const ref = v => String(v || "").toLowerCase().replace(/[^0-9a-z]/g, "");
+    const n = State.nodes[this.current] || {}; const mine = [ref(this.current), ref(n.name)];
+    const bound = r && (r.nodes || []).some(x => mine.includes(x));
+    const ro = !State.isAdmin;
+    const pLen = (r?.prompt || "").length;
+
+    wrap.innerHTML = `
+      <div class="row wrap" style="gap:8px;margin-bottom:10px;align-items:center">
+        <button class="btn sm" onclick="Prompts.renderLibraryModal()">← К списку ролей</button>
+        <span style="font-size:16px">${r?.avatar || "🧩"}</span>
+        <h3 style="margin:0;font-size:14px">${esc(r?.name || "Новая роль")}</h3>
+        ${r?.builtin ? '<span class="badge">Встроенная роль</span>' : '<span class="badge ok">Пользовательская роль</span>'}
+        ${bound ? '<span class="badge ok">Для этого узла</span>' : ''}
+        <span class="grow"></span>
+        <span class="muted small">${r?.builtin ? 'При изменении сохранится в библиотеку как ваша роль' : 'Сохраняется в библиотеку ролей кластера'}</span>
+      </div>
+
+      <div style="max-height:65vh;overflow-y:auto;padding-right:4px">
+        <div class="grid-3" style="margin-bottom:8px">
+          <div class="field"><label>Аватар</label><input type="text" id="ed_r_avatar" value="${esc(r?.avatar || "🧩")}" maxlength="4" style="width:70px" ${ro ? "disabled" : ""}></div>
+          <div class="field" style="grid-column:span 2"><label>Название роли</label><input type="text" id="ed_r_name" value="${esc(r?.name || "")}" placeholder="Например: Старший разработчик" ${ro ? "disabled" : ""}></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px">
+          <div class="field"><label>Тег роли</label><input type="text" id="ed_r_tag" value="${esc(r?.tag || "ROLE")}" maxlength="10" placeholder="DEV" ${ro ? "disabled" : ""}></div>
+          <div class="field" style="grid-column:span 2"><label>Краткое описание (назначение)</label><input type="text" id="ed_r_desc" value="${esc(r?.description || "")}" placeholder="Для чего предназначена эта роль..." ${ro ? "disabled" : ""}></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px">
+          <div class="field"><label>Рекомендуемая модель</label><input type="text" id="ed_r_model" value="${esc(r?.model || "")}" placeholder="qwen35-4b" ${ro ? "disabled" : ""}></div>
+          <div class="field"><label>Запасная модель</label><input type="text" id="ed_r_fallback" value="${esc(r?.fallback_model || "")}" placeholder="qwen35-2b" ${ro ? "disabled" : ""}></div>
+          <div class="field"><label>Привязка к узлам (через запятую)</label><input type="text" id="ed_r_nodes" value="${esc((r?.nodes || []).join(", "))}" placeholder="Пусто = для всех узлов" ${ro ? "disabled" : ""}></div>
+        </div>
+        <div class="field"><label>Системный промпт роли <span class="muted" id="ed_r_count">(${pLen} симв.)</span></label>
+          <textarea id="ed_r_prompt" style="width:100%;min-height:240px;font-family:var(--mono);font-size:12.5px;line-height:1.5" ${ro ? "disabled" : ""} oninput="$('ed_r_count').textContent='('+this.value.length+' симв.)'">${esc(r?.prompt || "")}</textarea>
+          <span class="hint">Полный текст системного промпта. Здесь вы можете просмотреть его целиком и отредактировать без активации роли на узле.</span>
+        </div>
+      </div>
+
+      <div class="row wrap" style="gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);align-items:center">
+        ${ro ? "" : `<button class="btn primary" onclick="Prompts.saveRoleFromEditor('${r?.id || ""}')">💾 Сохранить в библиотеку</button>`}
+        <button class="btn" onclick="Prompts.applyRoleFromEditor()">⚡ Применить к узлу (${esc(n.name || this.current)})</button>
+        <button class="btn ghost" onclick="Prompts.renderLibraryModal()">← Назад к списку</button>
+        <span class="grow"></span>
+        ${!r?.builtin && !isNew && State.isAdmin ? `<button class="btn ghost danger sm" onclick="Prompts.deleteRole('${r.id}')">🗑 Удалить из библиотеки</button>` : ""}
+      </div>
+    `;
+  },
+
+  async saveRoleFromEditor(origId) {
+    const name = ($("ed_r_name")?.value || "").trim();
+    const prompt = ($("ed_r_prompt")?.value || "").trim();
+    if (!name || !prompt) {
+      UI.toast("Укажите название роли и системный промпт", "warn");
+      return;
+    }
+    const tag = ($("ed_r_tag")?.value || "ROLE").trim();
+    const avatar = ($("ed_r_avatar")?.value || "🧩").trim();
+    const description = ($("ed_r_desc")?.value || "").trim();
+    const model = ($("ed_r_model")?.value || "").trim();
+    const fallback_model = ($("ed_r_fallback")?.value || "").trim();
+    const rawNodes = ($("ed_r_nodes")?.value || "").split(",").map(x => x.trim()).filter(Boolean);
+
+    try {
+      const res = await api("/api/role/save", {
+        id: origId || undefined,
+        name, tag, avatar, description, model, fallback_model,
+        nodes: rawNodes,
+        prompt
+      });
+      if (res.role_library) this.libData = res.role_library;
+      UI.toast(`Роль «${name}» сохранена в библиотеку ролей`, "ok");
+      if (res.role) {
+        this.editRole(res.role, false);
+      } else {
+        this.renderLibraryModal();
+      }
+    } catch (e) {
+      UI.toast("Ошибка сохранения: " + e.message, "err");
+    }
+  },
+
+  applyRoleFromEditor() {
+    const name = ($("ed_r_name")?.value || "").trim();
+    const prompt = ($("ed_r_prompt")?.value || "").trim();
+    const tag = ($("ed_r_tag")?.value || "ROLE").trim();
+    const avatar = ($("ed_r_avatar")?.value || "🧩").trim();
+    const model = ($("ed_r_model")?.value || "").trim();
+    this.applyRole({ name, tag, avatar, prompt, model });
+  },
+
+  applyRoleById(id) {
+    const r = (this.libData || []).find(x => x.id === id);
+    if (r) this.applyRole(r);
+  },
+
+  applyRole(r) {
+    if ($("pr_role")) $("pr_role").value = r.name || "";
+    if ($("pr_tag")) $("pr_tag").value = r.tag || "";
+    if ($("pr_avatar")) $("pr_avatar").value = r.avatar || "";
+    if ($("pr_prompt")) $("pr_prompt").value = r.prompt || "";
+    if ($("pr_count")) $("pr_count").textContent = `(${(r.prompt || "").length} симв.)`;
+    // модель роли применяется к узлу вместе с промптом при «Сохранить» — только к тому узлу, для которого роль подставлена
+    this.pendingModel = r.model ? { node: this.current, model: r.model } : null;
+    UI.closeModal();
+    const n = State.nodes[this.current] || {};
+    UI.toast(`Роль «${r.name}» подставлена для узла ${n.name || this.current}${r.model ? ` (модель ${r.model})` : ""}. Нажмите «Сохранить», чтобы зафиксировать изменения узла.`, "ok", 3500);
+  },
+
+  deleteRole(id) {
+    const r = (this.libData || []).find(x => x.id === id);
+    const title = r?.name || id;
+    UI.confirm("Удалить роль", `Удалить роль «${title}» из библиотеки ролей?`, async () => {
+      try {
+        const res = await api("/api/role/delete", { id });
+        if (res.role_library) this.libData = res.role_library;
+        UI.toast("Роль удалена из библиотеки", "ok");
+        this.renderLibraryModal();
+      } catch (e) {
+        UI.toast("Ошибка удаления: " + e.message, "err");
+      }
+    });
+  },
+
   async test() {
     const box = $("pr_test"); box.innerHTML = `<div class="active-banner"><div class="spinner"></div>Запрос узлу…</div>`;
     try {
@@ -191,7 +516,7 @@ const Users = {
   async speedtest() {
     $("meSpeed").textContent = "измерение…";
     try {
-      const n = 3000000; const t0 = performance.now(); const r = await fetch(`/api/speedtest?bytes=${n}&r=${Math.random()}`); const buf = await r.arrayBuffer(); const dt = (performance.now() - t0) / 1000;
+      const n = 3000000; const t0 = performance.now(); const r = await fetch(`/api/speedtest?bytes=${n}&r=${Math.random()}`, { headers: { ...Client.headers(), ...Auth.headers() } }); const buf = await r.arrayBuffer(); const dt = (performance.now() - t0) / 1000;
       const t1 = performance.now(); await fetch("/api/state", { headers: Client.headers() }); const rtt = Math.round(performance.now() - t1);
       $("meSpeed").textContent = `↓ ${(buf.byteLength * 8 / dt / 1e6).toFixed(1)} Mbit/s · RTT ${rtt} мс`;
     } catch (e) { $("meSpeed").textContent = "ошибка"; }
@@ -203,32 +528,64 @@ const Users = {
 // ---------------------------------------------------------------------------
 const Settings = {
   section: "ui", pipeline: null, skills: null,
-  show(s) { this.section = s; document.querySelectorAll(".settings-nav button").forEach(b => b.classList.toggle("active", b.dataset.s === s)); document.querySelectorAll(".settings-section").forEach(x => x.classList.toggle("active", x.id === "s-" + s)); },
+  show(s) { const destination = ["ui", "memory"].includes(s) ? "settings" : "config";
+    if(destination === "config" && !State.isAdmin) return;
+    this.section = s;
+    if(UI.tab !== destination) UI.showTab(destination); document.querySelectorAll(".settings-nav button").forEach(b => b.classList.toggle("active", b.dataset.s === s)); document.querySelectorAll(".settings-section").forEach(x => x.classList.toggle("active", x.id === "s-" + s)); },
   render() {
     this.fillUi();
+    if (typeof HubWorkspace !== "undefined") HubWorkspace.settings();
     if (!State.isAdmin) { this.show("ui"); return; }
     this.renderNodes(); this.fillLlm(); this.renderPipeline(); this.fillCouncil(); this.renderSkills(); this.fillConn();
     if (typeof Security !== "undefined") Security.render();
   },
   fillUi() {
-    const u = State.ui; $("uiTheme").value = u.theme; $("uiFont").value = u.font; $("uiDensity").value = u.density; $("uiPoll").value = u.poll; $("uiSidebar").value = u.sidebar; $("uiStrip").checked = u.strip; $("uiReasoning").checked = u.reasoning; $("uiConfirmClear").checked = u.confirmClear;
+    const u = State.ui; $("uiTheme").value = u.theme; $("uiFont").value = u.font; $("uiDensity").value = u.density; $("uiPoll").value = u.poll; $("uiSidebar").value = u.sidebar; $("uiStrip").checked = u.strip; $("uiReasoning").checked = u.reasoning; $("uiConfirmClear").checked = u.confirmClear; $("uiZoom").value = u.zoomAuto ? "auto" : String(Math.round((+u.zoom || 1) * 10) / 10);
     $("uiSwatches").innerHTML = UI.ACCENTS.map(c => `<div class="swatch ${c === u.accent ? "active" : ""}" style="background:${c}" onclick="State.ui.accent='${c}';UI.saveUi();Settings.fillUi()"></div>`).join("");
   },
-  saveUi() { const u = State.ui; u.theme = $("uiTheme").value; u.font = +$("uiFont").value || 13; u.density = $("uiDensity").value; u.poll = Math.max(500, +$("uiPoll").value || 1500); u.sidebar = +$("uiSidebar").value || 270; u.strip = $("uiStrip").checked; u.reasoning = $("uiReasoning").checked; u.confirmClear = $("uiConfirmClear").checked; UI.saveUi(); UI.toast("Настройки интерфейса применены", "ok"); },
+  saveUi() { const u = State.ui; u.theme = $("uiTheme").value; u.font = +$("uiFont").value || 13; u.density = $("uiDensity").value; u.poll = Math.max(500, +$("uiPoll").value || 1500); u.sidebar = +$("uiSidebar").value || 270; u.strip = $("uiStrip").checked; u.reasoning = $("uiReasoning").checked; u.confirmClear = $("uiConfirmClear").checked; u.zoomAuto = $("uiZoom").value === "auto"; if (!u.zoomAuto) u.zoom = +$("uiZoom").value || 1; UI.saveUi(); UI.toast("Настройки интерфейса применены", "ok"); },
   resetUi() { State.ui = { theme: "dark", font: 13, density: "comfortable", accent: "#3b82f6", poll: 1500, sidebar: 270, strip: true, reasoning: false, confirmClear: true }; UI.saveUi(); this.fillUi(); },
 
   // ---- nodes
+  // хаб раздаёт узлам закоммиченный HEAD:node_agent.py; при незакоммиченной правке авто-обновление стоит (H7, C9)
+  agentDirtyNote() {
+    if (!(State.telemetry && State.telemetry.hub_dirty)) return "";
+    return `<div class="small" id="agentDirtyNote" style="margin:-4px 0 12px;padding:8px 12px;border:1px solid var(--warn);border-radius:8px;color:var(--warn)">
+      ⚠️ Рабочая копия node_agent.py не закоммичена — авто-обновление приостановлено. Узлам раздаётся закоммиченная версия (<code>${esc(State.telemetry.hub_agent_build || "")}</code>); закоммитьте правку, чтобы раскатить её.</div>`;
+  },
   renderNodes() {
     const box = $("nodesForms");
-    box.innerHTML = State.nodeList().map(n => {
+    const telData = (State.telemetry && State.telemetry.nodes) || {};
+    const hubBuild = State.telemetry?.hub_agent_build || "";
+    const list = State.nodeList();
+    const hasAgents = list.some(n => {
+      const res = n.telemetry_resolved || {};
+      return res.type === "agent" || (n.telemetry?.type === "agent" && n.telemetry?.url);
+    });
+
+    const header = State.isAdmin && hasAgents ? `
+      <div class="row wrap" style="gap:8px;margin-bottom:12px;align-items:center;background:var(--bg-1);padding:8px 12px;border:1px solid var(--line);border-radius:8px">
+        <span class="small"><b>Агенты узлов:</b> актуальная версия на хабе: <code>${esc(hubBuild || "v2.0")}</code></span>
+        <span class="grow"></span>
+        <label class="chk small" title="Хаб сам докатывает новый node_agent.py на узлы, чья сборка отстала (по подписанному каналу, с откатом)"><input type="checkbox" ${State.settings?.telemetry?.agent_auto_update !== false ? "checked" : ""} onchange="Agent.toggleAutoUpdate(this.checked)"> авто-обновление</label>
+        <button class="btn sm" onclick="Agent.updateAll()" title="Отправить команду обновления node_agent.py на все узлы с агентами">🔄 Обновить агенты на всех узлах</button>
+      </div>${this.agentDirtyNote()}` : "";
+
+    box.innerHTML = header + list.map(n => {
       const tel = n.telemetry || { type: "auto" }; const res = n.telemetry_resolved || {}; const models = State.models[n.key]?.models || [];
+      const tNode = telData[n.key] || {};
+      const agentBuild = tNode.agent_build || "";
+      const isAgent = res.type === "agent" || (tel.type === "agent" && tel.url);
+      const isOutdated = isAgent && agentBuild && hubBuild && agentBuild !== hubBuild;
       const opts = models.filter(m => m.type !== "embeddings").map(m => `<option value="${esc(m.id)}" ${m.id === n.model ? "selected" : ""}>${m.loaded === true ? "● " : m.loaded === false ? "○ " : ""}${esc(m.id)}</option>`);
       if (!models.find(m => m.id === n.model)) opts.unshift(`<option value="${esc(n.model)}" selected>${esc(n.model)}</option>`);
       const resolved = res.type === "local" ? `локально${res.gpu_match ? ", GPU «" + esc(res.gpu_match) + "»" : ", все GPU хоста"}` : res.type === "agent" ? `агент ${esc(res.url || "")}${res.auto ? " (авто)" : ""}` : "нет";
       return `<div class="card node-form" style="--nc:${n.color}" data-node="${n.key}">
-        <div class="card-h"><span>${n.avatar}</span><span>${esc(n.name)}</span><span class="muted small mono">${n.key} · ${esc(n.kind || "?")}</span><span class="grow"></span><span class="dot ${n.status === "online" ? "online" : "offline"}"></span><span class="small muted">${n.status}</span>
+        <div class="card-h"><span>${n.avatar}</span><span>${esc(n.name)}</span><span class="muted small mono">${n.key} · ${esc(n.kind || "?")}</span><span class="grow"></span>
+          ${isOutdated ? `<span class="badge warn" style="cursor:pointer" onclick="Agent.update('${n.key}')" title="Версия агента на узле (${agentBuild}) отличается от версии хаба (${hubBuild}). Нажмите для обновления">⚠️ Агент устарел (${esc(agentBuild)} → ${esc(hubBuild)})</span>` : (isAgent && agentBuild ? `<span class="badge" title="Сборка агента: ${esc(agentBuild)}">агент ${esc(agentBuild)}</span>` : '')}
+          <span class="dot ${n.status === "online" ? "online" : "offline"}"></span><span class="small muted">${n.status}</span>
           <label class="switch"><input type="checkbox" data-f="enabled" ${n.enabled ? "checked" : ""}><span class="slider"></span></label>
-          <button class="btn ghost sm danger" title="Удалить узел" onclick="Settings.deleteNode('${n.key}')">🗑</button></div>
+          <button class="btn sm danger" title="Удалить узел из кластера" onclick="Nodes.remove('${n.key}')">🗑 Удалить узел</button></div>
         <div class="card-b grid-3">
           <div class="field" style="grid-column: span 2"><label>Endpoint (OpenAI-совместимый chat/completions)</label><input type="text" class="mono" data-f="endpoint" value="${esc(n.endpoint)}"></div>
           <div class="field"><label>Таймаут запроса, с (пусто = общий)</label><input type="number" data-f="timeout_s" value="${n.timeout_s ?? ""}" min="10"></div>
@@ -238,7 +595,10 @@ const Settings = {
           <div class="field"><label>URL агента (для «агент»)</label><input type="text" class="mono" data-f="tel_url" value="${esc(tel.url || "")}" placeholder="${esc(n.agent_url || "http://100.x.x.x:8766")}"></div>
           <div class="field"><label>Фильтр GPU (для «локально»)</label><input type="text" data-f="tel_gpu" value="${esc(tel.gpu_match || "")}" placeholder="например 3060"></div>
           <div class="field"><label>Расположение</label><input type="text" data-f="location" value="${esc(n.location)}"></div>
-          <div class="row" style="grid-column: span 2; justify-content:flex-end; align-self:end"><button class="btn sm" onclick="Agent.install('${n.key}')">📡 Установить агент</button><button class="btn sm" onclick="Telemetry.recommend('${n.key}')">💡 Рекомендации</button><button class="btn sm" onclick="Nodes.ping('${n.key}')">📡 Пинг</button><button class="btn primary sm" onclick="Settings.saveNode('${n.key}')">💾 Сохранить узел</button></div>
+          <div class="row" style="grid-column: span 2; justify-content:flex-end; align-self:end">
+            ${isAgent ? `<button class="btn sm" onclick="Agent.update('${n.key}')" title="Обновить node_agent.py на узле «${esc(n.name)}» до версии хаба">🔄 Обновить агент</button>` : ''}
+            <button class="btn sm" onclick="Agent.install('${n.key}')">📡 Установить агент</button><button class="btn sm" onclick="Telemetry.recommend('${n.key}')">💡 Рекомендации</button><button class="btn sm" onclick="Nodes.ping('${n.key}')">📡 Пинг</button><button class="btn primary sm" onclick="Settings.saveNode('${n.key}')">💾 Сохранить узел</button>
+          </div>
         </div></div>`;
     }).join("");
   },
@@ -247,10 +607,7 @@ const Settings = {
     const body = { node_key: key, enabled: g("enabled").checked, endpoint: g("endpoint").value, model: g("model").value, timeout_s: g("timeout_s").value, hardware: g("hardware").value, location: g("location").value, telemetry: { type: g("tel_type").value, url: g("tel_url").value, gpu_match: g("tel_gpu").value } };
     try { const r = await api("/api/node/update", body); State.nodes[key] = { ...State.nodes[key], ...r.node }; UI.toast("Узел сохранён", "ok"); Nodes.loadModels(key, true); Nodes.renderStrip(); Chat.fillTargets(); this.renderNodes(); } catch (e) { UI.toast("Ошибка: " + esc(e.message), "err"); }
   },
-  deleteNode(key) {
-    const n = State.nodes[key];
-    UI.confirm("Удалить узел", `Удалить узел «${esc(n.name)}» из кластера? Его настройки и промпт будут потеряны, шаги конвейера с ним удалятся.`, async () => { await api("/api/node/delete", { node_key: key }); UI.toast("Узел удалён", "ok"); await Poll.tick(); this.renderNodes(); }, "Удалить");
-  },
+  deleteNode(key) { Nodes.remove(key); },
   // ---- add node wizard
   addNodeState: null,
   openAddNode(prefill) {
@@ -347,10 +704,10 @@ const Settings = {
   fillConn() {
     const s = State.settings || {};
     $("adminCommandNode").innerHTML = '<option value="">— целевой узел —</option>' + State.nodeList().map(n => `<option value="${n.key}">${n.avatar} ${esc(n.name)}</option>`).join("");
-    $("connForm").querySelectorAll("[data-k]").forEach(el => { let v = (s[el.dataset.s] || {})[el.dataset.k]; if (Array.isArray(v)) v = v.join(", "); el.value = String(v ?? ""); });
+    $("connForm").querySelectorAll("[data-k]").forEach(el => { let v = (s[el.dataset.s] || {})[el.dataset.k]; if (el.dataset.k === "gui_approve" && v == null) v = "auto"; if (Array.isArray(v)) v = v.join(", "); el.value = String(v ?? ""); });
   },
   async saveConn() {
-    const body = { connection: {}, telemetry: {}, admin: {} };
+    const body = { connection: {}, telemetry: {}, admin: {}, tools: {} };
     $("connForm").querySelectorAll("[data-k]").forEach(el => { if (el.disabled) return; let v = el.type === "number" ? +el.value : el.value.trim(); if (el.dataset.k === "enabled") v = v === "true"; if (el.dataset.k === "extra_ips") v = v.split(/[,\s]+/).filter(Boolean); body[el.dataset.s][el.dataset.k] = v; });
     const r = await api("/api/settings", body); State.settings = r.settings; State.tunnel = r.settings.connection.tunnel_host; UI.toast("Сохранено", "ok"); Poll.tick();
   },
@@ -392,7 +749,7 @@ const Agent = {
       <div id="agent-cmds" class="small muted" style="margin:10px 0">⏳ выпускаю одноразовый ключ установки…</div>
       <div class="small muted">Если Python не установлен: Windows — <code>winget install -e --id Python.Python.3.12</code>; macOS — <code>xcode-select --install</code>.</div>
       <div class="small muted" style="margin-top:6px">После установки хаб начнёт опрашивать <code>${esc(n.agent_url || "http://&lt;tailscale-ip&gt;:" + port)}</code> — телеметрия появится сама в течение пары секунд.</div>
-      <div class="small muted" style="margin-top:6px">Вручную, без автозапуска: скачать <a href="/node_agent.py" download>node_agent.py</a> и выполнить <code>python3 node_agent.py ${port}</code> (секрет кластера возьмите в Настройки → 🔒 Безопасность).</div>`, true);
+      <div class="small muted" style="margin-top:6px">Вручную, без автозапуска: скачать <a href="#" onclick="Agent.downloadScript(); return false">node_agent.py</a> и выполнить <code>python3 node_agent.py ${port}</code> (секрет кластера возьмите в Настройки → 🔒 Безопасность).</div>`, true);
     const box = $("agent-cmds");
     try {
       const r = await api("/api/security/install_token", { minutes: 30, uses: 1, port, note: n.name || (typeof key === "string" ? key : "") });
@@ -401,5 +758,67 @@ const Agent = {
       if (box) box.innerHTML = `<div class="warn-box">Не удалось выпустить ключ установки: ${esc(e.message || e)}.<br>
         Ключ выдаётся только администратору — войдите под паролем администратора и повторите.</div>`;
     }
+  },
+
+  // /node_agent.py отдаётся только супер-админу (H7): ссылка без заголовка сессии получила бы 403, поэтому качаем через fetch
+  async downloadScript() {
+    try {
+      const r = await fetch("/node_agent.py", { headers: { ...Client.headers(), ...Auth.headers() } });
+      if (!r.ok) throw new Error(r.status === 403 ? "код агента доступен только супер-админу" : "HTTP " + r.status);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = "node_agent.py"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    } catch (e) { UI.toast("Ошибка: " + esc(e.message), "err"); }
+  },
+  async update(key) {
+    const n = typeof key === "object" && key ? key : (State.nodes[key] || {});
+    const nodeName = n.name || key;
+    UI.confirm(
+      "🔄 Обновление агента",
+      `Отправить команду обновления агента на узел «${esc(nodeName)}»? Агент скачает актуальный node_agent.py с этого хаба, проверит хэш и синтаксис, и перезапустится без потери настроек.`,
+      async () => {
+        try {
+          UI.toast(`Отправка обновления на узел «${esc(nodeName)}»…`, "info");
+          const r = await api("/api/node/agent_update", { node_key: key });
+          if (r.ok) {
+            UI.toast(`Узел «${esc(nodeName)}»: ${r.result?.output?.restart || r.message || "обновление запущено"} (сборка ${r.build})`, "ok", 4000);
+            setTimeout(() => Poll.tick(), 3000);
+          } else {
+            UI.toast(`Ошибка обновления узла «${esc(nodeName)}»: ${r.error || r.result?.error || "сбой"}`, "err", 5000);
+          }
+        } catch (e) {
+          UI.toast(`Ошибка: ${e.message}`, "err");
+        }
+      }
+    );
+  },
+
+  async updateAll() {
+    UI.confirm(
+      "🔄 Обновление всех агентов",
+      "Запустить обновление агентов на всех внешних узлах кластера? Хаб отправит команду обновления всем узлам с подключенными агентами.",
+      async () => {
+        try {
+          UI.toast("Запуск массового обновления агентов…", "info");
+          const r = await api("/api/node/agent_update", { node_key: "all" });
+          if (r.ok) {
+            UI.toast(`Обновление запущено: обновлено ${r.updated || 0} из ${r.total || 0} узлов (сборка ${r.build})`, "ok", 4500);
+            setTimeout(() => Poll.tick(), 3500);
+          } else {
+            UI.toast(`Сбой массового обновления: ${r.error || "ошибка"}`, "err", 5000);
+          }
+        } catch (e) {
+          UI.toast(`Ошибка: ${e.message}`, "err");
+        }
+      }
+    );
+  },
+
+  async toggleAutoUpdate(on) {
+    try {
+      await api("/api/settings", { telemetry: { agent_auto_update: !!on } });
+      State.settings = State.settings || {}; State.settings.telemetry = State.settings.telemetry || {};
+      State.settings.telemetry.agent_auto_update = !!on;
+      UI.toast(on ? "Авто-обновление агентов включено — хаб сам докатит новую версию на отставшие узлы" : "Авто-обновление агентов выключено", "ok", 4000);
+    } catch (e) { UI.toast("Ошибка: " + esc(e.message), "err"); }
   },
 };

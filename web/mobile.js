@@ -18,7 +18,8 @@ const Mobile = {
   // -------------------------------------------------------------------------
   init() {
     // тот же порог, что в mobile.css: узкий экран ИЛИ телефон в альбомной ориентации
-    this.mq = window.matchMedia("(max-width: 760px), (max-width: 950px) and (max-height: 500px) and (orientation: landscape)");
+    this.mq = window.matchMedia("(max-width: 760px), (max-width: 950px) and (max-height: 500px) and (orientation: landscape), (min-width: 761px) and (max-width: 1100px) and (any-pointer: coarse)");
+    this.tabletTouch = window.matchMedia("(min-width: 761px) and (max-width: 1440px) and (any-pointer: coarse)");
     this.buildChrome();
     this.hookApp();
     this.gestures();
@@ -35,9 +36,10 @@ const Mobile = {
     { tab: "prompts", icon: "🧠", label: "Роли" },
     { tab: "models", icon: "🧮", label: "Модели" },
   ],
-  TAB_TITLE: { chat: "Чат", telemetry: "Телеметрия", prompts: "Промпт-роли", models: "Модели",
-               users: "Пользователи", help: "Справка", settings: "Настройки", admin: "Админ" },
-  MODE: { single: "🎯 Один узел", all: "⚡ Все узлы", pipeline: "🔄 Конвейер", hybrid: "🧩 Гибрид", council: "🤝 Консилиум" },
+  TAB_TITLE: { tasks: "Задачи", config: "Настройки хаба", chat: "Чат", telemetry: "Телеметрия", prompts: "Промпт-роли", models: "Модели",
+               users: "Пользователи", atlases: "Атласы", help: "Справка", settings: "Настройки", admin: "Админ", lab: "test-lab", neurolab: "Лаборатория", terminal: "Терминал",
+               sky: "Sky", cog: "Сеть", agents: "Агенты", logs: "Логи" },
+  MODE: { single: "🎯 Один узел", all: "⚡ Все узлы", pipeline: "🔄 Конвейер", hybrid: "🧩 Гибрид", council: "🤝 Консилиум", aml: "🧪 AML-консилиум", aml_ab: "⚖ A/B: проза ↔ AML" },
 
   // ---- разметка, которой нет в десктопной версии ---------------------------
   buildChrome() {
@@ -47,6 +49,8 @@ const Mobile = {
     scrim.className = "drawer-scrim";
     scrim.addEventListener("click", () => this.closeDrawer());
     app.appendChild(scrim);
+    this.settingsPickers = [...document.querySelectorAll(".settings-nav")].map(nav => this.picker(nav, "Раздел настроек", node => node.click()));
+    this.helpPicker = this.picker($("helpNav"), "Оглавление справки", node => node.click());
 
     const title = document.createElement("div");
     title.className = "m-title"; title.id = "mTitle";
@@ -61,8 +65,12 @@ const Mobile = {
     document.body.appendChild(nav);
 
     const sheet = document.createElement("div");
-    sheet.className = "sheet-wrap"; sheet.id = "sheetWrap";
-    sheet.innerHTML = `<div class="sheet" id="sheet"><div class="sheet-grip"></div><div id="sheetBody"></div></div>`;
+    sheet.className = "sheet-wrap"; sheet.id = "sheetWrap"; sheet.inert = true;
+    sheet.innerHTML = `<div class="sheet" id="sheet" role="dialog" aria-labelledby="mobileSheetTitle">
+      <div class="sheet-grip"></div><div class="sheet-head"><h4 id="mobileSheetTitle"></h4>
+        <button type="button" class="btn sm ghost" data-sheet-close>Готово</button></div><div id="sheetBody"></div></div>`;
+    sheet.querySelector("[data-sheet-close]").addEventListener("click", () => this.closeSheet());
+    sheet.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); this.closeSheet(); } });
     sheet.addEventListener("click", (e) => { if (e.target === sheet) this.closeSheet(); });
     document.body.appendChild(sheet);
 
@@ -99,7 +107,9 @@ const Mobile = {
 
     wrap(Boot, "start", () => setTimeout(() => this.apply(), 0));
     wrap(UI, "showTab", (r, name) => { this.syncNav(name); this.closeDrawer(); this.closeSheet(); this.resetPage(name); });
-    wrap(UI, "applyAdmin", () => this.syncNav(UI.tab));
+    wrap(UI, "applyAdmin", () => { this.syncNav(UI.tab); this.syncPickers(); });
+    wrap(Settings, "show", () => this.syncPickers());
+    wrap(Help, "render", () => this.syncPickers());
     wrap(Chat, "refreshModeUi", () => this.syncChips());
     wrap(Chat, "applyThreadToComposer", () => this.syncChips());
     wrap(Chat, "renderMessages", (r, t, active) => this.onRender(active));
@@ -116,12 +126,13 @@ const Mobile = {
     document.body.classList.toggle("is-mobile", on);
     const ti = $("taskInput");
     if (ti) {
-      if (!this._hint) this._hint = ti.placeholder;
-      ti.placeholder = on ? "Опишите задачу…" : this._hint;
+      // подсказку задаёт Chat.applyThreadKind (в комнате она другая) — на десктопе не трогаем
+      if (on) { if (!this._hint) this._hint = ti.placeholder; ti.placeholder = "Опишите задачу…"; }
+      else if (this._hint) { ti.placeholder = this._hint; this._hint = ""; }
     }
     if (on) {
       $("app").classList.add("sidebar-collapsed");
-      this.syncNav(UI.tab); this.syncChips(); this.resetPage(UI.tab);
+      this.syncNav(UI.tab); this.syncChips(); this.resetPage(UI.tab); this.syncPickers();
     } else {
       this.closeSheet();
       $("app").classList.remove("sidebar-collapsed");
@@ -131,7 +142,7 @@ const Mobile = {
 
   /** Контролы композера существуют в одном экземпляре и переезжают в шторку. */
   composerParts() {
-    return [document.querySelector(".ctl-row"), $("panel-plan"), $("panel-council")].filter(Boolean);
+    return [document.querySelector(".ctl-row"), $("panel-plan"), $("panel-council"), $("panel-lab")].filter(Boolean);
   },
   toSheet() {
     const host = $("sheetComposer"); if (!host) return;
@@ -150,35 +161,88 @@ const Mobile = {
     const primary = this.NAV.map(n => n.tab);
     nav.querySelectorAll("button").forEach(b => {
       const t = b.dataset.tab;
-      b.classList.toggle("active", t ? t === tab : !primary.includes(tab));
+      const active = t ? t === tab : !primary.includes(tab);
+      b.classList.toggle("active", active);
+      if (active) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    const mt = $("mTitle"); if (mt) mt.textContent = this.TAB_TITLE[tab] || "";
+    const mt = $("mTitle");
+    if (mt) {
+      mt.textContent = this.TAB_TITLE[tab] || "";
+      mt.title = mt.textContent;
+    }
+  },
+
+  picker(nav, label, activate) {
+    const holder = document.createElement("label");
+    holder.className = "mobile-section-picker";
+    holder.textContent = label;
+    const select = document.createElement("select");
+    holder.append(select);
+    nav.before(holder);
+    const picker = {nav, select, rows: []};
+    select.addEventListener("change", () => {
+      const row = picker.rows[Number(select.value) - 1];
+      if (row) activate(row);
+      if (nav.id === "helpNav") select.value = "";
+    });
+    return picker;
+  },
+
+  syncPickers() {
+    if (!this.on()) return;
+    for (const picker of [...this.settingsPickers, this.helpPicker]) {
+      const {nav, select} = picker;
+      const rows = [...nav.querySelectorAll("button, a")].filter(node => node.style.display !== "none");
+      const titles = rows.map(node => node.textContent.trim());
+      const sig = JSON.stringify(titles);
+      picker.rows = rows;
+      if (picker.sig !== sig) {
+        picker.sig = sig;
+        select.replaceChildren(new Option("Выбрать раздел", ""), ...titles.map((title, i) => new Option(title, i + 1)));
+      }
+      if (nav.id !== "helpNav") {
+        const current = rows.findIndex(node => node.classList.contains("active"));
+        select.value = current >= 0 ? String(current + 1) : "";
+      }
+    }
   },
 
   more() {
-    const items = [
-      { tab: "users", icon: "👥", label: "Пользователи", sub: "кто подключён, скорость канала" },
-      { tab: "settings", icon: "⚙️", label: "Настройки", sub: "интерфейс, узлы, LLM, безопасность" },
-      { tab: "help", icon: "📖", label: "Справка", sub: "как устроен кластер" },
-    ];
-    if (State.isAdmin) items.push({ tab: "admin", icon: "🛡", label: "Админ", sub: "карта сети, команды узлам" });
+    const primary = new Set(this.NAV.map(n => n.tab));
+    const sections = [...document.querySelectorAll(".rail .rail-sec")].map(heading => {
+      const buttons = [];
+      for (let item = heading.nextElementSibling; item && !item.matches(".rail-sec"); item = item.nextElementSibling) {
+        if (!item.matches("button.tab[data-tab]") || item.style.display === "none" || primary.has(item.dataset.tab)) continue;
+        const tab = item.dataset.tab;
+        if (tab === "neurolab" && !NeuroLab.available()) continue;
+        buttons.push(`<button type="button" class="${UI.tab === tab ? "active" : ""}" data-mobile-tab="${esc(tab)}">
+          ${item.querySelector("svg").outerHTML}<span>${esc(item.querySelector(".tl").textContent)}</span></button>`);
+      }
+      return buttons.length ? `<h5>${esc(heading.textContent)}</h5><div class="sheet-list">${buttons.join("")}</div>` : "";
+    }).join("");
     const extra = [
       { act: "theme", icon: document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙", label: "Сменить тему" },
+      { act: "zoom-", icon: "➖", label: "Уменьшить интерфейс", sub: `сейчас ${Math.round(UI.zoomLevel() * 100)}%` },
+      { act: "zoom+", icon: "➕", label: "Увеличить интерфейс", sub: "100% — пункт ниже" },
+      { act: "zoom0", icon: "↺", label: "Масштаб 100%" },
       { act: "tunnel", icon: "🌐", label: "Скопировать адрес хаба", sub: `${State.tunnel}:${State.port}` },
     ];
     if (this.installEvent) extra.unshift({ act: "install", icon: "📲", label: "Установить приложение", sub: "ярлык на домашний экран" });
     if (State.you && State.you.auth_enabled) extra.push({ act: "logout", icon: "⎋", label: "Выйти" });
 
-    this.sheet("Ещё", `<div class="sheet-list">
-      ${items.map(i => `<button class="${UI.tab === i.tab ? "active" : ""}" onclick="Mobile.go('${i.tab}')"><i>${i.icon}</i><span>${i.label}<span class="sub">${esc(i.sub)}</span></span></button>`).join("")}
-      <div style="height:1px;background:var(--line);margin:6px 0"></div>
+    this.sheet("Разделы хаба", `${sections}<h5>Устройство</h5><div class="sheet-list">
       ${extra.map(i => `<button onclick="Mobile.act('${i.act}')"><i>${i.icon}</i><span>${i.label}${i.sub ? `<span class="sub">${esc(i.sub)}</span>` : ""}</span></button>`).join("")}
     </div>`);
+    $("sheetBody").querySelectorAll("[data-mobile-tab]").forEach(button =>
+      button.addEventListener("click", () => this.go(button.dataset.mobileTab)));
   },
 
   act(what) {
     this.closeSheet();
     if (what === "theme") UI.toggleTheme();
+    else if (what === "zoom-") UI.zoomStep(-1);
+    else if (what === "zoom+") UI.zoomStep(1);
+    else if (what === "zoom0") UI.setZoom(1);
     else if (what === "tunnel") UI.copyTunnel();
     else if (what === "logout") Auth.logout();
     else if (what === "install" && this.installEvent) { this.installEvent.prompt(); this.installEvent = null; }
@@ -195,8 +259,10 @@ const Mobile = {
     if (single && nodeTxt) chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer()">🖥 ${esc(nodeTxt)}</button>`);
     if (Chat.mode === "hybrid") chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer('plan')">🧩 План</button>`);
     if (Chat.mode === "council") chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer('council')">🤝 Участники</button>`);
+    if (Lab.isLabMode(Chat.mode)) chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer('lab')">🧪 Настройки AML</button>`);
     if (skillTxt) chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer()">${esc(skillTxt)}</button>`);
     if ($("noRoles") && $("noRoles").checked) chips.push(`<button class="m-chip on" onclick="Mobile.sheetComposer()">🚫 без ролей</button>`);
+    if ($("noHistory") && $("noHistory").checked) chips.push(`<button class="m-chip on" onclick="Mobile.sheetComposer()">🙈 не читать чат</button>`);
     if ($("toolsOn") && $("toolsOn").checked && State.isAdmin) chips.push(`<button class="m-chip on" onclick="Mobile.sheetComposer()">🖥 Агент ПК</button>`);
     chips.push(`<button class="m-chip" onclick="Mobile.sheetComposer()">🎛 Параметры</button>`);
     const html = chips.join("");
@@ -216,14 +282,23 @@ const Mobile = {
   // ---- шторка --------------------------------------------------------------
   sheet(title, html) {
     this.toComposer();                       // не дать уничтожить контролы при перерисовке
-    $("sheetBody").innerHTML = (title ? `<h4>${esc(title)}</h4>` : "") + html;
-    $("sheetWrap").classList.add("open");
+    const wrap = $("sheetWrap");
+    if (!wrap.classList.contains("open")) this.sheetTrigger = document.activeElement;
+    $("mobileSheetTitle").textContent = title;
+    $("sheetBody").innerHTML = html;
+    wrap.inert = false;
+    wrap.classList.add("open");
+    $("sheet").scrollTop = 0;
+    wrap.querySelector("[data-sheet-close]").focus({preventScroll: true});
   },
   closeSheet() {
     const w = $("sheetWrap"); if (!w || !w.classList.contains("open")) return;
     this.toComposer();
     w.classList.remove("open");
+    this.sheetTrigger?.focus({preventScroll: true});
+    w.inert = true;
     $("sheetBody").innerHTML = "";
+    this.sheetTrigger = null;
     this.syncChips();
   },
   closeDrawer() { if (this.on()) $("app").classList.add("sidebar-collapsed"); },
@@ -293,12 +368,17 @@ const Mobile = {
   keyboard() {
     const vv = window.visualViewport; if (!vv) return;
     const onResize = () => {
-      if (!this.on()) return;
-      const open = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) > 120;
-      document.body.classList.toggle("kbd-open", open);
-      const nav = $("mobileNav"); if (nav) nav.style.display = open ? "none" : "";
-      const main = document.querySelector(".main"); if (main) main.style.paddingBottom = open ? "0px" : "";
+      const inset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      const editing = document.activeElement?.matches("textarea, input:not([type=checkbox]):not([type=radio]), [contenteditable=true]");
+      const open = (this.on() || this.tabletTouch.matches) && editing && Math.abs(vv.scale - 1) < 0.05 && inset > 120;
+      document.body.classList.toggle("kbd-open", !!open);
+      document.body.style.setProperty("--mobile-visible-height", open ? Math.round(vv.height) + "px" : "");
+      document.body.style.setProperty("--mobile-keyboard-inset", open ? Math.round(inset) + "px" : "");
     };
+    this.mq.addEventListener("change", onResize);
+    this.tabletTouch.addEventListener("change", onResize);
+    document.addEventListener("focusin", onResize);
+    document.addEventListener("focusout", () => setTimeout(onResize, 0));
     vv.addEventListener("resize", onResize);
     vv.addEventListener("scroll", onResize);
   },

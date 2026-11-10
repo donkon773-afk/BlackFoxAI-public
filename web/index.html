@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BlackFox AI Workstation — кластер LLM-узлов</title>
-  <meta name="theme-color" content="#070a10">
+  <meta name="theme-color" content="#07070d">
   <meta name="color-scheme" content="dark light">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,32 +13,113 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icons/icon-48.png">
   <link rel="apple-touch-icon" href="/icons/icon-180.png">
-  <link rel="stylesheet" href="/style.css?v=11">
-  <link rel="stylesheet" href="/mobile.css?v=11">
+  <link rel="stylesheet" href="/style.css?v=20261108a">
+  <link rel="stylesheet" href="/mobile.css?v=19">
+  <link rel="stylesheet" href="/terminal.css?v=8">
+<link rel="stylesheet" href="/hub_workspace.css?v=2">
+<link rel="stylesheet" href="/term_studio.css?v=15">
+<link rel="stylesheet" href="/agentsys.css?v=1">
+<script src="/i18n-en.js?v=20261110" defer></script>
+<script src="/i18n.js?v=20261110" defer></script>
 </head>
 <body>
-<div class="app" id="app">
+<!-- Иконки интерфейса: линейные, цвет берут из currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bfMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--accent) 80%, #fff)"/><stop offset="1" style="stop-color: var(--signal)"/></linearGradient>
+  </defs>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L4.8 18a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.4 15h9.2"/></symbol>
+  <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5.5" r="1.9"/><circle cx="19" cy="5.5" r="1.9"/><circle cx="5" cy="18.5" r="1.9"/><circle cx="19" cy="18.5" r="1.9"/><path d="M6.4 6.9l3.7 3.3M17.6 6.9l-3.7 3.3M6.4 17.1l3.7-3.3M17.6 17.1l-3.7-3.3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-role" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.1"/><path d="M5.8 16.2c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10h4M14.5 13.2h3"/></symbol>
+  <symbol id="i-synapse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 9V3.5M9.5 13.6 4.5 17M14.5 13.6l5 3.4M9.2 10.8 3.5 9M14.8 10.8l5.7-1.8"/><circle cx="12" cy="3" r=".9"/><circle cx="4" cy="17.4" r=".9"/><circle cx="20" cy="17.4" r=".9"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.2a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.4 3.4 0 0 0 7 18.5z"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-logs" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h7"/><circle cx="4.8" cy="6.5" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17.5" r="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.4 3.3-5 6-5s5.2 1.6 6 5"/><path d="M16 4.6a3 3 0 0 1 0 6.1M18 15.2c1.6.7 2.6 2.2 3 4.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M9 13h.01M15 13h.01M9.5 16h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.6" r="1"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 4.5h3.5v15H4zM9.5 4.5H13v15H9.5z"/><path d="M15 5.6l3.3-.9 3.2 14.4-3.3.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-room" viewBox="0 0 24 24"><path d="M3 6.5h12v8H8l-5 3.5z"/><path d="M15 10h6v8.5L18 16h-5"/></symbol>
+  <symbol id="i-bfox" viewBox="0 0 32 32"><path d="M4 5l7.5 6.5h9L28 5l-1.8 12.6L16 27 5.8 17.6z" fill="url(#bfMark)" stroke="none"/><path d="M11.5 11.5L16 27l4.5-15.5M5.8 17.6H26.2" stroke="rgba(7,7,13,.55)" stroke-width="1.1" fill="none"/><circle cx="11.5" cy="15.6" r="1.5" fill="#07070d" stroke="none"/><circle cx="20.5" cy="15.6" r="1.5" fill="#07070d" stroke="none"/></symbol>
+</svg>
 
-  <!-- ===== Sidebar: chat threads ===== -->
+<div class="app" id="app" data-view="chat">
+
+  <!-- ===== Навигация: все разделы хаба на виду, по группам ===== -->
+  <nav class="rail" id="rail">
+    <div class="rail-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32"><use href="#i-bfox"/></svg>
+      <div class="rail-brand-t">
+        <div class="brand-title">BlackFox</div>
+        <div class="brand-sub">нейросеть узлов</div>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="rail-group">
+        <div class="rail-sec">Работа</div>
+        <button class="tab active" data-tab="chat" onclick="UI.showTab('chat')" title="Чат с узлами кластера"><svg class="ic"><use href="#i-chat"/></svg><span class="tl">Чат</span></button>
+        <button class="tab" data-tab="tasks" onclick="UI.showTab('tasks')" title="Личные задачи, очередь и история запусков"><svg class="ic"><use href="#i-logs"/></svg><span class="tl">Задачи</span></button>
+        <button class="tab" data-tab="lab" onclick="UI.showTab('lab')" title="Тестовая среда: тот же чат, но узлы обмениваются замечаниями через AML"><svg class="ic"><use href="#i-flask"/></svg><span class="tl">test-lab</span></button>
+      </div>
+      <div class="rail-group">
+        <div class="rail-sec">Кластер</div>
+        <button class="tab" data-tab="telemetry" onclick="UI.showTab('telemetry')" title="Карта кластера и телеметрия узлов"><svg class="ic"><use href="#i-nodes"/></svg><span class="tl">Узлы</span></button>
+        <button class="tab" data-tab="models" onclick="UI.showTab('models')" title="Модели на узлах"><svg class="ic"><use href="#i-cube"/></svg><span class="tl">Модели</span></button>
+        <button class="tab" data-tab="prompts" onclick="UI.showTab('prompts')" title="Системные промпты узлов"><svg class="ic"><use href="#i-role"/></svg><span class="tl">Промпт-роли</span></button>
+      </div>
+      <div class="rail-group">
+        <div class="rail-sec">Лаборатория</div>
+        <button class="tab admin-only" data-tab="cog" onclick="UI.showTab('cog')" style="display:none" title="Функциональная сеть: модели решают микрозадачи и проверяют друг друга"><svg class="ic"><use href="#i-synapse"/></svg><span class="tl">Сеть</span></button>
+        <button class="tab admin-only" data-tab="sky" onclick="UI.showTab('sky')" style="display:none" title="Sky Support: облачные агенты в помощь кластеру"><svg class="ic"><use href="#i-cloud"/></svg><span class="tl">Sky</span><span class="cnt badge warn"></span></button>
+        <button class="tab admin-only" data-tab="agents" onclick="UI.showTab('agents')" style="display:none" title="Агентные системы: каталог агентов кластера с интерактивными панелями"><svg class="ic"><use href="#i-agents"/></svg><span class="tl">Агенты</span></button>
+      </div>
+      <div class="rail-group">
+        <div class="rail-sec">Знания</div>
+        <button class="tab" data-tab="atlases" onclick="UI.showTab('atlases')" title="Библиотека интерактивных атласов: нейросети, хаб BlackFox, Jev"><svg class="ic"><use href="#i-library"/></svg><span class="tl">Атласы</span></button>
+        <button class="tab" data-tab="help" onclick="UI.showTab('help')" title="Как устроен кластер"><svg class="ic"><use href="#i-book"/></svg><span class="tl">Справка</span></button>
+      </div>
+      <div class="rail-group">
+        <div class="rail-sec">Система</div>
+        <button class="tab admin-only" data-tab="terminal" onclick="UI.showTab('terminal')" style="display:none" title="Терминал: панель MCP-сервера — схема сети, консоль, логи, подключения"><svg class="ic"><use href="#i-term"/></svg><span class="tl">Терминал</span></button>
+        <button class="tab super-admin-only" data-tab="logs" onclick="UI.showTab('logs')" style="display:none" title="Журнал с текстами запросов и ответов: только для супер-администратора"><svg class="ic"><use href="#i-logs"/></svg><span class="tl">Логи</span></button>
+        <button class="tab admin-only" data-tab="admin" onclick="UI.showTab('admin')" style="display:none" title="Карта сети, подключение устройств, команды узлам"><svg class="ic"><use href="#i-shield"/></svg><span class="tl">Админ</span></button>
+        <button class="tab" data-tab="users" onclick="UI.showTab('users')" title="Подключённые устройства и профиль"><svg class="ic"><use href="#i-users"/></svg><span class="tl">Пользователи</span></button>
+        <button class="tab" data-tab="settings" onclick="UI.showTab('settings')" title="Личные настройки интерфейса и памяти"><svg class="ic"><use href="#i-sliders"/></svg><span class="tl">Настройки</span></button>
+      </div>
+    </div>
+    <div class="rail-foot">
+      <button class="tab rail-fold" onclick="Shell.toggleRail()" title="Свернуть / развернуть навигацию"><svg class="ic"><use href="#i-chev"/></svg><span class="tl">Свернуть</span></button>
+    </div>
+  </nav>
+
+  <!-- ===== Ветки чатов (только в «Чате» и test-lab) ===== -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-head">
-      <div class="brand">
-        <span class="brand-logo">🦊</span>
-        <div style="min-width:0">
-          <div class="brand-title">BLACKFOX AI</div>
-          <div class="brand-sub">Кластер LLM-узлов</div>
-        </div>
-      </div>
-      <button class="btn ghost icon" onclick="UI.toggleSidebar()" title="Скрыть панель">◀</button>
+      <div class="sb-title">Ветки</div>
+      <button class="btn ghost icon" onclick="UI.toggleSidebar()" title="Скрыть панель веток"><svg class="ic"><use href="#i-chev"/></svg></button>
     </div>
     <div class="sb-actions">
-      <button class="btn primary grow" onclick="Threads.create()">＋ Новый чат</button>
+      <button class="btn primary grow" onclick="Threads.create()" title="Личная ветка с моделью: её не видят другие пользователи"><svg class="ic"><use href="#i-plus"/></svg> Личный чат</button>
+      <button class="btn grow" onclick="Threads.createRoom()" title="Общая комната для переписки между пользователями; модель можно подключить"><svg class="ic"><use href="#i-room"/></svg> Комната</button>
     </div>
     <div class="sb-search row">
       <input type="text" id="threadSearch" placeholder="Поиск по веткам…" oninput="Threads.render()" class="grow">
       <div class="seg mini" id="threadFilter">
-        <button data-f="mine" onclick="Threads.setFilter('mine')" title="Только мои ветки">Мои</button>
-        <button data-f="all" class="active" onclick="Threads.setFilter('all')" title="Ветки всех пользователей">Все</button>
+        <button data-f="mine" onclick="Threads.setFilter('mine')" title="Только мои личные ветки">Мои</button>
+        <button data-f="rooms" onclick="Threads.setFilter('rooms')" title="Общие комнаты">Комнаты</button>
+        <button data-f="all" class="active" onclick="Threads.setFilter('all')" title="Всё, что вам доступно">Все</button>
       </div>
     </div>
     <div class="thread-list" id="threadList"></div>
@@ -59,23 +140,30 @@
   <!-- ===== Main ===== -->
   <div class="main">
     <header class="topbar">
-      <button class="btn ghost icon" id="sidebarOpenBtn" onclick="UI.toggleSidebar()" title="Ветки чатов">☰</button>
-      <nav class="tabs" id="tabs">
-        <button class="tab active" data-tab="chat" onclick="UI.showTab('chat')">💬 <span class="tl">Чат</span></button>
-        <button class="tab" data-tab="telemetry" onclick="UI.showTab('telemetry')">📊 <span class="tl">Телеметрия</span></button>
-        <button class="tab" data-tab="prompts" onclick="UI.showTab('prompts')">🧠 <span class="tl">Промпт-роли</span></button>
-        <button class="tab" data-tab="models" onclick="UI.showTab('models')">🧮 <span class="tl">Модели</span></button>
-        <button class="tab" data-tab="users" onclick="UI.showTab('users')">👥 <span class="tl">Пользователи</span></button>
-        <button class="tab" data-tab="help" onclick="UI.showTab('help')">📖 <span class="tl">Справка</span></button>
-        <button class="tab" data-tab="settings" onclick="UI.showTab('settings')">⚙️ <span class="tl">Настройки</span></button>
-        <button class="tab admin-only" data-tab="admin" onclick="UI.showTab('admin')" style="display:none">🛡 <span class="tl">Админ</span></button>
-      </nav>
+      <button class="btn ghost icon" id="sidebarOpenBtn" onclick="UI.toggleSidebar()" title="Ветки чатов"><svg class="ic"><use href="#i-panel"/></svg></button>
+      <div class="page-head">
+        <div class="page-title" id="pageTitle">Чат</div>
+        <div class="page-sub" id="pageSub">разговор с узлами кластера</div>
+      </div>
+      <button class="cmdk" onclick="Shell.palette()" title="Разделы, ветки, узлы и команды (Ctrl+K)"><svg class="ic"><use href="#i-search"/></svg><span>Перейти или выполнить…</span><span class="kbd">Ctrl K</span></button>
       <div class="topbar-right">
-        <div class="cluster-pill" id="clusterPill" title="Состояние узлов"><span class="dots" id="clusterDots"></span><span id="clusterText">—</span></div>
-        <div class="cluster-pill tunnel-pill" id="tunnelPill" onclick="UI.copyTunnel()" title="Скопировать адрес для доступа через Tailscale">🌐 <span id="tunnelText">…</span></div>
-        <button class="btn ghost icon" id="themeBtn" onclick="UI.toggleTheme()" title="Тема">🌙</button>
+        <button class="btn sm stepup-btn" id="stepupBtn" type="button" style="display:none" title="Подтвердить пароль супер-админа на 5 минут: опасные действия (в том числе в «Лаборатории») пройдут без окна пароля">🔐<span class="bl"> Подтвердить пароль</span></button>
+        <button class="btn sm danger halt-btn" id="haltBtn" type="button" style="display:none" title="Kill-switch: остановить всё исполнение на кластере (супер-админ, без пароля)">⛔<span class="bl"> Стоп</span></button>
+        <div class="cluster-pill" id="clusterPill" title="Состояние узлов" onclick="UI.showTab('telemetry')"><span class="dots" id="clusterDots"></span><span id="clusterText">—</span></div>
+        <div class="cluster-pill tunnel-pill" id="tunnelPill" onclick="UI.copyTunnel()" title="Скопировать адрес для доступа через Tailscale"><svg class="ic"><use href="#i-globe"/></svg><span id="tunnelText">…</span></div>
+        <div class="zoom-ctl" title="Масштаб интерфейса этого устройства (Ctrl+Alt+−, Ctrl+Alt+=, Ctrl+Alt+0)">
+          <button class="btn ghost icon" onclick="UI.zoomStep(-1)" title="Уменьшить интерфейс (Ctrl+Alt+−)">−</button>
+          <button class="btn ghost sm zoom-pct" id="zoomPct" onclick="UI.setZoom(1)" title="Вернуть 100%">100%</button>
+          <button class="btn ghost icon" onclick="UI.zoomStep(1)" title="Увеличить интерфейс (Ctrl+Alt+=)">+</button>
+          <button class="btn ghost icon" onclick="UI.zoomFit()" title="Вписать в экран: на маленьком экране интерфейс сам уменьшается, чтобы всё помещалось">⤢</button>
+        </div>
+        <button class="btn ghost icon" id="themeBtn" onclick="UI.toggleTheme()" title="Тема"><svg class="ic th-dark"><use href="#i-moon"/></svg><svg class="ic th-light"><use href="#i-sun"/></svg></button>
       </div>
     </header>
+    <!-- kill-switch включён: плашка над любым разделом (заполняет Halt в security.js) -->
+    <div class="halt-bar" id="haltBar" role="alert" hidden></div>
+    <!-- вход ещё выключен: «Через N дней вход станет обязательным» (Bastion Э1, §6.1; заполняет LoginBanner в security.js) -->
+    <div class="halt-bar" id="enforceBar" role="status" hidden style="background:color-mix(in srgb, var(--warn) 16%, var(--bg-1));border-bottom-color:var(--warn)"></div>
 
     <!-- ===== Chat ===== -->
     <section class="view active" id="view-chat">
@@ -83,14 +171,33 @@
       <div class="chat-head">
         <input class="chat-title" id="chatTitle" value="" placeholder="Название ветки" onchange="Threads.renameCurrent(this.value)">
         <span class="muted small" id="chatMeta"></span>
+        <span class="chat-badges" id="chatBadges"></span>
+        <button class="btn sm lab-only" onclick="Lab.showGuide()" title="Что такое test-lab и как читать результат">ℹ<span class="bl"> Инструкция</span></button>
+        <button class="btn sm" id="btnRoomPeople" onclick="Threads.showParticipants()" style="display:none" title="Кто участвует в этой комнате">👥<span class="bl"> Участники</span></button>
+        <button class="btn sm" id="btnReasoningHistory" type="button" onclick="ReasoningHistory.toggle()" aria-haspopup="dialog" aria-expanded="false" aria-controls="reasoningHistory" title="История размышлений моделей в этом чате">💭<span class="bl"> Размышления</span> <span id="reasoningHistoryCount">0</span></button>
         <button class="btn sm" onclick="Chat.exportThread()" title="Экспорт ветки в Markdown">⬇<span class="bl"> Экспорт</span></button>
         <button class="btn sm danger" onclick="Chat.clearThread()" title="Полностью очистить окно чата">🧹<span class="bl"> Очистить чат</span></button>
+        <section class="reasoning-history" id="reasoningHistory" role="dialog" aria-modal="false" aria-labelledby="reasoningHistoryTitle" hidden>
+          <div class="reasoning-history-head"><div><b id="reasoningHistoryTitle">История размышлений</b><div class="small muted" id="reasoningHistoryStatus" role="status"></div></div><button class="btn ghost sm" type="button" id="reasoningHistoryClose" onclick="ReasoningHistory.close()" aria-label="Закрыть историю размышлений">✕</button></div>
+          <p class="reasoning-history-note">Размышления, которые модели передали в этом чате. Сохраняются вместе с сообщениями.</p>
+          <div class="reasoning-history-list" id="reasoningHistoryList" tabindex="0" aria-label="Записи размышлений"></div>
+        </section>
       </div>
       <div class="messages" id="messages">
         <div class="empty" id="chatEmpty">
-          <div class="ico">💼</div>
-          <div class="t">Ветка пуста</div>
-          <div>Выберите режим работы узлов, skill и опишите задачу. <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> — отправить.</div>
+          <div class="chat-only">
+            <div class="ico"><svg viewBox="0 0 32 32"><use href="#i-bfox"/></svg></div>
+            <div class="t">Ветка пуста</div>
+            <div>Выберите режим работы узлов, skill и опишите задачу. <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> — отправить.</div>
+          </div>
+          <div class="lab-only lab-guide">
+            <div class="ico">🧪</div>
+            <div class="t">test-lab — тестовая среда AML</div>
+            <div id="labGuideShort">Тот же чат, но узлы передают друг другу замечания кадрами AML/2 — компактным машинным языком. Ответ вам приходит обычным текстом, а под ним — метрики: время, токены, сколько кадров принято.
+              <br><br><b>🧪 AML-консилиум</b> — работа через AML. <b>⚖ A/B</b> — те же черновики, замечания прозой и через AML, два ответа и таблица сравнения.
+              <br><br>Опишите задачу и нажмите <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span>. Участники и формат кадров — кнопка «🧪 Настройки AML».</div>
+            <button class="btn sm" style="margin-top:10px" onclick="Lab.showGuide()">ℹ Подробная инструкция</button>
+          </div>
         </div>
       </div>
       <div class="composer">
@@ -98,19 +205,26 @@
           <div class="seg" id="modeSeg">
             <button data-mode="single" class="active" onclick="Chat.setMode('single')" title="Запрос одному узлу (с историей ветки)">🎯 Один узел</button>
             <button data-mode="all" onclick="Chat.setMode('all')" title="Параллельно на всех включённых узлах, ответ каждого отдельно">⚡ Все узлы</button>
-            <button data-mode="pipeline" onclick="Chat.setMode('pipeline')" title="Последовательный конвейер по шагам из настроек">🔄 Конвейер</button>
+            <button data-mode="pipeline" onclick="Chat.setMode('pipeline')" title="Последовательный конвейер с редактируемыми этапами ветки">🔄 Конвейер</button>
             <button data-mode="hybrid" onclick="Chat.setMode('hybrid')" title="Свой план: этапы, в каждом — узлы параллельно; результаты идут дальше">🧩 Гибрид</button>
             <button data-mode="council" onclick="Chat.setMode('council')" title="Узлы пишут черновики, обсуждают их между собой, модератор выдаёт один общий ответ">🤝 Консилиум</button>
+            <button data-mode="sky" class="chat-only" style="display:none" onclick="Chat.setMode('sky')" title="Узел-диспетчер делит задачу: часть — локальным узлам, трудное — облачным агентам; потом собирает один ответ">☁ Sky</button>
+            <button data-mode="aml" class="lab-only aml-chat-mode" onclick="Chat.setMode('aml')" title="Участники готовят план и замечания через AML/2; модератор отвечает или исполняет задачу с Dev Mode">🧪 AML</button>
+            <button data-mode="aml_ab" class="lab-only" onclick="Chat.setMode('aml_ab')" title="Те же черновики, замечания прозой и кадрами AML: два ответа и таблица сравнения">⚖ A/B: проза ↔ AML</button>
           </div>
           <select id="targetNode" class="sm" onchange="Chat.onTargetChange()" title="Целевой узел"></select>
           <select id="targetModel" class="sm admin-only" style="max-width:300px" onchange="Chat.onModelPick(this.value)" title="Модель на целевом узле (только администратор)"></select>
           <button class="btn sm" id="planBtn" onclick="Chat.togglePanel('plan')" style="display:none">🧩 План ветки</button>
           <button class="btn sm" id="councilBtn" onclick="Chat.togglePanel('council')" style="display:none">🤝 Участники</button>
+          <button class="btn sm" id="labBtn" onclick="Chat.togglePanel('lab')" style="display:none">🧪 Настройки AML</button>
           <span class="small muted" id="planSummary"></span>
+          <label class="row small muted" id="pipelineProtocolLabel" style="display:none">Обмен между этапами <select id="pipelineProtocol" class="sm" onchange="Chat.onPipelineProtocol(this.value)"><option value="aml">AML</option><option value="text">Обычный текст</option></select></label>
           <span class="grow"></span>
           <select id="skillSelect" class="sm" onchange="Chat.onSkillChange(this.value)" title="Skill — готовый режим ответа"></select>
           <label class="row small muted chk" title="Узлы отвечают без своих системных промптов (только правило языка и skill)"><input type="checkbox" id="noRoles" onchange="Chat.onNoRoles(this.checked)"> без ролей</label>
+          <label class="row small muted chk" title="Узлы не получают историю этой ветки — только текущую задачу и приложенные файлы"><input type="checkbox" id="noHistory" onchange="Chat.onNoHistory(this.checked)"> не читать чат</label>
           <label class="row small muted chk admin-only" id="toolsLabel" title="Модель может выполнять команды PowerShell/bash на узлах, где это разрешено (Настройки → Узлы). Каждая команда показывается и ждёт подтверждения"><input type="checkbox" id="toolsOn" onchange="Chat.onTools(this.checked)"> 🖥 Агент ПК</label>
+          <label class="row small muted chk chat-only" id="skyLabel" style="display:none"><input type="checkbox" id="skyOn" onchange="Sky.onToggle(this.checked)"> ☁ Sky</label>
           <div class="pop-anchor">
             <button class="btn sm" onclick="UI.togglePopover('paramsPop')">🎛</button>
             <div class="popover" id="paramsPop" style="right:0; bottom:34px;">
@@ -126,24 +240,49 @@
               </div>
             </div>
           </div>
+          <div class="gui-controls" id="guiControls" style="display:none">
+            <label class="row small chk admin-only" id="devModeLabel" title="Разрешить модели видеть экран и управлять мышью и клавиатурой одного узла Windows"><input type="checkbox" id="devModeOn" onchange="Chat.onDevMode(this.checked)"> 🖱 GUI — управление ПК</label>
+            <label class="row small muted admin-only" id="guiTargetLabel" style="display:none">Управляемый ПК <select id="guiTargetNode" class="sm" onchange="Chat.onGuiTargetChange(this.value)" title="Компьютер Windows, который получает GUI-действия. Может отличаться от узла модели."></select></label>
+            <label class="row small muted admin-only" id="guiApprovalLabel" style="display:none">Одобрения GUI <select id="guiApproval" class="sm" title="Выбор действует только на следующий запуск; после отправки вернётся общая настройка"><option value="default">Как в общих настройках</option><option value="auto">Без одобрений — эта задача</option><option value="confirm">Подтверждать действия — эта задача</option></select><button class="btn sm" onclick="UI.showTab('settings');Settings.show('conn')">Для всех задач</button></label>
+          </div>
         </div>
         <div class="panel" id="panel-plan" style="display:none"></div>
         <div class="panel" id="panel-council" style="display:none"></div>
+        <div class="panel" id="panel-lab" style="display:none"></div>
         <div class="attach-chips" id="attachChips" style="display:none"></div>
         <div class="send-row">
           <button class="btn btn-send btn-attach" id="btnAttach" title="Приложить файлы (документы, код, таблицы, изображения). Можно перетащить в поле или вставить из буфера" onclick="Chat.pickFiles()">📎</button>
           <input type="file" id="fileInput" multiple style="display:none" onchange="Chat.addFiles(this.files); this.value=''">
           <textarea id="taskInput" rows="2" placeholder="Опишите задачу или вставьте код… (Ctrl+Enter — отправить, Shift+Enter — новая строка)"></textarea>
+          <button class="btn btn-send" id="btnSay" onclick="Chat.say()" style="display:none" title="Отправить сообщение участникам комнаты, не обращаясь к модели">💬<span class="bl"> В комнату</span></button>
           <button class="btn primary btn-send" id="btnSend" onclick="Chat.submit()">🚀<span class="bl"> Запустить</span></button>
+          <button class="btn btn-send" id="btnSteer" onclick="Chat.steer()" style="display:none" title="Дописать указание/коррекцию в идущую задачу — модель учтёт его на следующем шаге">✎<span class="bl"> Вмешаться</span></button>
           <button class="btn danger btn-send" id="btnStop" onclick="Chat.stop()" style="display:none">■<span class="bl"> Стоп</span></button>
         </div>
         <div class="hint"><span id="composerHint">Готово к работе</span><span class="row"><label class="row small muted chk"><input type="checkbox" id="autoScroll" checked> автопрокрутка</label><span id="statusText">Кластер в режиме ожидания</span></span></div>
       </div>
     </section>
 
+    <!-- ===== Sky Support ===== -->
+    <section class="view" id="view-sky">
+      <div class="scroll users-wrap" id="skyWrap"><div class="muted">Загрузка…</div></div>
+    </section>
+
+    <section class="view" id="view-cog">
+      <div class="scroll users-wrap" id="cogWrap"><div class="muted">Загрузка…</div></div>
+    </section>
+
+    <!-- ===== Лаборатория NeuroLaB (синапс): тот же интерфейс площадки, встроенный с этого же адреса ===== -->
+
+
     <!-- ===== Telemetry ===== -->
     <section class="view" id="view-telemetry">
       <div class="scroll tel-wrap">
+        <div class="card">
+          <div class="card-h"><svg class="ic"><use href="#i-nodes"/></svg> Карта кластера <span class="muted small" id="telMapNote"></span><span class="grow"></span><span class="muted small">клик по узлу — действия</span></div>
+          <div class="tel-map" id="telMap"></div>
+        </div>
+        <div><b>⚡ Общая мощность кластера</b><div class="tel-host" id="clusterPower"></div></div>
         <div class="row" style="justify-content:space-between">
           <div><b>Хост-машина</b> <span class="muted small" id="hostName"></span></div>
           <div class="row small muted">Обновление: <span id="telTs">—</span> <button class="btn sm" onclick="Telemetry.refresh(true)">↻</button></div>
@@ -185,6 +324,16 @@
       </div>
     </section>
 
+    <!-- ===== Агентные системы: каталог агентов (agent_systems/registry.json, agentsys.js), панели — web/agents/<id>/ ===== -->
+    <section class="view" id="view-agents">
+      <div class="atlas-wrap" id="agentsWrap"><div class="muted" style="padding:20px">Загрузка…</div></div>
+    </section>
+
+    <!-- ===== Атласы: библиотека интерактивных учебников (web/atlas/, atlases.js) ===== -->
+    <section class="view" id="view-atlases">
+      <div class="atlas-wrap" id="atlasWrap"><div class="muted" style="padding:20px">Загрузка…</div></div>
+    </section>
+
     <!-- ===== Help ===== -->
     <section class="view" id="view-help">
       <div class="help-wrap">
@@ -193,6 +342,8 @@
       </div>
     </section>
 
+    <section class="view" id="view-tasks"><div class="hub-workspace work-panel"><div id="workNativeTasks"></div><details id="workLegacyLab"><summary>Исходная площадка NeuroLaB</summary><p id="workLabStatus" class="muted"></p><iframe id="neurolabFrame" class="work-board" title="Исходная площадка NeuroLaB" referrerpolicy="no-referrer"></iframe></details></div></section>
+    <section class="view" id="view-config"><div class="work-heading"><h2>Настройки хаба</h2><button class="btn sm" onclick="UI.showTab('admin')">К администрации</button></div><div class="settings-wrap"><nav class="settings-nav"></nav><div class="settings-body"></div></div></section>
     <!-- ===== Settings ===== -->
     <section class="view" id="view-settings">
       <div class="settings-wrap">
@@ -203,6 +354,8 @@
           <button data-s="modes" class="admin-only" onclick="Settings.show('modes')">🔄 Конвейер и консилиум</button>
           <button data-s="skills" class="admin-only" onclick="Settings.show('skills')">✨ Skills</button>
           <button data-s="conn" class="admin-only" onclick="Settings.show('conn')">🌐 Подключение и доступ</button>
+          <button data-s="memory" onclick="Settings.show('memory')">◈ Память моделей</button>
+          <button data-s="environment" class="admin-only" onclick="Settings.show('environment')">⌘ Среда и выполнение</button>
           <button data-s="security" class="admin-only" onclick="Settings.show('security')">🔒 Безопасность</button>
         </nav>
         <div class="settings-body">
@@ -210,16 +363,17 @@
             <h2>Интерфейс</h2>
             <div class="desc">Хранится в браузере этого устройства.</div>
             <div class="grid-3">
-              <div class="field"><label>Тема</label><select id="uiTheme"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select></div>
+              <div class="field"><label>Тема</label><select id="uiTheme"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="amber">Янтарная</option><option value="green">Зелёная</option><option value="orange">Оранжевая</option><option value="red">Красная</option><option value="system">Как в системе (тёмная / светлая)</option></select><span class="hint">Кнопка темы в шапке перебирает все темы по кругу</span></div>
               <div class="field"><label>Размер шрифта</label><input type="number" id="uiFont" min="11" max="18"></div>
+              <div class="field"><label>Масштаб интерфейса</label><select id="uiZoom"><option value="auto">Вписать в экран (авто)</option><option value="0.6">60%</option><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option><option value="1">100%</option><option value="1.1">110%</option><option value="1.2">120%</option><option value="1.3">130%</option><option value="1.4">140%</option><option value="1.5">150%</option></select><span class="hint">Весь интерфейс целиком; кнопки − / + в шапке, Ctrl+Alt+− / =</span></div>
               <div class="field"><label>Плотность</label><select id="uiDensity"><option value="comfortable">Обычная</option><option value="compact">Компактная</option></select></div>
-              <div class="field"><label>Акцент</label><div class="swatches" id="uiSwatches"></div></div>
+              <div class="field"><label>Акцент</label><div class="swatches" id="uiSwatches"></div><span class="hint">Для тёмной и светлой тем; в цветных темах акцент задаёт сама тема</span></div>
               <div class="field"><label>Интервал обновления (мс)</label><input type="number" id="uiPoll" min="500" max="10000" step="250"></div>
               <div class="field"><label>Ширина панели веток (px)</label><input type="number" id="uiSidebar" min="200" max="420" step="10"></div>
             </div>
             <div class="row wrap" style="gap:18px">
               <label class="row"><input type="checkbox" id="uiStrip"> Показывать панель узлов над чатом</label>
-              <label class="row"><input type="checkbox" id="uiReasoning"> Раскрывать блок «размышления» по умолчанию</label>
+              <label class="row"><input type="checkbox" id="uiReasoning"> Раскрывать записи в истории размышлений</label>
               <label class="row"><input type="checkbox" id="uiConfirmClear"> Подтверждать очистку чата</label>
             </div>
             <div class="row"><button class="btn primary" onclick="Settings.saveUi()">Применить</button><button class="btn" onclick="Settings.resetUi()">По умолчанию</button></div>
@@ -273,6 +427,8 @@
             <div class="row"><button class="btn" onclick="Settings.addSkill()">＋ Свой skill</button><span class="grow"></span><button class="btn primary" onclick="Settings.saveSkills()">Сохранить</button><button class="btn" onclick="Settings.reset('skills')">По умолчанию</button></div>
           </div>
 
+          <div class="settings-section" id="s-memory"><div id="hubMemorySettings"></div></div>
+          <div class="settings-section" id="s-environment"><div id="hubEnvironmentSettings"></div></div>
           <div class="settings-section" id="s-security"></div>
 
           <div class="settings-section" id="s-conn">
@@ -288,12 +444,103 @@
               <div class="field"><label>Объём замера (байт)</label><input type="number" data-s="telemetry" data-k="speedtest_bytes" min="100000" step="100000"></div>
               <div class="field"><label>Длина истории графиков (точек)</label><input type="number" data-s="telemetry" data-k="history_len" min="20" max="600"></div>
               <div class="field"><label>Режим администратора</label><select data-s="admin" data-k="enabled"><option value="true">только хост-машина (и IP ниже)</option><option value="false">все пользователи — администраторы</option></select></div>
-              <div class="field" style="grid-column: span 2"><label>Дополнительные IP администраторов (через запятую)</label><input type="text" data-s="admin" data-k="extra_ips" placeholder="100.64.0.10, 100.64.0.11"></div>
+              <div class="field" style="grid-column: span 2"><label>Дополнительные IP администраторов — не действует (Bastion Э1: роль по адресу не выдаётся, только вход по паролю)</label><input type="text" data-s="admin" data-k="extra_ips" disabled placeholder="—"></div>
               <div class="field"><label>Узел-исполнитель команд администратора</label><select data-s="admin" data-k="command_node" id="adminCommandNode"></select><span class="hint">Какая LLM переводит команду на естественном языке в действие. Пусто — сам целевой узел.</span></div>
+              <div class="field"><label>Одобрения GUI — для всех агентов</label><select data-s="tools" data-k="gui_approve" id="guiApprovalDefault"><option value="auto">Без одобрений</option><option value="confirm">Подтверждать каждое действие</option></select><span class="hint">Общее правило для новых задач Dev Mode. В чате можно выбрать другое правило на одну задачу. Снимки экрана автоматические; клики, ввод и клавиши следуют выбранному правилу.</span></div>
             </div>
             <div class="row"><button class="btn primary" onclick="Settings.saveConn()">Сохранить</button><button class="btn" onclick="Settings.reset('telemetry')">Телеметрия по умолчанию</button></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Логи ===== -->
+    <section class="view" id="view-logs">
+      <div class="scroll" style="padding:14px">
+        <div class="logs-bar">
+          <b>🧾 Лента действий</b>
+          <span class="grow"></span>
+          <span class="small muted" id="logsStat">ожидание новых событий…</span>
+          <label class="small" style="display:flex;align-items:center;gap:5px;margin:0 10px"><input type="checkbox" id="logsAuto" checked onchange="Logs.autoChanged()"> авто</label>
+          <button class="btn sm" onclick="Logs.test()" title="Записать по одному тестовому событию в оба окна и показать их">🧪 Тест</button>
+          <button class="btn sm" onclick="Logs.poll(true)">↻</button>
+          <button class="btn sm" onclick="Logs.clear()">Очистить</button>
+        </div>
+        <div class="logs-grid">
+          <div class="card">
+            <div class="card-h">💬 Обычные сообщения<span class="grow"></span><span class="small muted" id="logsCntMsg">0</span></div>
+            <div class="card-b" style="padding:0"><div id="logsListMsg" class="logs-list"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-h">🛡 Системные события<span class="grow"></span><span class="small muted" id="logsCntSys">0</span></div>
+            <div class="card-b" style="padding:0"><div id="logsListSys" class="logs-list"></div></div>
+          </div>
+        </div>
+        <div class="tel-hint">Журнал доступен только супер-администратору. Слева — действия и тексты запросов и ответов, справа — системные события. Лента начинается с момента открытия вкладки.</div>
+      </div>
+    </section>
+
+    <!-- ===== Терминал: панель MCP-сервера (web/terminal.js + term_*.js, docs/TERMINAL_PANEL.md) ===== -->
+    <section class="view" id="view-terminal">
+      <div class="tp">
+        <div class="tp-bar">
+          <div class="seg tp-tabs" id="tpTabs" role="tablist">
+            <button data-sub="panel" class="active" role="tab" title="Схема синапсов и консоль ввода/вывода">🧠 Панель</button>
+            <button data-sub="logs" role="tab" title="Лента рассуждений и команд LLM, журналы хаба">📜 Логи <span class="tp-badge" id="tpLogsBadge" style="display:none"></span></button>
+            <button data-sub="cloud" role="tab" title="API-ключи и CLI-клиенты облачных нейросетей">🔑 Подключения</button>
+            <button data-sub="dev" role="tab" title="Студия: чаты с моделями, проекты, код">🛠 Разработка</button>
+            <button data-sub="usage" role="tab" title="Счётчик токенов и графики использования моделей">📊 Статистика</button>
+            <button data-sub="mcp" role="tab" title="MCP-шлюз, инструменты, токены и настройки сервера">🔌 MCP-сервер</button>
+          </div>
+          <span class="grow"></span>
+          <span class="tp-summary small muted" id="tpSummary"></span>
+        </div>
+
+        <div class="tp-sub active" id="tpPanel">
+          <div class="tp-split">
+            <div class="tp-syn" id="synBox"></div>
+            <div class="tp-con" id="conBox"></div>
+          </div>
+        </div>
+
+        <div class="tp-sub" id="tpLogs">
+          <div class="logs-bar">
+            <div class="seg mini" id="tpLogSrc">
+              <button data-src="feed" class="active" title="Рассуждения и команды LLM по всем чатам, подтверждение команд">Лента LLM</button>
+              <button data-src="security" class="super-admin-only" style="display:none" title="data/security.log — вход, MCP, команды, ключи">Журнал безопасности</button>
+              <button data-src="hub" class="super-admin-only" style="display:none" title="data/hub.log — вывод сервера хаба">hub.log</button>
+              <button data-src="control" class="super-admin-only" style="display:none" title="data/hub_control.log — перезапуски и остановки хаба">hub_control.log</button>
+            </div>
+            <span class="grow"></span>
+          </div>
+          <div class="tp-logfeed" id="tpLogFeed">
+            <div class="logs-bar">
+              <span id="termChips" class="row" style="gap:6px"></span>
+              <span class="grow"></span>
+              <select id="termFilterNode" class="sm" onchange="Term.setNode(this.value)" title="Показывать только этот узел"></select>
+              <select id="termFilterChat" class="sm" onchange="Term.setChat(this.value)" title="Показывать только этот чат"></select>
+              <span class="small muted" id="termStat">загрузка…</span>
+              <label class="small" style="display:flex;align-items:center;gap:5px;margin:0 10px"><input type="checkbox" id="termAuto" checked> прокрутка</label>
+              <button class="btn sm" onclick="Term.clear()" title="Очистить экран (на сервере ничего не удаляется)">Очистить</button>
+            </div>
+            <div id="termOut" class="term-out-box mono"></div>
+          </div>
+          <div class="tp-logfile" id="tpLogFile" style="display:none">
+            <div class="logs-bar">
+              <span class="small muted" id="tpLogStat"></span>
+              <span class="grow"></span>
+              <label class="small" style="display:flex;align-items:center;gap:5px;margin:0 10px"><input type="checkbox" id="tpLogAuto" checked onchange="Term.logPoll()"> обновлять</label>
+              <button class="btn sm" onclick="Term.logReload()" title="Перечитать хвост файла">Перечитать</button>
+            </div>
+            <div id="tpLogBody" class="tp-logbody"></div>
+          </div>
+          <div class="tel-hint">Лента показывает рассуждения и команды LLM из всех чатов, доступных вам; команды, ждущие подтверждения, подтверждаются здесь. Журналы хаба видит только супер-администратор, ключи и пароли в них скрыты.</div>
+        </div>
+
+        <div class="tp-sub scroll" id="tpCloud"></div>
+        <div class="tp-sub scroll" id="tpDev"></div>
+        <div class="tp-sub scroll" id="tpUsage"></div>
+        <div class="tp-sub scroll" id="tpMcp"></div>
       </div>
     </section>
 
@@ -314,16 +561,41 @@
   </div>
 </div>
 
-<script src="/app.js?v=11"></script>
-<script src="/views.js?v=11"></script>
-<script src="/sensors_view.js?v=11"></script>
-<script src="/models.js?v=11"></script>
-<script src="/admin.js?v=11"></script>
-<script src="/security.js?v=11"></script>
-<script src="/help.js?v=11"></script>
-<script src="/qr.js?v=11"></script>
-<script src="/connect.js?v=11"></script>
-<script src="/mobile.js?v=11"></script>
+<script src="/app.js?v=20261108a"></script>
+<script src="/reasoning_history.js?v=20261108a"></script>
+<script src="/neurolab.js?v=4"></script>
+<script src="/power.js?v=1"></script>
+<script src="/views.js?v=20261104"></script>
+<script src="/sensors_view.js?v=13"></script>
+<script src="/models.js?v=13"></script>
+<script src="/admin.js?v=20261104"></script>
+<script src="/security.js?v=20261104"></script>
+<script src="/logs.js?v=4"></script>
+<script src="/terminal.js?v=7"></script>
+<script src="/term_synapse.js?v=2"></script>
+<script src="/term_console.js?v=2"></script>
+<script src="/term_flow.js?v=1"></script>
+<script src="/term_dev.js?v=7"></script>
+<script src="/term_studio.js?v=15"></script>
+<script src="/term_templates.js?v=3"></script>
+<script src="/term_mode.js?v=1"></script>
+<script src="/hub_workspace.js?v=20261105b"></script>
+<script src="/work_platform.js?v=2"></script>
+<script src="/chat_drafts.js?v=20261104"></script>
+<script src="/term_shellref.js?v=1"></script>
+<script src="/term_usage.js?v=1"></script>
+<script src="/term_cloud.js?v=3"></script>
+<script src="/term_mcp.js?v=2"></script>
+<script src="/lab.js?v=17"></script>
+<script src="/sky.js?v=1"></script>
+<script src="/cognitive.js?v=5"></script>
+<script src="/help.js?v=20261106w"></script>
+<script src="/atlases.js?v=1"></script>
+<script src="/agentsys.js?v=1"></script>
+<script src="/qr.js?v=12"></script>
+<script src="/connect.js?v=20261104"></script>
+<script src="/mobile.js?v=20261109"></script>
+<script src="/shell.js?v=20261109"></script>
 <script>
   window.addEventListener("DOMContentLoaded", () => Boot.start());
   // Service worker нужен только для установки на домашний экран и открытия без связи;

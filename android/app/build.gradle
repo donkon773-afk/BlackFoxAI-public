@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'ai.blackfox.hub'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'ai.blackfox.hub'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        testInstrumentationRunner 'ai.blackfox.hub.HubInstrumentation'
+    }
+    buildFeatures { buildConfig true }
+    testBuildType providers.gradleProperty('deviceTestBuildType').getOrElse('debug')
+    signingConfigs {
+        release {
+            if (System.getenv('BLACKFOX_KEYSTORE')) {
+                storeFile file(System.getenv('BLACKFOX_KEYSTORE'))
+                storePassword System.getenv('BLACKFOX_STORE_PASSWORD')
+                keyAlias 'blackfox-hub'
+                keyPassword System.getenv('BLACKFOX_STORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.debug'; versionNameSuffix '-debug' }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; checkReleaseBuilds true }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }

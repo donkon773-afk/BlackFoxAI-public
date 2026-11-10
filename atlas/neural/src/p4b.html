@@ -1,0 +1,121 @@
+
+<!-- ============================ 19 КОНСТРУКТОР ============================ -->
+<section id="builder" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--ink)"></span><span class="num">26</span> Мастерская</p>
+    <h2>Конструктор нейросети: соберите сами и проверьте расчётом</h2>
+    <p class="lead">Два стенда для экспериментов. В первом маленькая нейросеть учится прямо в браузере, и каждую её деталь можно поменять. Во втором вы собираете чертёж большой языковой модели, а конструктор по тем же формулам, что и в разделах выше, считает, сколько в ней параметров, сколько памяти ей нужно и как быстро она будет работать, и проверяет, сочетаются ли выбранные размеры.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Здесь ничего нельзя сломать, так что экспериментируйте смело. Двигайте ползунки, а чтобы прочитать объяснение настройки, нажмите на знак вопроса рядом с ней. Если не знаете, с чего начать, выберите один из готовых сценариев: они показывают типичные проблемы обучения.</p></div>
+  </div>
+
+  <div class="bd-tabs" role="tablist" aria-label="Режим конструктора">
+    <button class="bd-tab" type="button" role="tab" id="bd-tab-mlp" aria-controls="bd-mlp" aria-selected="true" style="--c:var(--train)"><span class="dot"></span>MLP учится в браузере</button>
+    <button class="bd-tab" type="button" role="tab" id="bd-tab-tf" aria-controls="bd-tf" aria-selected="false" tabindex="-1" style="--c:var(--ring)"><span class="dot"></span>Конструктор Transformer</button>
+  </div>
+
+  <div class="bd-panel" id="bd-mlp" role="tabpanel" aria-labelledby="bd-tab-mlp">
+    <div class="prose">
+      <p>Это настоящее обучение, а не мультфильм: много раз в секунду сеть делает прогноз (прямой проход), считает ошибку (кросс-энтропию), вычисляет поправки для всех весов (обратный проход) и делает шаг оптимизатора. Что поправки посчитаны верно, можно проверить кнопкой «Проверить градиенты» внизу стенда.</p>
+      <p>Часть настроек меняется прямо на ходу: скорость обучения η, размер порции (батча), L2, dropout, обрезка градиента и расписание. Остальные перезапускают обучение с теми же стартовыми весами, чтобы результаты можно было честно сравнить; кнопка «Новые веса» берёт другие случайные стартовые значения. У каждой настройки есть кнопка <b>?</b> с объяснением, а панель под настройками предупреждает, если они плохо сочетаются.</p>
+    </div>
+    <div class="viz" id="bm" style="--c:var(--train)">
+      <div class="viz-head"><div><p class="viz-title">Полносвязная сеть: данные, архитектура, обучение</p>
+        <p class="viz-sub">Классификация точек на плоскости. Обучение идёт, пока стенд виден на экране; одна серия — до 6000 шагов.</p></div>
+        <div class="row"><button class="btn pri sm" id="bm-run" type="button">▶ Учить</button><button class="btn sm" id="bm-step" type="button">Шаг</button><button class="btn sm" id="bm-reset" type="button">Новые веса</button></div></div>
+      <div class="bd-scen">
+        <p class="bd-mini">Сценарии: что попробовать</p>
+        <div class="chips" id="bm-scen" role="group" aria-label="Сценарии"></div>
+        <p class="bd-scen-note" id="bm-scen-note" hidden></p>
+      </div>
+      <div class="bd-groups" id="bm-ctrls"></div>
+      <div class="bd-checks" id="bm-checks" aria-live="polite"></div>
+      <div class="split-wide">
+        <div class="bd-anchor">
+          <p class="bd-mini">Поле решений <button class="bd-q" type="button" data-help="field" aria-label="Пояснение: поле решений" aria-expanded="false" aria-controls="bm-help">?</button></p>
+          <canvas id="bm-field" class="bd-field" aria-label="Поле решений: цвет — предсказанный класс, насыщенность — уверенность; точки — обучающие и отложенные примеры"></canvas>
+          <div class="legend" id="bm-legend" style="margin-top:8px"></div>
+        </div>
+        <div style="display:grid;gap:14px;align-content:start">
+          <div class="stats" id="bm-stats"></div>
+          <div class="bd-anchor">
+            <p class="bd-mini">Loss по эпохам (логарифмическая шкала) <button class="bd-q" type="button" data-help="curve" aria-label="Пояснение: кривые обучения" aria-expanded="false" aria-controls="bm-help">?</button></p>
+            <canvas id="bm-curve" style="height:160px" aria-label="Кривые функции потерь на обучающих и отложенных точках"></canvas>
+            <div class="legend" style="margin-top:4px"><span style="--c:var(--ink)"><i></i>обучающие</span><span id="bm-curve-leg-test"><i style="background:repeating-linear-gradient(90deg,var(--hw) 0 6px,transparent 6px 10px)"></i>отложенные</span></div>
+          </div>
+          <div class="bd-anchor">
+            <p class="bd-mini">Норма градиента по слоям весов <button class="bd-q" type="button" data-help="grad" aria-label="Пояснение: норма градиента по слоям" aria-expanded="false" aria-controls="bm-help">?</button></p>
+            <canvas id="bm-grad" style="height:130px" aria-label="Норма градиента для каждой матрицы весов"></canvas>
+            <div class="legend" style="margin-top:4px"><span style="--c:var(--train)"><i></i>сейчас (сглажено)</span><span id="bm-grad-leg" hidden><i style="background:repeating-linear-gradient(90deg,var(--hw) 0 5px,transparent 5px 8px)"></i>в момент наибольшего затухания</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bd-anchor" style="margin-top:16px">
+        <p class="bd-mini">Сеть изнутри: что видит каждый нейрон <button class="bd-q" type="button" data-help="net" aria-label="Пояснение: схема сети" aria-expanded="false" aria-controls="bm-help">?</button></p>
+        <div class="svg-scroll"><canvas id="bm-net" style="height:260px;min-width:520px" aria-label="Схема сети: карта выхода каждого нейрона и веса связей"></canvas></div>
+      </div>
+      <div class="f wrap" id="bm-formula"></div>
+      <div class="bd-anchor">
+        <div class="row"><button class="btn sm" id="bm-gc" type="button">Проверить градиенты</button><button class="bd-q" type="button" data-help="gc" aria-label="Пояснение: проверка градиентов" aria-expanded="false" aria-controls="bm-help">?</button></div>
+        <p class="small" id="bm-gc-out" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bd-panel" id="bd-tf" role="tabpanel" aria-labelledby="bd-tab-tf" hidden>
+    <div class="prose">
+      <p>Здесь вы собираете чертёж языковой модели (decoder-only Transformer): выберите готовую модель из списка или задайте размеры сами. Число параметров считается точно — для всех десяти готовых моделей оно до единицы совпадает с настоящими файлами на Hugging Face. Память и скорость считаются по тем же формулам и константам, что в стенде раздела 20.</p>
+    </div>
+    <div class="viz" id="bt" style="--c:var(--ring)">
+      <div class="viz-head"><div><p class="viz-title">Конфигурация decoder-only Transformer: параметры, память, скорость</p>
+        <p class="viz-sub">Любая ручка пересчитывает всё сразу. Строка «что изменилось» показывает эффект последнего изменения.</p></div>
+        <div class="row"><select id="bt-preset" aria-label="Готовая модель"></select><button class="bd-q" type="button" data-help="preset" aria-label="Пояснение: готовые модели" aria-expanded="false" aria-controls="bt-help">?</button></div></div>
+      <div class="bd-groups" id="bt-ctrls"></div>
+      <div class="bd-checks" id="bt-checks" aria-live="polite"></div>
+      <p class="bd-delta" id="bt-delta" aria-live="polite"></p>
+      <div class="row" style="margin-bottom:12px"><span id="bt-verdict"></span><span class="small muted" id="bt-near"></span></div>
+      <div class="stats" id="bt-stats"></div>
+      <div class="bd-anchor" style="margin-top:16px">
+        <p class="bd-mini">Память на устройстве <button class="bd-q" type="button" data-help="mem" aria-label="Пояснение: память" aria-expanded="false" aria-controls="bt-help">?</button></p>
+        <div class="svg-scroll"><svg id="bt-mem" viewBox="0 0 1200 76" style="width:100%;min-width:560px" role="img" aria-label="Стек памяти и объём устройства"></svg></div>
+        <div class="legend" id="bt-mem-leg"></div>
+      </div>
+      <div class="bd-anchor" style="margin-top:16px">
+        <p class="bd-mini">Из чего состоят параметры <button class="bd-q" type="button" data-help="parts" aria-label="Пояснение: разбивка параметров" aria-expanded="false" aria-controls="bt-help">?</button></p>
+        <div class="svg-scroll"><svg id="bt-parts" viewBox="0 0 1200 54" style="width:100%;min-width:560px" role="img" aria-label="Разбивка параметров по частям модели"></svg></div>
+        <div class="legend" id="bt-parts-leg"></div>
+      </div>
+      <div class="bd-anchor" style="margin-top:12px">
+        <p class="bd-mini">Формулы с подставленными числами <button class="bd-q" type="button" data-help="formulas" aria-label="Пояснение: формулы" aria-expanded="false" aria-controls="bt-help">?</button></p>
+        <div class="f wrap" id="bt-formulas"></div>
+      </div>
+      <details class="faq" id="bt-export"><summary>config.json в формате Hugging Face</summary>
+        <p class="small" id="bt-export-note"></p>
+        <pre class="code" id="bt-json"></pre>
+        <p><button class="btn sm" type="button" id="bt-copy">Копировать</button> <span class="small muted" id="bt-copy-st" aria-live="polite"></span></p>
+      </details>
+    </div>
+  </div>
+
+  <div class="key" style="--c:var(--ink)"><h4>Главное</h4><ul>
+    <li>Обучение — цикл «прямой проход → потери → backprop → шаг оптимизатора»; правильность backprop проверяется конечными разностями.</li>
+    <li>Большинство провалов обучения видны по кривым и нормам градиента: затухание, мёртвые ReLU, слишком большой шаг, переобучение — у каждого свой почерк и своё лекарство.</li>
+    <li>Размер LLM складывается из L одинаковых слоёв (attention + MLP) и словаря; память при инференсе — веса плюс KV-cache, скорость decode ограничена чтением этих байт.</li>
+    <li>Размеры модели связаны: D делится на h, h — на n_kv, d_head чётный для RoPE, размеры матриц лучше делать кратными 64.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://arxiv.org/abs/1708.03788" target="_blank" rel="noopener">Smilkov et al., 2017</a> · <a href="https://jmlr.org/papers/v15/srivastava14a.html" target="_blank" rel="noopener">Srivastava et al., 2014</a> · <a href="https://arxiv.org/abs/1502.01852" target="_blank" rel="noopener">He et al., 2015</a> · <a href="https://proceedings.mlr.press/v9/glorot10a.html" target="_blank" rel="noopener">Glorot &amp; Bengio, 2010</a> · <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al., 2020</a> · <a href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">Ainslie et al., 2023</a> · <a href="https://arxiv.org/abs/2205.05198" target="_blank" rel="noopener">Korthikanti et al., 2023</a> · <a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">Touvron et al., 2023</a> · <a href="#sources">полный список</a></p>
+</section>
+
+<!-- ============================ ПРОВЕРКА ПОНИМАНИЯ ============================ -->
+<section id="quiz" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">27</span> Мастерская · тест</p>
+    <h2>Проверка понимания: вопросы по всему атласу</h2>
+    <p class="lead">Короткие вопросы с объяснениями. Такие же блоки «Проверьте себя» стоят в конце разделов, здесь они собраны вместе. Можно выбрать часть атласа. Ответы никуда не отправляются и не сохраняются: после перезагрузки страницы тест начинается заново.</p>
+  </div>
+  <div class="viz" id="qz-all" style="--c:var(--base)">
+    <div class="viz-head"><div><p class="viz-title">Общий тест</p><p class="viz-sub">После ответа появится объяснение. Ошибиться не страшно: объяснение и есть главная польза теста.</p></div></div>
+    <div class="chips" id="qz-groups" role="group" aria-label="Часть атласа"></div>
+    <div class="row" style="margin:10px 0"><span class="qz-score" id="qz-score" aria-live="polite"></span><button class="btn sm" id="qz-reset" type="button">Начать заново</button></div>
+    <div id="qz-list"></div>
+  </div>
+</section>

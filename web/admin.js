@@ -7,23 +7,28 @@ const Admin = {
     if (!State.isAdmin) { $("adminWrap").innerHTML = '<div class="tel-hint">Доступно только с хост-машины кластера.</div>'; return; }
     if (!this.node || !State.nodes[this.node]) this.node = Object.keys(State.nodes)[0];
     this.render();
+    if (typeof HubRegistry !== "undefined") HubRegistry.mount();
     if (typeof Connect !== "undefined") Connect.load();
     this.loadOverview();
     this.loadNode(this.node);
   },
   render() {
+    if (this.wlOpen) this.wlCollect();    // смена узла перерисовывает карточку — несохранённые правки списка не теряем
     $("adminWrap").innerHTML = `
+      <div class="card"><div class="card-b row wrap"><b>Среда разработки</b><span class="badge">${State.you?.role === "dev_admin" ? "DevAdmin · без подтверждений" : "Политика подтверждений включена"}</span><button class="btn sm" onclick="UI.showTab('settings');Settings.show('environment')">Контекст и память</button><button class="btn sm" onclick="UI.showTab('settings');Settings.show('security')">Роли и доступ</button><button class="btn sm" onclick="UI.showTab('models')">Загрузчик моделей</button></div></div>
       <div class="card"><div class="card-h">🔗 Подключение к платформе <span class="muted small">адрес для людей и устройств · подключение новых рабочих узлов</span><span class="grow"></span><button class="btn sm" onclick="Connect.load(true)">↻</button></div><div class="card-b" id="adminConnect"><div class="active-banner"><div class="spinner"></div>Адреса…</div></div></div>
       <div class="card" style="margin-top:10px"><div class="card-h">🌐 Сеть кластера и расположение узлов <span class="muted small">Tailscale, локальные сети, публичные адреса (геолокация по IP — приблизительная)</span><span class="grow"></span><button class="btn sm" onclick="Admin.loadOverview(true)">↻</button></div><div class="card-b" id="adminOverview"><div class="active-banner"><div class="spinner"></div>Опрос узлов…</div></div></div>
       <div class="card" style="margin-top:10px"><div class="card-h">🛠 Управление узлом
           <div class="seg" style="margin-left:8px">${State.nodeList().map(n => `<button class="${n.key === this.node ? "active" : ""}" onclick="Admin.selectNode('${n.key}')">${n.avatar} ${esc(n.name)}</button>`).join("")}</div><span class="grow"></span><button class="btn sm" onclick="Admin.loadNode(Admin.node,true)">↻</button></div>
         <div class="card-b" id="adminNode"><div class="active-banner"><div class="spinner"></div>Информация об узле…</div></div></div>
-      <div class="card" style="margin-top:10px"><div class="card-h">💬 Команда узлу на естественном языке <span class="muted small">LLM переводит команду в одно действие из белого списка; выполняется только после вашего подтверждения</span></div>
+      <div class="card" style="margin-top:10px"><div class="card-h">💬 Команда узлу на естественном языке <span class="muted small">LLM переводит команду в одно действие из белого списка; выполняется только после вашего подтверждения</span><span class="grow"></span><button class="btn sm" onclick="Admin.toggleWl()">⚙ Белый список</button></div>
         <div class="card-b"><div class="row wrap"><input type="text" id="admCmd" class="grow" placeholder="Например: выгрузи все модели · загрузи qwen3.5-2b с контекстом 8k · покажи свободное место · скачай unsloth/Qwen3.5-2B-GGUF q8" onkeydown="if(event.key==='Enter')Admin.ask()">
           <select id="admVia" class="sm" title="Какая LLM разбирает команду"><option value="">разбор: сам узел</option>${State.nodeList().map(n => `<option value="${n.key}" ${(State.settings?.admin?.command_node || "") === n.key ? "selected" : ""}>разбор: ${n.avatar} ${esc(n.name)}</option>`).join("")}</select><button class="btn primary" onclick="Admin.ask()">Разобрать</button></div>
-          <div id="admProposal" style="margin-top:8px"></div></div></div>
+          <div class="row small muted" style="margin-top:6px"><label class="chk"><input type="checkbox" id="admTor" ${State.settings?.tools?.tor?.enabled ? "checked" : ""} onchange="Admin.toggleTor(this.checked)"> 🧅 Разрешить агенту поиск и чтение в сети Tor</label><span class="muted small">через SOCKS-прокси узла, только чтение; по умолчанию выключено</span></div>
+          <div id="admProposal" style="margin-top:8px"></div><div id="admWl"></div></div></div>
       <div class="card" style="margin-top:10px"><div class="card-h">📜 Журнал команд<span class="grow"></span><button class="btn sm ghost" onclick="Admin.log=[];Admin.renderLog()">очистить</button></div><div class="card-b" id="adminLog"><div class="muted small">пусто</div></div></div>`;
     this.renderLog();
+    this.renderWl();
   },
   async loadOverview(force) {
     try { this.overview = await api("/api/admin/overview"); this.renderOverview(); } catch (e) { $("adminOverview").innerHTML = `<div class="tel-hint">${esc(e.message)}</div>`; }
@@ -110,14 +115,81 @@ const Admin = {
       const p = r.proposal || {};
       if (!p.action) { $("admProposal").innerHTML = `<div class="tel-hint">🤔 Действие не выбрано: ${esc(p.explanation || r.raw || "модель не вернула JSON")}</div>`; return; }
       const argsJson = JSON.stringify(p.args || {}, null, 1);
+      const cmd = p.command;   // своя команда из белого списка: показываем, что именно выполнится
       $("admProposal").innerHTML = `<div class="proposal"><div class="row wrap"><span class="badge">${esc(p.action)}</span><span class="small">${esc(p.explanation || "")}</span><span class="small muted">уверенность ${p.confidence != null ? Math.round(p.confidence * 100) + "%" : "?"} · разобрал: ${esc(State.nodes[r.executor]?.name || r.executor)} за ${fmtMs(r.latency_ms)}</span></div>
-        <div class="row" style="margin-top:6px"><textarea id="admArgs" class="mono sm grow" style="min-height:60px">${esc(argsJson)}</textarea></div>
-        <div class="row" style="margin-top:6px"><button class="btn primary" onclick="Admin.execProposal('${esc(p.action)}')">▶ Выполнить на ${esc(State.nodes[this.node].name)}</button><button class="btn" onclick="$('admProposal').innerHTML=''">Отмена</button><span class="small muted">аргументы можно поправить перед запуском</span></div></div>`;
+        ${cmd ? `<div class="small muted" style="margin-top:6px">Выполнится команда (${esc(cmd.shell)}, таймаут ${cmd.timeout} с):</div><pre class="mono small" style="white-space:pre-wrap;margin:4px 0 0">${esc(cmd.command)}</pre>`
+              : `<div class="row" style="margin-top:6px"><textarea id="admArgs" class="mono sm grow" style="min-height:60px">${esc(argsJson)}</textarea></div>`}
+        <div class="row" style="margin-top:6px"><button class="btn primary" onclick="Admin.execProposal('${esc(p.action)}')">▶ Выполнить на ${esc(State.nodes[this.node].name)}</button><button class="btn" onclick="$('admProposal').innerHTML=''">Отмена</button><span class="small muted">${cmd ? "текст команды задан в белом списке" : "аргументы можно поправить перед запуском"}</span></div></div>`;
     } catch (e) { $("admProposal").innerHTML = `<div class="tel-hint">❌ ${esc(e.message)}</div>`; }
   },
+  async toggleTor(on) {
+    try {
+      await api("/api/settings", { tools: { tor: { enabled: !!on } } });
+      State.settings = State.settings || {}; State.settings.tools = State.settings.tools || {};
+      State.settings.tools.tor = Object.assign({ proxy: "127.0.0.1:9150" }, State.settings.tools.tor, { enabled: !!on });
+      UI.toast(on ? "🧅 Tor-поиск для агента включён" : "Tor-поиск выключен", "ok", 3000);
+    } catch (e) { UI.toast("❌ " + esc(e.message), "err", 5000); if ($("admTor")) $("admTor").checked = !on; }
+  },
   async execProposal(action) {
-    let args = {}; try { args = JSON.parse($("admArgs").value || "{}"); } catch (e) { UI.toast("Аргументы — невалидный JSON", "err"); return; }
+    let args = {}; try { args = $("admArgs") ? JSON.parse($("admArgs").value || "{}") : {}; } catch (e) { UI.toast("Аргументы — невалидный JSON", "err"); return; }
     $("admProposal").innerHTML = ""; $("admCmd").value = "";
     await this.exec(action, args);
+  },
+
+  // ---- белый список команд на естественном языке (хранится на хабе: /api/admin/whitelist)
+  wl: null, wlOpen: false,
+  async toggleWl() {
+    this.wlOpen = !this.wlOpen;
+    if (this.wlOpen) { this.wl = null; this.renderWl(); try { this.wl = await api("/api/admin/whitelist"); } catch (e) { this.wl = { error: e.message }; } }
+    this.renderWl();
+  },
+  renderWl() {
+    const box = $("admWl"); if (!box) return;
+    if (!this.wlOpen) { box.innerHTML = ""; return; }
+    const w = this.wl;
+    if (!w) { box.innerHTML = '<div class="active-banner" style="margin-top:8px"><div class="spinner"></div>Белый список…</div>'; return; }
+    if (w.error) { box.innerHTML = `<div class="tel-hint" style="margin-top:8px">❌ ${esc(w.error)}</div>`; return; }
+    const builtin = w.builtin.map(a => `<tr><td style="white-space:nowrap"><label><input type="checkbox" data-wlb="${esc(a.name)}" ${a.enabled ? "checked" : ""}> <span class="mono small">${esc(a.name)}</span></label>${a.danger ? ' <span class="badge err" title="LLM сможет предложить действие с серьёзными последствиями">опасно</span>' : ""}</td><td class="small muted">${esc(a.description)}</td></tr>`).join("");
+    const custom = w.custom.map((c, i) => this.wlRow(c, i)).join("") || '<div class="muted small" style="margin-top:6px">Своих команд нет.</div>';
+    box.innerHTML = `<div class="tel-hint" style="margin-top:10px">
+      <b>Белый список для команд на естественном языке</b>
+      <div class="small muted">LLM может предложить только отмеченные действия. Кнопки управления узлом выше это не ограничивает. Агент узла по-прежнему выполняет только свои действия и только по подписи хаба.</div>
+      <div style="overflow-x:auto;margin-top:6px"><table class="tbl"><tbody>${builtin}</tbody></table></div>
+      <div style="margin-top:10px"><b>Свои команды</b> <span class="small muted">LLM выбирает команду по описанию; выполняется ровно этот текст, без аргументов от модели.</span></div>
+      <div id="admWlCustom">${custom}</div>
+      <div class="row wrap" style="margin-top:8px"><button class="btn sm" onclick="Admin.wlAdd()">+ команда</button><span class="grow"></span><button class="btn sm" onclick="Admin.toggleWl()">Закрыть</button><button class="btn sm primary" onclick="Admin.wlSave()">Сохранить</button></div></div>`;
+  },
+  wlRow(c, i) {
+    const keys = new Set(c.nodes || []);
+    const stale = [...keys].filter(k => !State.nodes[k]);
+    return `<div class="tel-hint" data-ci="${i}" style="margin-top:6px">
+      <div class="row wrap"><span class="mono small muted">custom:</span><input type="text" class="sm mono" data-f="name" value="${esc(c.name || "")}" placeholder="restart_lms" style="width:170px">
+        <select class="sm" data-f="shell">${["powershell", "cmd", "bash"].map(s => `<option ${c.shell === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+        <input type="number" class="sm" data-f="timeout" value="${c.timeout || 120}" min="5" max="1800" style="width:80px" title="таймаут, с"><span class="small muted">с</span><span class="grow"></span><button class="btn sm danger" onclick="Admin.wlDel(${i})" title="удалить команду">✕</button></div>
+      <input type="text" class="sm" data-f="description" value="${esc(c.description || "")}" placeholder="Описание для LLM: что делает команда и когда её выбрать" style="width:100%;margin-top:6px">
+      <textarea class="mono sm" data-f="command" placeholder="Текст команды" style="width:100%;min-height:50px;margin-top:6px">${esc(c.command || "")}</textarea>
+      <div class="row wrap small" style="margin-top:4px"><span class="muted">Узлы (ничего не отмечено — все):</span>
+        ${State.nodeList().map(n => `<label><input type="checkbox" data-node="${esc(n.key)}" ${keys.has(n.key) ? "checked" : ""}> ${n.avatar} ${esc(n.name)}</label>`).join(" ")}
+        ${stale.map(k => `<label title="узел удалён из кластера"><input type="checkbox" data-node="${esc(k)}" checked> ⚠ ${esc(k)}</label>`).join(" ")}</div></div>`;
+  },
+  wlCollect() {
+    const w = this.wl; if (!w || w.error || !$("admWl")) return;
+    w.builtin.forEach(a => { const cb = $("admWl").querySelector(`[data-wlb="${a.name}"]`); if (cb) a.enabled = cb.checked; });
+    w.custom = [...$("admWl").querySelectorAll("[data-ci]")].map(row => {
+      const f = (k) => row.querySelector(`[data-f="${k}"]`).value;
+      return { name: f("name").trim(), shell: f("shell"), timeout: +f("timeout") || 120, description: f("description").trim(), command: f("command"),
+               nodes: [...row.querySelectorAll("[data-node]")].filter(cb => cb.checked).map(cb => cb.dataset.node) };
+    });
+  },
+  wlAdd() { this.wlCollect(); this.wl.custom.push({ name: "", shell: "powershell", timeout: 120, description: "", command: "", nodes: [this.node] }); this.renderWl(); },
+  wlDel(i) { this.wlCollect(); this.wl.custom.splice(i, 1); this.renderWl(); },
+  async wlSave() {
+    this.wlCollect();
+    const w = this.wl;
+    try {
+      this.wl = await api("/api/admin/whitelist", { disabled: w.builtin.filter(a => !a.enabled).map(a => a.name), custom: w.custom });
+      UI.toast("✅ Белый список сохранён", "ok", 3000);
+      this.renderWl();
+    } catch (e) { UI.toast("❌ " + esc(e.message), "err", 6000); }
   },
 };

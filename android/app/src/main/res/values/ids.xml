@@ -1,0 +1,1 @@
+<resources><item name="hub_address" type="id"/><item name="hub_connect" type="id"/><item name="hub_webview" type="id"/><item name="hub_error" type="id"/><item name="hub_menu" type="id"/><item name="hub_setup" type="id"/></resources>

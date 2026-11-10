@@ -1,0 +1,205 @@
+
+<!-- ============================ 19 ФОРМУЛЫ ============================ -->
+<section id="formulas" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">28</span> Справочник</p>
+    <h2>Все формулы атласа в одном месте</h2>
+    <p class="lead">Справочник для тех, кому интересна математика. Каждая формула — с расшифровкой букв и простым смыслом; номер в углу карточки ведёт к разделу с наглядной иллюстрацией. Если формулы не нужны, этот раздел можно спокойно пропустить.</p>
+  </div>
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))">
+    <div class="card"><span class="tag">02 · Нейрон</span><h4>Искусственный нейрон</h4><div class="f">y = f(w·x + b)</div><p>x — входы, w — веса, b — смещение, f — функция активации. Взвесить входы, сложить, изогнуть.</p></div>
+    <div class="card"><span class="tag">02 · Нейрон</span><h4>Слой как матрица</h4><div class="f">Y = f(X·W + b)</div><p>X: T×D, W: D×D′, Y: T×D′. Весь слой — одно умножение матриц (GEMM).</p></div>
+    <div class="card"><span class="tag">02 · Активации</span><h4>ReLU, сигмоида, tanh</h4><div class="f">ReLU(z) = max(0, z);&nbsp; σ(z) = 1/(1+e<sup>−z</sup>)</div><p>tanh(z) = (e<sup>z</sup> − e<sup>−z</sup>)/(e<sup>z</sup> + e<sup>−z</sup>). Нелинейность делает глубину полезной.</p></div>
+    <div class="card"><span class="tag">02 · Активации</span><h4>GELU и SiLU</h4><div class="f">GELU(z) = z·Φ(z);&nbsp; SiLU(z) = z·σ(z)</div><p>Φ — функция стандартного нормального распределения. Гладкие версии ReLU; SiLU — внутри SwiGLU.</p></div>
+    <div class="card"><span class="tag">03 · Обучение</span><h4>Бинарная кросс-энтропия</h4><div class="f">L = −[y·ln p + (1−y)·ln(1−p)]</div><p>y ∈ {0, 1} — правильный класс, p — предсказанная вероятность класса 1.</p></div>
+    <div class="card"><span class="tag">03 · Обучение</span><h4>Правило цепочки (backprop)</h4><div class="f">∂L/∂w = ∂L/∂y · ∂y/∂z · ∂z/∂w</div><p>Производная сложной функции — произведение производных звеньев. Backpropagation применяет его от выхода к входу.</p></div>
+    <div class="card"><span class="tag">04 · Спуск</span><h4>Градиентный спуск</h4><div class="f">θ ← θ − η·∇L(θ)</div><p>θ — все параметры, η — скорость обучения, ∇L — градиент: направление роста потерь.</p></div>
+    <div class="card"><span class="tag">04 · Спуск</span><h4>Momentum</h4><div class="f">v ← β·v + g;&nbsp; θ ← θ − η·v</div><p>β ≈ 0,9 — доля «инерции» от прошлых шагов.</p></div>
+    <div class="card"><span class="tag">04 · Спуск</span><h4>AdamW</h4><div class="f wrap">m ← β₁m + (1−β₁)g; v ← β₂v + (1−β₂)g²; m̂ = m/(1−β₁ᵗ); v̂ = v/(1−β₂ᵗ); θ ← θ − η(m̂/(√v̂+ε) + λθ)</div><p>m — сглаженный градиент, v — сглаженный квадрат, λ — weight decay, t — номер шага. В LLM: β₁ = 0,9, β₂ = 0,95.</p></div>
+    <div class="card"><span class="tag">06 · Эмбеддинги</span><h4>Поиск эмбеддинга</h4><div class="f">x = E[id],&nbsp; E ∈ ℝ<sup>|V|×D</sup></div><p>Строка таблицы по номеру токена. Не вычисление, а чтение.</p></div>
+    <div class="card"><span class="tag">06 · Эмбеддинги</span><h4>Косинусное сходство</h4><div class="f">cos(a, b) = a·b / (‖a‖·‖b‖)</div><p>1 — одно направление, 0 — не связаны. Основа векторного поиска.</p></div>
+    <div class="card"><span class="tag">07 · RoPE</span><h4>Частоты и поворот</h4><div class="f">θ<sub>i</sub> = base<sup>−2i/d</sup>;&nbsp; угол = m·θ<sub>i</sub></div><p>Пара координат (2i, 2i+1) поворачивается на угол, пропорциональный позиции m. Тогда ⟨R<sub>m</sub>q, R<sub>n</sub>k⟩ зависит только от n − m.</p></div>
+    <div class="card"><span class="tag">08 · Attention</span><h4>Проекции</h4><div class="f">Q = X·W<sub>Q</sub>,&nbsp; K = X·W<sub>K</sub>,&nbsp; V = X·W<sub>V</sub></div><p>Три обучаемые матрицы делают из вектора токена «запрос», «ключ» и «значение».</p></div>
+    <div class="card"><span class="tag">08 · Attention</span><h4>Масштабированное внимание</h4><div class="f">softmax(Q·Kᵀ/√d<sub>k</sub> + M)·V</div><p>M — причинная маска (−∞ для будущего). Деление на √d<sub>k</sub> держит оценки в разумном диапазоне.</p></div>
+    <div class="card"><span class="tag">08 · Attention</span><h4>Softmax</h4><div class="f">p<sub>i</sub> = e<sup>z<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub></sup></div><p>Превращает любые числа в положительные доли с суммой 1.</p></div>
+    <div class="card"><span class="tag">08 · Attention</span><h4>Многоголовое внимание</h4><div class="f">Concat(head<sub>1</sub>…head<sub>h</sub>)·W<sub>O</sub></div><p>h голов по d<sub>head</sub> = D/h чисел; каждая ищет свой тип связей.</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>LayerNorm</h4><div class="f">γ ⊙ (x − μ)/√(σ² + ε) + β</div><p>μ, σ² — среднее и дисперсия по координатам вектора; γ, β — обучаемые.</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>RMSNorm</h4><div class="f">γ ⊙ x / √(mean(x²) + ε)</div><p>Нормализация по среднеквадратичному значению без вычитания среднего.</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>Residual-блок (pre-norm)</h4><div class="f">x ← x + Attn(RMSNorm(x));&nbsp; x ← x + MLP(RMSNorm(x))</div><p>Подслои прибавляют поправки к «магистрали».</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>SwiGLU</h4><div class="f">(SiLU(x·W<sub>gate</sub>) ⊙ x·W<sub>up</sub>)·W<sub>down</sub></div><p>Вентиль × значение, затем сжатие обратно в D. ⊙ — поэлементное умножение.</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>Mixture of Experts</h4><div class="f">y = Σ<sub>i∈TopK</sub> g<sub>i</sub>(x)·E<sub>i</sub>(x)</div><p>Роутер выбирает k экспертов из E; g — их веса после softmax.</p></div>
+    <div class="card"><span class="tag">09 · Блок</span><h4>Параметры слоя (GQA + SwiGLU)</h4><div class="f wrap">2·D·(h·d<sub>h</sub>) + 2·D·(n<sub>kv</sub>·d<sub>h</sub>) + 3·D·d<sub>ff</sub> + 2·D</div><p>Q и O, затем K и V, затем MLP, затем две нормы. Для Llama-3-8B: 218 млн на слой.</p></div>
+    <div class="card"><span class="tag">10 · Выбор</span><h4>Температура</h4><div class="f">p<sub>i</sub> = e<sup>z<sub>i</sub>/T</sup> / Σ e<sup>z<sub>j</sub>/T</sup></div><p>T &lt; 1 обостряет распределение, T &gt; 1 сглаживает.</p></div>
+    <div class="card"><span class="tag">10 · Выбор</span><h4>Top-p (nucleus)</h4><div class="f">S = min{ S : Σ<sub>i∈S</sub> p<sub>i</sub> ≥ p }</div><p>Наименьший набор самых вероятных токенов с суммой ≥ p; выбор только из него.</p></div>
+    <div class="card"><span class="tag">10 · Выбор</span><h4>Энтропия распределения</h4><div class="f">H = −Σ p<sub>i</sub>·log₂ p<sub>i</sub></div><p>В битах: 0 — выбор предрешён, log₂ n — n равновероятных вариантов.</p></div>
+    <div class="card"><span class="tag">11 · KV-cache</span><h4>Память KV-cache</h4><div class="f">2 · L · T · n<sub>kv</sub> · d<sub>head</sub> · bytes · B</div><p>Llama-3-8B, FP16: 128 КБ на токен.</p></div>
+    <div class="card"><span class="tag">12 · Обучение</span><h4>Кросс-энтропия LLM и перплексия</h4><div class="f">L = −(1/N)·Σ ln p(x<sub>t+1</sub> | x<sub>≤t</sub>);&nbsp; PPL = e<sup>L</sup></div><p>Средний штраф за вероятность правильного следующего токена.</p></div>
+    <div class="card"><span class="tag">12 · Обучение</span><h4>Gradient clipping</h4><div class="f">g ← g·min(1, c/‖g‖)</div><p>Если норма градиента больше c, градиент масштабируется до нормы c.</p></div>
+    <div class="card"><span class="tag">12 · Обучение</span><h4>Warmup + косинус</h4><div class="f wrap">η(t) = η<sub>max</sub>·t/t<sub>w</sub> при t &lt; t<sub>w</sub>;&nbsp; иначе η<sub>min</sub> + ½(η<sub>max</sub> − η<sub>min</sub>)(1 + cos(π·(t − t<sub>w</sub>)/(t<sub>end</sub> − t<sub>w</sub>)))</div><p>Разгон, затем плавное затухание.</p></div>
+    <div class="card"><span class="tag">12 · Масштаб</span><h4>Вычисления на обучение</h4><div class="f">C ≈ 6·N·D;&nbsp; D<sub>опт</sub> ≈ 20·N</div><p>N — параметры, D — токены. Второе — эмпирическое правило Chinchilla.</p></div>
+    <div class="card"><span class="tag">13 · Железо</span><h4>Память весов</h4><div class="f">байт = P · (бит на вес)/8</div><p>8 млрд × 2 байта = 16·10⁹ байт ≈ 14,9 ГБ (в единицах 2³⁰).</p></div>
+    <div class="card"><span class="tag">13 · Железо</span><h4>Обучение с AdamW</h4><div class="f">≈ 16 байт × P + активации</div><p>BF16 веса (2) + градиенты (2) + FP32 мастер-копия (4) + m (4) + v (4).</p></div>
+    <div class="card"><span class="tag">13 · Железо</span><h4>Вычисления на токен</h4><div class="f">инференс ≈ 2·P FLOP;&nbsp; обучение ≈ 6·P FLOP</div><p>Без учёта attention по контексту, который добавляет ≈ 2·L·T·D на токен (для одного прохода вперёд).</p></div>
+    <div class="card"><span class="tag">13 · Железо</span><h4>Скорость decode</h4><div class="f">ток/с ≈ пропускная способность / байт на токен</div><p>Байт на токен ≈ веса (активные параметры) + прочитанный KV-cache.</p><p>Если часть весов выгружена в ОЗУ, время токена — сумма двух чтений: t ≈ (доля в VRAM · веса + KV) / ПСП<sub>VRAM</sub> + доля в ОЗУ · веса / ПСП<sub>ОЗУ</sub>. Второе слагаемое обычно главное.</p></div>
+    <div class="card"><span class="tag">13 · Железо</span><h4>Roofline</h4><div class="f">производительность = min(пик FLOPS, I × BW)</div><p>I — арифметическая интенсивность, FLOP на байт; BW — пропускная способность памяти.</p></div>
+    <div class="card"><span class="tag">14 · Квантизация</span><h4>Absmax-квантизация</h4><div class="f">s = max|w|/(2<sup>b−1</sup>−1);&nbsp; q = round(w/s);&nbsp; ŵ = s·q</div><p>b бит на вес; s хранится для каждой группы весов.</p></div>
+    <div class="card"><span class="tag">14 · LoRA</span><h4>Низкоранговая поправка</h4><div class="f">W′ = W + (α/r)·B·A</div><p>B: d×r (инициализируется нулями), A: r×d; обучаемых 2dr вместо d².</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Инициализация He и Glorot</h4><div class="f">He: Var(w) = 2/n<sub>вход</sub>;&nbsp; Glorot: Var(w) = 2/(n<sub>вход</sub> + n<sub>выход</sub>)</div><p>Масштаб начальных весов, при котором дисперсия сигнала не растёт и не затухает с глубиной: He — для ReLU, Glorot — для tanh и сигмоиды.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Dropout</h4><div class="f">h̃ = h·m/(1 − p),&nbsp; m ~ Bernoulli(1 − p)</div><p>При обучении нейрон выключается с вероятностью p, выжившие усиливаются, чтобы среднее не менялось. При проверке dropout выключен.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>L2-регуляризация</h4><div class="f">L′ = L + λ/2·ΣW²;&nbsp; ∇<sub>W</sub>L′ = ∇<sub>W</sub>L + λW</div><p>Штраф за большие веса (смещения не штрафуются). В AdamW вместо него — уменьшение веса на η·λ·w за шаг.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Градиент на выходе</h4><div class="f">∂L/∂z = p − y</div><p>Для сигмоиды с бинарной кросс-энтропией и для softmax с кросс-энтропией: вероятность минус правильный ответ (y — единица у правильного класса).</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Проверка градиентов</h4><div class="f">∂L/∂θ ≈ (L(θ + h) − L(θ − h))/2h</div><p>Центральная разность с h = 10⁻⁵ сверяется с backprop; погрешность — O(h²) плюс округление ≈ ε·|L|/h.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Параметры слоя: общий случай</h4><div class="f wrap">2·D·(h·d<sub>h</sub>) + 2·D·(n<sub>kv</sub>·d<sub>h</sub>) + (E + S)·3·D·d<sub>ff</sub> + D·E + 2·D (+ смещения)</div><p>E — экспертов (1 у плотной модели, тогда роутера D·E нет), S — общих экспертов. У GELU-MLP вместо 3 матриц 2, у LayerNorm норм 4·D.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>KV-cache со скользящим окном</h4><div class="f">2 · n<sub>kv</sub> · d<sub>head</sub> · bytes · B · Σ<sub>слои</sub> min(T, W)</div><p>В слоях с окном W кэш перестаёт расти после W токенов; в глобальных слоях растёт до T.</p></div>
+    <div class="card"><span class="tag">19 · Конструктор</span><h4>Эксперты, прочитанные за шаг decode</h4><div class="f">доля = 1 − (1 − k/E)<sup>B</sup></div><p>Вероятность, что эксперт нужен хотя бы одному из B токенов при равномерном выборе k из E. При B = 1 читаются только активные эксперты.</p></div>
+    <div class="card"><span class="tag">16 · Облако</span><h4>Задержка ответа</h4><div class="f wrap">t ≈ RTT + очередь + T<sub>in</sub>/v<sub>prefill</sub> + T<sub>out</sub>/v<sub>decode</sub></div><p>Все слагаемые, кроме последнего, — время до первого токена (TTFT), последнее — печать ответа.</p></div>
+  </div>
+</section>
+
+<!-- ============================ 20 ИСТОЧНИКИ ============================ -->
+<section id="sources" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">29</span> Справочник</p>
+    <h2>Источники: статьи, отчёты лабораторий, данные</h2>
+    <p class="lead">Всё в атласе опирается на первоисточники: рецензируемые статьи и препринты авторов методов, технические отчёты лабораторий, спецификации производителей, открытые датасеты. Где число получено расчётом, это указано рядом с ним.</p>
+  </div>
+  <div class="refs prose" style="max-width:none">
+    <div><h4>Архитектура Transformer и её части</h4><ol>
+      <li>Vaswani A. et al. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>. NeurIPS, 2017. <span class="why">— Transformer, scaled dot-product и multi-head attention, синусоидальные позиции.</span></li>
+      <li>Su J. et al. <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a>, 2021. <span class="why">— RoPE.</span></li>
+      <li>Zhang B., Sennrich R. <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener">Root Mean Square Layer Normalization</a>. NeurIPS, 2019. <span class="why">— RMSNorm.</span></li>
+      <li>Ba J. L., Kiros J. R., Hinton G. <a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener">Layer Normalization</a>, 2016.</li>
+      <li>Xiong R. et al. <a href="https://arxiv.org/abs/2002.04745" target="_blank" rel="noopener">On Layer Normalization in the Transformer Architecture</a>. ICML, 2020. <span class="why">— pre-norm.</span></li>
+      <li>He K. et al. <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">Deep Residual Learning for Image Recognition</a>. CVPR, 2016. <span class="why">— остаточные связи.</span></li>
+      <li>Shazeer N. <a href="https://arxiv.org/abs/2002.05202" target="_blank" rel="noopener">GLU Variants Improve Transformer</a>, 2020. <span class="why">— SwiGLU.</span></li>
+      <li>Shazeer N. <a href="https://arxiv.org/abs/1911.02150" target="_blank" rel="noopener">Fast Transformer Decoding: One Write-Head is All You Need</a>, 2019. <span class="why">— MQA.</span></li>
+      <li>Ainslie J. et al. <a href="https://arxiv.org/abs/2305.13245" target="_blank" rel="noopener">GQA: Training Generalized Multi-Query Transformer Models</a>. EMNLP, 2023.</li>
+      <li>Shazeer N. et al. <a href="https://arxiv.org/abs/1701.06538" target="_blank" rel="noopener">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer</a>. ICLR, 2017.</li>
+      <li>Fedus W., Zoph B., Shazeer N. <a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener">Switch Transformers</a>. JMLR, 2022.</li>
+      <li>Hendrycks D., Gimpel K. <a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener">Gaussian Error Linear Units (GELUs)</a>, 2016. · Ramachandran P. et al. <a href="https://arxiv.org/abs/1710.05941" target="_blank" rel="noopener">Searching for Activation Functions</a>, 2017.</li>
+      <li>Gu A., Dao T. <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a>, 2023.</li>
+    </ol></div>
+    <div><h4>Отчёты о конкретных моделях (архитектура, данные, обучение)</h4><ol>
+      <li>Radford A. et al. <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Language Models are Unsupervised Multitask Learners</a> (GPT-2), 2019.</li>
+      <li>Brown T. et al. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners</a> (GPT-3). NeurIPS, 2020. <span class="why">— обучение в контексте, 3,14·10²³ FLOP.</span></li>
+      <li>Touvron H. et al. <a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">Llama 2: Open Foundation and Fine-Tuned Chat Models</a>, 2023. <span class="why">— гиперпараметры AdamW, 2 трлн токенов.</span></li>
+      <li>Llama Team, Meta. <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">The Llama 3 Herd of Models</a>, 2024. <span class="why">— размерности 8B/70B/405B, 15 трлн токенов, 3,8·10²⁵ FLOP, RoPE base 500 000, кластер 16 384 H100, статистика отказов, MFU 38–43 %.</span></li>
+      <li>Jiang A. Q. et al. <a href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener">Mistral 7B</a>, 2023. · <a href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener">Mixtral of Experts</a>, 2024.</li>
+      <li>DeepSeek-AI. <a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">DeepSeek-V3 Technical Report</a>, 2024. <span class="why">— MoE 671B/37B, 14,8 трлн токенов, 2,788 млн GPU-часов H800, обучение в FP8.</span></li>
+      <li>DeepSeek-AI. <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a>, 2025.</li>
+      <li>OpenAI. <a href="https://arxiv.org/abs/2508.10925" target="_blank" rel="noopener">gpt-oss-120b &amp; gpt-oss-20b Model Card</a>, 2025. <span class="why">— открытые MoE-модели, MXFP4, 20,9B/3,6B активных.</span></li>
+      <li>Qwen Team. <a href="https://arxiv.org/abs/2412.15115" target="_blank" rel="noopener">Qwen2.5 Technical Report</a>, 2024.</li>
+    </ol></div>
+    <div><h4>Обучение, оптимизация, масштабирование</h4><ol>
+      <li>Rumelhart D., Hinton G., Williams R. <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">Learning representations by back-propagating errors</a>. Nature 323, 1986.</li>
+      <li>Kingma D., Ba J. <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam: A Method for Stochastic Optimization</a>. ICLR, 2015.</li>
+      <li>Loshchilov I., Hutter F. <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener">Decoupled Weight Decay Regularization</a> (AdamW). ICLR, 2019. · <a href="https://arxiv.org/abs/1608.03983" target="_blank" rel="noopener">SGDR</a> (косинусное расписание), 2017.</li>
+      <li>Поляк Б. Т. <a href="https://doi.org/10.1016/0041-5553(64)90137-5" target="_blank" rel="noopener">О некоторых способах ускорения сходимости итерационных методов</a>. ЖВМиМФ, 1964. <span class="why">— momentum.</span></li>
+      <li>Pascanu R., Mikolov T., Bengio Y. <a href="https://arxiv.org/abs/1211.5063" target="_blank" rel="noopener">On the difficulty of training recurrent neural networks</a>. ICML, 2013. <span class="why">— gradient clipping.</span></li>
+      <li>Glorot X., Bengio Y. <a href="https://proceedings.mlr.press/v9/glorot10a.html" target="_blank" rel="noopener">Understanding the difficulty of training deep feedforward neural networks</a>. AISTATS, 2010. · He K. et al. <a href="https://arxiv.org/abs/1502.01852" target="_blank" rel="noopener">Delving Deep into Rectifiers</a>, 2015.</li>
+      <li>Micikevicius P. et al. <a href="https://arxiv.org/abs/1710.03740" target="_blank" rel="noopener">Mixed Precision Training</a>. ICLR, 2018. · <a href="https://arxiv.org/abs/2209.05433" target="_blank" rel="noopener">FP8 Formats for Deep Learning</a>, 2022.</li>
+      <li>Kaplan J. et al. <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Scaling Laws for Neural Language Models</a>, 2020.</li>
+      <li>Hoffmann J. et al. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Training Compute-Optimal Large Language Models</a> (Chinchilla). NeurIPS, 2022.</li>
+      <li>Ouyang L. et al. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Training language models to follow instructions with human feedback</a>. NeurIPS, 2022. · Rafailov R. et al. <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization</a>. NeurIPS, 2023.</li>
+      <li>Cybenko G. <a href="https://doi.org/10.1007/BF02551274" target="_blank" rel="noopener">Approximation by superpositions of a sigmoidal function</a>. MCSS, 1989.</li>
+    </ol></div>
+    <div><h4>Данные, токенизация, оценка</h4><ol>
+      <li>Sennrich R., Haddow B., Birch A. <a href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Neural Machine Translation of Rare Words with Subword Units</a>. ACL, 2016. <span class="why">— BPE.</span></li>
+      <li>Kudo T., Richardson J. <a href="https://arxiv.org/abs/1808.06226" target="_blank" rel="noopener">SentencePiece</a>. EMNLP, 2018. · Petrov A. et al. <a href="https://arxiv.org/abs/2305.15425" target="_blank" rel="noopener">Language Model Tokenizers Introduce Unfairness Between Languages</a>. NeurIPS, 2023.</li>
+      <li>Mikolov T. et al. <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Efficient Estimation of Word Representations in Vector Space</a>, 2013; <a href="https://arxiv.org/abs/1310.4546" target="_blank" rel="noopener">Distributed Representations of Words and Phrases</a>, 2013.</li>
+      <li>Penedo G. et al. <a href="https://arxiv.org/abs/2406.17557" target="_blank" rel="noopener">The FineWeb Datasets</a>, 2024. · Soldaini L. et al. <a href="https://arxiv.org/abs/2402.00159" target="_blank" rel="noopener">Dolma</a>. ACL, 2024. · Lee K. et al. <a href="https://arxiv.org/abs/2107.06499" target="_blank" rel="noopener">Deduplicating Training Data Makes Language Models Better</a>. ACL, 2022.</li>
+      <li>Hendrycks D. et al. <a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">MMLU</a>, 2020 · Cobbe K. et al. <a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener">GSM8K</a>, 2021 · Chen M. et al. <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">HumanEval</a>, 2021 · Chiang W.-L. et al. <a href="https://arxiv.org/abs/2403.04132" target="_blank" rel="noopener">Chatbot Arena</a>. ICML, 2024.</li>
+    </ol></div>
+    <div><h4>Инференс, эффективность, квантизация</h4><ol>
+      <li>Dao T. et al. <a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention</a>. NeurIPS, 2022. · Dao T. <a href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener">FlashAttention-2</a>, 2023.</li>
+      <li>Kwon W. et al. <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">Efficient Memory Management for LLM Serving with PagedAttention</a> (vLLM). SOSP, 2023.</li>
+      <li>Yu G.-I. et al. <a href="https://www.usenix.org/conference/osdi22/presentation/yu" target="_blank" rel="noopener">Orca: A Distributed Serving System for Transformer-Based Generative Models</a>. OSDI, 2022. <span class="why">— continuous batching.</span></li>
+      <li>Leviathan Y., Kalman M., Matias Y. <a href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener">Fast Inference from Transformers via Speculative Decoding</a>. ICML, 2023. · Chen C. et al. <a href="https://arxiv.org/abs/2302.01318" target="_blank" rel="noopener">Accelerating LLM Decoding with Speculative Sampling</a>, 2023.</li>
+      <li>Holtzman A. et al. <a href="https://arxiv.org/abs/1904.09751" target="_blank" rel="noopener">The Curious Case of Neural Text Degeneration</a>. ICLR, 2020. · Fan A. et al. <a href="https://arxiv.org/abs/1805.04833" target="_blank" rel="noopener">Hierarchical Neural Story Generation</a>, 2018 · Nguyen M. et al. <a href="https://arxiv.org/abs/2407.01082" target="_blank" rel="noopener">Min-p sampling</a>, 2024.</li>
+      <li>Dettmers T. et al. <a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">LLM.int8()</a>. NeurIPS, 2022 · Dettmers T., Zettlemoyer L. <a href="https://arxiv.org/abs/2212.09720" target="_blank" rel="noopener">The case for 4-bit precision</a>. ICML, 2023.</li>
+      <li>Frantar E. et al. <a href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">GPTQ</a>. ICLR, 2023 · Lin J. et al. <a href="https://arxiv.org/abs/2306.00978" target="_blank" rel="noopener">AWQ</a>. MLSys, 2024.</li>
+      <li>Hu E. et al. <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA</a>. ICLR, 2022 · Dettmers T. et al. <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA</a>. NeurIPS, 2023.</li>
+      <li>Chen S. et al. <a href="https://arxiv.org/abs/2306.15595" target="_blank" rel="noopener">Position Interpolation</a>, 2023 · Peng B. et al. <a href="https://arxiv.org/abs/2309.00071" target="_blank" rel="noopener">YaRN</a>, 2023 · Xiao G. et al. <a href="https://arxiv.org/abs/2309.17453" target="_blank" rel="noopener">Efficient Streaming Language Models with Attention Sinks</a>. ICLR, 2024.</li>
+    </ol></div>
+    <div><h4>Железо и распределённые системы</h4><ol>
+      <li>Williams S., Waterman A., Patterson D. <a href="https://doi.org/10.1145/1498765.1498785" target="_blank" rel="noopener">Roofline: An Insightful Visual Performance Model for Multicore Architectures</a>. CACM, 2009.</li>
+      <li>Shoeybi M. et al. <a href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener">Megatron-LM</a>, 2019 · Korthikanti V. et al. <a href="https://arxiv.org/abs/2205.05198" target="_blank" rel="noopener">Reducing Activation Recomputation in Large Transformer Models</a>. MLSys, 2023 · Rajbhandari S. et al. <a href="https://arxiv.org/abs/1910.02054" target="_blank" rel="noopener">ZeRO</a>. SC, 2020.</li>
+      <li>Спецификации: <a href="https://www.nvidia.com/en-us/data-center/h100/" target="_blank" rel="noopener">NVIDIA H100</a> · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/" target="_blank" rel="noopener">NVIDIA RTX 3060</a> · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/" target="_blank" rel="noopener">RTX 4090</a> · <a href="https://support.apple.com/en-us/126318" target="_blank" rel="noopener">Apple MacBook Pro M5 Pro/Max</a>.</li>
+    </ol></div>
+    <div><h4>Расширения, агенты, мультимодальность, взаимодействие</h4><ol>
+      <li>Lewis P. et al. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. NeurIPS, 2020 · Karpukhin V. et al. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Dense Passage Retrieval</a>. EMNLP, 2020 · Reimers N., Gurevych I. <a href="https://arxiv.org/abs/1908.10084" target="_blank" rel="noopener">Sentence-BERT</a>, 2019 · Malkov Y., Yashunin D. <a href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener">HNSW</a>, 2016.</li>
+      <li>Schick T. et al. <a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer</a>. NeurIPS, 2023 · Yao S. et al. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a>. ICLR, 2023 · <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a>.</li>
+      <li>Dosovitskiy A. et al. <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">An Image is Worth 16x16 Words</a> (ViT). ICLR, 2021 · Radford A. et al. <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">CLIP</a>. ICML, 2021 · Liu H. et al. <a href="https://arxiv.org/abs/2304.08485" target="_blank" rel="noopener">Visual Instruction Tuning</a> (LLaVA). NeurIPS, 2023 · Ho J. et al. <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">DDPM</a>, 2020.</li>
+      <li>Wei J. et al. <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener">Chain-of-Thought Prompting</a>. NeurIPS, 2022 · Liu N. F. et al. <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle</a>. TACL, 2024 · Snell C. et al. <a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener">Scaling LLM Test-Time Compute Optimally</a>, 2024 · Greshake K. et al. <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Indirect Prompt Injection</a>, 2023.</li>
+      <li>Документация: <a href="https://platform.openai.com/docs" target="_blank" rel="noopener">OpenAI API</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic</a> · <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a> · <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md" target="_blank" rel="noopener">GGUF</a> · <a href="https://docs.vllm.ai" target="_blank" rel="noopener">vLLM</a> · <a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">Ollama</a> · <a href="https://github.com/ml-explore/mlx" target="_blank" rel="noopener">MLX</a>.</li>
+    </ol></div>
+    <div><h4>Интерпретируемость и надёжность</h4><ol>
+      <li>Elhage N. et al. <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">A Mathematical Framework for Transformer Circuits</a>. Anthropic, 2021.</li>
+      <li>Olsson C. et al. <a href="https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html" target="_blank" rel="noopener">In-context Learning and Induction Heads</a>. Anthropic, 2022.</li>
+      <li>Elhage N. et al. <a href="https://transformer-circuits.pub/2022/toy_model/index.html" target="_blank" rel="noopener">Toy Models of Superposition</a>, 2022 · Templeton A. et al. <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/" target="_blank" rel="noopener">Scaling Monosemanticity</a>, 2024.</li>
+      <li>Geva M. et al. <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">Transformer Feed-Forward Layers Are Key-Value Memories</a>. EMNLP, 2021 · Meng K. et al. <a href="https://arxiv.org/abs/2202.05262" target="_blank" rel="noopener">Locating and Editing Factual Associations in GPT</a>. NeurIPS, 2022.</li>
+      <li>Jain S., Wallace B. <a href="https://arxiv.org/abs/1902.10186" target="_blank" rel="noopener">Attention is not Explanation</a>. NAACL, 2019 · Ji Z. et al. <a href="https://arxiv.org/abs/2202.03629" target="_blank" rel="noopener">Survey of Hallucination in Natural Language Generation</a>. ACM CSUR, 2023.</li>
+    </ol></div>
+    <div><h4>Раздел 19: конструктор</h4><ol>
+      <li>Smilkov D. et al. <a href="https://arxiv.org/abs/1708.03788" target="_blank" rel="noopener">Direct-Manipulation Visualization of Deep Networks</a> (TensorFlow Playground), 2017. <span class="why">— идея стенда «сеть учится на точках плоскости».</span></li>
+      <li>Srivastava N. et al. <a href="https://jmlr.org/papers/v15/srivastava14a.html" target="_blank" rel="noopener">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>. JMLR, 2014. · Maas A. et al. <a href="https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf" target="_blank" rel="noopener">Rectifier Nonlinearities Improve Neural Network Acoustic Models</a> (Leaky ReLU), 2013.</li>
+      <li>NVIDIA. <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html" target="_blank" rel="noopener">Matrix Multiplication Background User's Guide</a> <span class="why">— размеры матриц, кратные 8 (FP16) и 64 (A100).</span> · <a href="https://github.com/Dao-AILab/flash-attention" target="_blank" rel="noopener">FlashAttention</a> <span class="why">— размер головы до 256.</span> · <a href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">nanoGPT</a> <span class="why">— словарь 50 304.</span></li>
+      <li>Файлы config.json и safetensors моделей GPT-2, Llama 3.1/3.2, Mistral 7B, Mixtral 8×7B, Qwen2.5 на <a href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face</a> <span class="why">— размерности пресетов и эталонное число параметров.</span></li>
+    </ol></div>
+    <div><h4>Открытые данные и обзоры</h4><ol>
+      <li><a href="https://epoch.ai/data" target="_blank" rel="noopener">Epoch AI — Data on AI Models</a>: вычисления, параметры и данные сотен моделей.</li>
+      <li><a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener">Stanford HAI — AI Index Report</a>: ежегодный обзор отрасли.</li>
+      <li><a href="https://huggingface.co/models" target="_blank" rel="noopener">Hugging Face Hub</a>: открытые веса и конфигурации моделей, по которым считались таблицы.</li>
+      <li><a href="https://lmarena.ai" target="_blank" rel="noopener">LMArena</a>: открытый рейтинг моделей по слепым сравнениям.</li>
+    </ol></div>
+  </div>
+  <p class="note" style="margin-top:18px">Исходный материал атласа — чат «Визуализация нейросети»: инфографика «Анатомия современной нейросети», интерактивная схема Transformer/LLM с параметрами и три версии карты метро. Все станции и поясняющие блоки оттуда перенесены на карту выше и раскрыты в разделах.</p>
+</section>
+
+<!-- ============================ 21 ГЛОССАРИЙ ============================ -->
+<section id="glossary" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--base)"></span><span class="num">30</span> Справочник</p>
+    <h2>Глоссарий</h2>
+    <p class="lead">Все термины атласа простым языком. Те же объяснения появляются, если нажать на подчёркнутое пунктиром слово в тексте. Цвет полоски — линия метро, к которой относится термин.</p>
+  </div>
+  <div class="row" style="margin-bottom:10px"><input type="search" id="gl-q" placeholder="Найти термин: например, «кэш» или «LoRA»" style="flex:1;min-width:220px" aria-label="Поиск по глоссарию"><span class="small muted" id="gl-count"></span></div>
+  <div class="chips" id="gl-cats"></div>
+  <div class="gl-list" id="gl-list"></div>
+</section>
+
+<footer class="foot">
+  <p>Атлас нейросети · учебный хаб по мотивам чата «Визуализация нейросети». Интерактивные модели в атласе упрощены для наглядности: где показаны условные данные, это подписано. Числа из статей и спецификаций приведены по первоисточникам (раздел 29), расчётные значения помечены как оценки. Как эти знания применяются на практике — в продолжении: <a href="../neural/index.html" target="_blank" rel="noopener">Атлас кластера BlackFox ↗</a>.</p>
+</footer>
+
+</main>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="js/core.js"></script>
+<script src="js/metro-data.js"></script>
+<script src="js/metro.js"></script>
+<script src="js/basics.js"></script>
+<script src="js/tokens.js"></script>
+<script src="js/attention.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/training.js"></script>
+<script src="js/hardware.js"></script>
+<script src="js/deploy.js"></script>
+<script src="js/ext.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/history-data.js"></script>
+<script src="js/history.js"></script>
+<script src="js/arch-data.js"></script>
+<script src="js/arch.js"></script>
+<script src="js/archlabs.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/finetune.js"></script>
+<script src="js/quiz-data.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/terms-data.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/terms.js"></script>
+
+

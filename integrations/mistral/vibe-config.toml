@@ -1,0 +1,14 @@
+# Добавьте это в ~/.vibe/config.toml на компьютере из вашей сети Tailscale (или выполните команду из docs/MISTRAL_DEV_AGENT.md).
+# Токен в файл не пишется: Vibe берёт его из переменной окружения BLACKFOX_MCP_TOKEN (файл ~/.vibe/.env).
+
+[[mcp_servers]]
+name = "blackfox"
+transport = "streamable-http"
+url = "https://hub.example.invalid:8765/api/mcp"
+tool_timeout_sec = 620          # dev_run_command работает до 600 с, проверка перед перезапуском — до 3 минут
+
+[mcp_servers.auth]
+type = "static"
+api_key_env = "BLACKFOX_MCP_TOKEN"
+api_key_header = "Authorization"
+api_key_format = "Bearer {token}"

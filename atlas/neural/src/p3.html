@@ -1,0 +1,128 @@
+
+<!-- ============================ 13 ЖЕЛЕЗО ============================ -->
+<section id="hardware" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--hw)"></span><span class="num">20</span> Линии памяти и железа</p>
+    <h2>Память и железо: почему скорость памяти важнее мощности</h2>
+    <p class="lead">Модель — это файл с весами, а генерация — чтение этих весов снова и снова, по разу на каждый токен. Поэтому для языковых моделей объём и скорость памяти часто важнее мощности чипа.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Вообразите повара, которому перед каждым словом ответа нужно заново пролистать огромную кулинарную книгу. Готовит он мгновенно, а листает медленно. Поэтому скорость его работы зависит не от ловкости рук, а от того, как быстро он переворачивает страницы.</p><p>У видеокарты роль рук играют вычислительные ядра, а перелистыванию соответствует чтение видеопамяти. Поэтому две видеокарты с похожей мощностью, но разной скоростью памяти генерируют текст с очень разной скоростью.</p></div>
+  </div>
+  <div class="prose">
+    <p>Данные путешествуют по «лестнице» памяти: чем ближе к вычислительным блокам, тем быстрее, но меньше. Веса лежат на диске (SSD), загружаются в оперативную память, по шине PCIe копируются в видеопамять и оттуда на каждом шаге читаются прямо в ядра видеокарты. Скорость определяет самая медленная ступенька.</p>
+  </div>
+  <div class="viz" id="pipes-viz" style="--c:var(--hw)">
+    <div class="viz-head"><div><p class="viz-title">Иерархия памяти ПК с видеокартой</p><p class="viz-sub">Толщина трубы и скорость частиц ~ пропускная способность (логарифмически). Время — для весов модели, выбранной в стенде ниже.</p></div></div>
+    <div class="svg-scroll"><svg id="pipes-svg" viewBox="0 0 900 230" style="width:100%;min-width:640px" role="img" aria-label="Схема пропускной способности от SSD до ядер GPU"></svg></div>
+  </div>
+
+  <h3>Виртуальный стенд: поместится ли модель и как быстро она будет работать</h3>
+  <div class="prose"><p>Это виртуальный стенд. Выберите модель и устройство (RTX 3060, Apple M5 Pro, обычный процессор и другие) — стенд посчитает, сколько памяти нужно под веса, KV-cache, промежуточные данные (активации) и, при обучении, под оптимизатор. Он проверит, влезет ли всё это в устройство, и оценит скорость. Формулы показаны под результатами.</p></div>
+  <div class="viz" id="hw-viz" style="--c:var(--hw)">
+    <div class="ctrls">
+      <div class="ctrl"><span class="lbl">Модель</span><select id="hw-model"></select></div>
+      <div class="ctrl"><span class="lbl">Устройство</span><select id="hw-dev"></select></div>
+      <div class="ctrl"><span class="lbl">Режим</span><select id="hw-mode"><option value="inf">Инференс</option><option value="lora">Дообучение LoRA / QLoRA</option><option value="full">Полное обучение (AdamW)</option></select></div>
+      <div class="ctrl"><span class="lbl">Точность весов</span><select id="hw-prec"><option value="4">FP32 (4 байта)</option><option value="2" selected>FP16 / BF16 (2 байта)</option><option value="1">FP8 / INT8 (1 байт)</option><option value="0.5625">INT4 ≈ Q4 (≈4,5 бита)</option></select></div>
+      <div class="ctrl"><label for="hw-L">Слои L <output id="hw-L-o">32</output></label><input type="range" id="hw-L" min="4" max="128" step="1" value="32"></div>
+      <div class="ctrl"><label for="hw-D">Hidden size D <output id="hw-D-o">4096</output></label><input type="range" id="hw-D" min="1024" max="16384" step="256" value="4096"></div>
+      <div class="ctrl"><label for="hw-H">Attention heads h <output id="hw-H-o">32</output></label><input type="range" id="hw-H" min="8" max="128" step="8" value="32"></div>
+      <div class="ctrl"><label for="hw-KV">KV heads n<sub>kv</sub> <output id="hw-KV-o">8</output></label><input type="range" id="hw-KV" min="1" max="128" step="1" value="8"></div>
+      <div class="ctrl"><label for="hw-FF">d<sub>ff</sub> / D <output id="hw-FF-o">3,5</output></label><input type="range" id="hw-FF" min="2" max="6" step="0.125" value="3.5"></div>
+      <div class="ctrl"><label for="hw-T">Контекст T <output id="hw-T-o">8192</output></label><input type="range" id="hw-T" min="9" max="17" step="1" value="13"></div>
+      <div class="ctrl"><label for="hw-B">Batch B <output id="hw-B-o">1</output></label><input type="range" id="hw-B" min="0" max="6" step="1" value="0"></div>
+      <div class="ctrl"><span class="lbl">Точность KV-cache</span><select id="hw-kvp"><option value="2">FP16</option><option value="1">FP8</option></select></div>
+    </div>
+    <div class="split-wide">
+      <div style="display:grid;gap:14px">
+        <div class="stats" id="hw-stats"></div>
+        <div><div class="row" style="justify-content:space-between"><span class="small"><b>Память</b> против объёма устройства</span><span id="hw-verdict"></span></div>
+          <svg id="hw-bar" viewBox="0 0 600 90" style="width:100%;margin-top:6px" role="img" aria-label="Стек памяти"></svg>
+          <div class="legend" id="hw-legend"></div></div>
+        <div class="f wrap" id="hw-formulas" style="line-height:1.8;font-size:13.5px"></div>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <p class="small" style="margin:0"><b>Roofline</b>: какая производительность достижима при заданной «плотности» вычислений</p>
+        <canvas id="hw-roof" style="height:260px" aria-label="Roofline-график устройства"></canvas>
+        <p class="note" id="hw-roofnote"></p>
+      </div>
+    </div>
+    <p class="note">Оценки идеализированы: реальная скорость обычно на 20–40 % ниже из-за накладных расходов. Характеристики устройств — из спецификаций производителей; TFLOPS для FP16/BF16 без разреженности. У GeForce RTX 3060 NVIDIA указывает 101 «тензорный TFLOPS» — это пик с разреженностью, для плотных FP16-матриц с накоплением в FP32 реалистичны ≈25. Для Apple M5 Pro/Max пропускная способность официальная (307 и 614 ГБ/с), вычислительная мощность GPU — наша грубая оценка. Оценка prefill консервативна: движки с INT8-ядрами или FP16-накоплением (llama.cpp, TensorRT-LLM) бывают до ~2 раз быстрее. 1 ГБ здесь = 2³⁰ байт.</p>
+    <p class="note">Тот же расчёт с полным набором ручек — MoE, скользящее окно, смещения, форматы Q4_K_M и MXFP4, квантизация KV-cache, проверка совместимости размеров и экспорт config.json — в <a href="#builder">конструкторе Transformer, раздел 26</a>. На одинаковых настройках их числа совпадают.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Roofline: почему decode упирается в память</h3>
+    <p>Модель Roofline («модель крыши», Williams, Waterman, Patterson, 2009) отвечает на вопрос: что тормозит — вычисления или память? Ключевое число — <strong>арифметическая интенсивность</strong> I: сколько операций приходится на каждый байт, прочитанный из памяти. Достижимая скорость = min(пиковые FLOPS, I × пропускная способность). У RTX 3060 «точка перегиба» ≈ 25 000 / 360 ≈ 70 операций на байт: если алгоритм делает меньше, видеокарта ждёт память.</p>
+    <p>При генерации одного ответа каждый вес (2 байта в FP16) используется всего в одном умножении и одном сложении: I ≈ 1 операция на байт — в 70 раз ниже перегиба. Отсюда простое правило: <strong>скорость генерации ≈ пропускная способность памяти / размер весов</strong>. Если обрабатывать B запросов сразу (батч), интенсивность растёт в B раз — поэтому серверы обслуживают десятки пользователей одновременно. А чтение длинного вопроса (prefill) имеет интенсивность в тысячи — там тормозят уже вычисления.</p>
+    <h3>Когда одного GPU мало: параллелизм</h3>
+  </div>
+  <div class="viz" id="par-viz" style="--c:var(--hw)">
+    <div class="viz-head"><div><p class="viz-title">Четыре способа разделить работу между GPU</p><p class="viz-sub">Выберите способ. Цвет — часть модели, которая лежит на этом GPU.</p></div><div class="chips" id="par-tabs"></div></div>
+    <div class="split-wide"><svg id="par-svg" viewBox="0 0 560 300" style="width:100%" role="img" aria-label="Схема параллелизма"></svg><div id="par-info" class="prose small"></div></div>
+  </div>
+  <div class="prose">
+    <h3>Кластер: как это выглядит в реальности</h3>
+    <p>По отчёту Meta, Llama 3 405B обучали на кластере до 16 384 видеокарт H100 (у каждой 80 ГБ быстрой памяти HBM3 и потребление 700 Вт). Внутри сервера 8 видеокарт связаны NVLink, серверы между собой — сетью 400 Гбит/с (RoCE). Работу делили сразу четырьмя способами: тензорная, конвейерная параллельность, деление по длине текста и по данным (FSDP). За 54 дня предобучения работа прерывалась 466 раз, из них 419 — неожиданно, в основном из-за поломок видеокарт и памяти. Поэтому модель часто сохраняют (чекпойнты) и автоматически перезапускают.</p>
+    <ul>
+      <li><strong>NVLink</strong> — связь GPU внутри сервера: 900 ГБ/с на GPU у H100.</li>
+      <li><strong>InfiniBand / RoCE</strong> — связь между серверами: 400 Гбит/с (≈50 ГБ/с) на порт.</li>
+      <li><strong>All-reduce</strong> — операция, при которой GPU складывают свои градиенты и получают общий результат. При обучении она выполняется на каждом шаге и нагружает сеть.</li>
+      <li><strong>ZeRO / FSDP</strong> (Rajbhandari и др., 2020) делят между GPU не только данные, но и состояния оптимизатора, градиенты и веса, чтобы не хранить полную копию на каждом.</li>
+    </ul>
+  </div>
+  <div class="key" style="--c:var(--hw)"><h4>Главное</h4><ul>
+    <li>Инференс: память = веса + KV-cache + служебное; скорость decode ≈ пропускная способность / байты весов.</li>
+    <li>Обучение: ≈16 байт на параметр + активации; поэтому требует кластеров.</li>
+    <li>Если модель не влезает в VRAM, часть слоёв уходит в RAM, и скорость падает в разы.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://doi.org/10.1145/1498765.1498785" target="_blank" rel="noopener">Williams et al., 2009 (Roofline)</a> · <a href="https://arxiv.org/abs/2205.05198" target="_blank" rel="noopener">Korthikanti et al., 2022 (активации)</a> · <a href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener">Shoeybi et al., 2019 (Megatron-LM)</a> · <a href="https://arxiv.org/abs/1910.02054" target="_blank" rel="noopener">Rajbhandari et al., 2020 (ZeRO)</a> · <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama 3, 2024 (кластер, отказы)</a> · <a href="https://www.nvidia.com/en-us/data-center/h100/" target="_blank" rel="noopener">NVIDIA H100</a> · <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/" target="_blank" rel="noopener">NVIDIA RTX 3060</a> · <a href="https://support.apple.com/en-us/126318" target="_blank" rel="noopener">Apple: MacBook Pro M5 Pro/Max</a></p>
+</section>
+
+<!-- ============================ 14 КВАНТИЗАЦИЯ И LORA ============================ -->
+<section id="quant" class="sec">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="stn" style="--c:var(--mem)"></span><span class="num">21</span> Линия памяти</p>
+    <h2>Квантизация: большие модели на обычном железе</h2>
+    <p class="lead">Главный способ уместить большую модель в обычный компьютер — хранить каждый вес меньшим числом бит. Это называется квантизацией. Как дообучать большую модель на том же железе (LoRA и QLoRA), рассказано в <a href="#finetune">разделе 19</a>.</p>
+  <div class="plainbox"><b>Простыми словами</b><p>Квантизация похожа на сохранение фотографии в JPEG вместо огромного RAW: файл становится в разы меньше, а разница на глаз почти не видна.</p></div>
+  </div>
+  <div class="prose">
+    <h3>Форматы чисел</h3>
+  </div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Формат</th><th class="num">Бит</th><th>Устройство числа</th><th>Где применяется</th></tr></thead>
+    <tbody>
+      <tr><td>FP32</td><td class="num">32</td><td>1 знак, 8 порядок, 23 мантисса</td><td>Мастер-веса и состояния оптимизатора при обучении</td></tr>
+      <tr><td>BF16</td><td class="num">16</td><td>1 знак, 8 порядок, 7 мантисса: диапазон как у FP32, точность ниже</td><td>Стандарт обучения и инференса LLM</td></tr>
+      <tr><td>FP16</td><td class="num">16</td><td>1 знак, 5 порядок, 10 мантисса: точнее, но узкий диапазон</td><td>Инференс, старые GPU</td></tr>
+      <tr><td>FP8 (E4M3 / E5M2)</td><td class="num">8</td><td>Два варианта: точность или диапазон</td><td>Обучение на H100 (DeepSeek-V3), быстрый инференс</td></tr>
+      <tr><td>INT8</td><td class="num">8</td><td>Целое −128…127 и масштаб</td><td>Почти без потерь качества (LLM.int8())</td></tr>
+      <tr><td>INT4 / NF4 / Q4_K</td><td class="num">4</td><td>16 уровней и масштаб на группу весов</td><td>Локальный запуск (GGUF, GPTQ, AWQ), QLoRA</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+    <p>Простейшая схема — <strong>симметричная квантизация absmax</strong>: берём группу весов, находим самый большой по модулю, делим диапазон от −max до +max на равные ступеньки (при 4 битах — 15 ступенек) и округляем каждый вес до ближайшей ступеньки. Хранить нужно только номер ступеньки и один масштаб на всю группу.</p>
+  </div>
+  <div class="f">s = <span class="frac"><span>max |w|</span><span>2<sup>b−1</sup> − 1</span></span>,&nbsp;&nbsp; q = round( w / s ),&nbsp;&nbsp; ŵ = s · q<span class="c">b — число бит, q — целое число, которое хранится; s — масштаб группы</span></div>
+  <div class="viz" id="qz-viz" style="--c:var(--mem)">
+    <div class="viz-head"><div><p class="viz-title">Квантизация своими глазами</p><p class="viz-sub">4096 весов из нормального распределения (σ = 0,02) и несколько «выбросов». Вертикальные линии — доступные уровни, гистограмма — во что превратились веса.</p></div></div>
+    <div class="ctrls">
+      <div class="ctrl"><label for="qz-bits">Бит на вес <output id="qz-bits-o">4</output></label><input type="range" id="qz-bits" min="2" max="8" step="1" value="4"></div>
+      <div class="ctrl"><span class="lbl">Масштаб</span><select id="qz-mode"><option value="group">Свой для каждой группы из 64 весов</option><option value="tensor">Один на весь тензор</option></select></div>
+      <div class="ctrl"><span class="lbl">Выбросы</span><label class="check"><input type="checkbox" id="qz-out" checked> есть несколько больших весов</label></div>
+    </div>
+    <canvas id="qz-canvas" style="height:230px" aria-label="Гистограмма весов до и после квантизации"></canvas>
+    <div class="stats" style="margin-top:10px" id="qz-stats"></div>
+    <p class="small" id="qz-note" style="margin-top:8px"></p>
+  </div>
+  <div class="prose">
+    <p>Почему так важны выбросы: Dettmers и др. (2022) обнаружили, что в больших моделях встречаются редкие, но огромные значения. Один такой «великан» растягивает масштаб всей группы, и остальные веса сжимаются в пару ступенек — точность пропадает. Решения: маленькие группы со своим масштабом; отдельная обработка выбросов (LLM.int8()); учёт того, какие веса важнее (AWQ, Lin и др., 2023); исправление ошибок округления за счёт соседних весов (GPTQ, Frantar и др., 2022). Форматы llama.cpp (Q4_K_M, Q5_K_M и т. д.) используют масштабы по блокам и в среднем ≈4,5–5,7 бита на вес.</p>
+    <p><strong>Качество.</strong> 8 бит — практически без потерь. 4 бита — небольшая потеря, у больших моделей почти незаметная; Dettmers и Zettlemoyer (2022) показали, что при фиксированном объёме памяти 4-битная большая модель обычно выгоднее 8-битной вдвое меньшей. Ниже 3 бит качество заметно падает без специальных методов.</p>
+  </div>
+  <div class="key" style="--c:var(--mem)"><h4>Главное</h4><ul>
+    <li>Квантизация: меньше бит на вес → меньше памяти и быстрее decode; 8 бит без потерь, 4 бита — малые потери.</li>
+    <li>Групповые масштабы и учёт выбросов — ключ к качественной 4-битной модели.</li>
+    <li>Дообучение поверх 4-битной базы (QLoRA) разобрано в <a href="#finetune">разделе 19</a>.</li>
+  </ul></div>
+  <p class="src"><b>Источники:</b> <a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">Dettmers et al., 2022 (LLM.int8())</a> · <a href="https://arxiv.org/abs/2212.09720" target="_blank" rel="noopener">Dettmers &amp; Zettlemoyer, 2022 (4 бита)</a> · <a href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">Frantar et al., 2022 (GPTQ)</a> · <a href="https://arxiv.org/abs/2306.00978" target="_blank" rel="noopener">Lin et al., 2023 (AWQ)</a> · <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Hu et al., 2021 (LoRA)</a> · <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">Dettmers et al., 2023 (QLoRA)</a> · <a href="https://arxiv.org/abs/2209.05433" target="_blank" rel="noopener">Micikevicius et al., 2022 (FP8)</a> · <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a></p>
+</section>

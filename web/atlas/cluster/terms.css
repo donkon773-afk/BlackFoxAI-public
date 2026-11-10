@@ -1,0 +1,49 @@
+/* Сноски к терминам и блоки «Простыми словами». Цвета берутся из токенов страницы. */
+.term {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0;
+  display: inline; cursor: help; text-align: inherit; line-height: inherit;
+  border-bottom: 1.5px dotted color-mix(in srgb, var(--tc, currentColor) 70%, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+.term:hover, .term[aria-expanded="true"] { background: color-mix(in srgb, var(--tc, currentColor) 12%, transparent); border-radius: 3px; }
+.term:focus-visible { outline: 2px solid var(--tc, currentColor); outline-offset: 2px; border-radius: 3px; }
+.term sup {
+  font-size: .68em; font-weight: 700; margin-left: 1px; line-height: 0;
+  color: var(--tc, var(--muted, currentColor));
+  font-variant-numeric: tabular-nums;
+}
+
+.term-pop {
+  position: fixed; z-index: 1000; max-width: calc(100vw - 24px);
+  background: var(--surface, var(--paper, #fff)); color: var(--ink, #141413);
+  border: 1px solid var(--rule-strong, #b3b9af); border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+  padding: 12px 14px; font-size: 14.5px; line-height: 1.5;
+}
+.term-pop p { margin: 0; }
+.term-pop .term-pop-h { font-weight: 700; margin-bottom: 4px; padding-left: 10px; border-left: 4px solid var(--tc, var(--ink)); }
+.term-pop .term-pop-h span { font-weight: 400; color: var(--muted, #666); }
+
+.fn { margin: 22px 0 6px; border-top: 1px dashed var(--rule-strong, #b3b9af); padding-top: 10px; }
+.fn summary { cursor: pointer; font-weight: 600; color: var(--ink-2, var(--ink, inherit)); padding: 4px 0; }
+.fn ol { margin: 10px 0 0; padding-left: 1.6em; display: grid; gap: 8px; }
+.fn li { line-height: 1.5; }
+.fn li::marker { color: var(--tc, var(--muted)); font-weight: 700; }
+.fn li b { color: var(--ink, inherit); }
+.fn .fn-en { color: var(--muted, #666); }
+.fn li:target { background: color-mix(in srgb, var(--tc, currentColor) 12%, transparent); border-radius: 6px; }
+
+/* «Простыми словами»: короткое объяснение через бытовую аналогию в начале раздела */
+.plainbox {
+  margin: 14px 0 18px; padding: 14px 16px 14px 18px; border-radius: 14px;
+  background: color-mix(in srgb, var(--plain-c, var(--good, #11834a)) 9%, var(--surface, #fff));
+  border: 1px solid color-mix(in srgb, var(--plain-c, var(--good, #11834a)) 35%, transparent);
+  line-height: 1.6;
+}
+.plainbox > b:first-child {
+  display: block; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--plain-c, var(--good, #11834a)); margin-bottom: 4px;
+}
+.plainbox p { margin: 6px 0 0; }
+.plainbox p:first-of-type { margin-top: 0; }
+.plainbox ul, .plainbox ol { margin: 6px 0 0; padding-left: 1.3em; }

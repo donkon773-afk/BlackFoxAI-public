@@ -1,53 +1,46 @@
 # BlackFox AI Workstation
 
-**BlackFox AI Workstation** is a self-hosted web platform for operating a cluster of local LLM inference servers. One hub connects OpenAI-compatible servers such as LM Studio, llama.cpp, Ollama, and vLLM through a shared web interface.
+[Русский](README.md) · English
 
-The project is under development. Review the security guidance and validate it in an isolated environment before connecting production nodes or sensitive data. The current supported product is the web platform and PWA; a native desktop client is not part of this version.
+A self-hosted web platform for a cluster of local language models. Connect OpenAI-compatible inference servers such as LM Studio, llama.cpp, Ollama or vLLM to one hub, use a shared chat interface, and manage models, tasks, memory and development sessions.
 
-## Features
+This update includes the current hub and node agent, the MCP gateway and stdio bridge, Studio, agent systems, task management, the model runtime, a browser/PWA interface, and three interactive atlases: neural networks, BlackFox and Jev.
 
-- Route chats to one node, all nodes, a pipeline, a hybrid plan, or a consensus workflow.
-- Manage models, prompt roles, generation settings, and conversation threads.
-- Collect node telemetry through an optional agent.
-- Use a responsive interface that can be installed as a PWA.
-- Configure password authentication, user and administrator roles, signed node commands, one-time installation tokens, network restrictions, and TLS.
+## Start
 
-## Quick start
+Requires Python 3.10+; Python 3.12 is used for release verification. The hub core uses only the standard library. Optional desktop automation and inference backends have their own requirements.
 
-Requirements: Python 3.10 or newer. Core modules use the Python standard library.
-
-```bash
+```sh
 python hub_server.py 8765
 ```
 
-On the hub computer, open http://127.0.0.1:8765/ and set an administrator password. Add a separate user password if needed. Then go to **Settings → Nodes**, replace the example endpoints with your inference server addresses, and select models. The default nodes at 127.0.0.1:1234 and 127.0.0.1:1235 are placeholders; they do not launch model servers.
+Open `http://127.0.0.1:8765/` on the hub computer. Enter the one-time setup code shown in the local launch console and choose your own owner password. Configure your inference endpoints in the hub; the example local endpoints do not start a model server. No ready-made passwords, provider API keys, MCP tokens or certificates are supplied.
 
-To collect telemetry from another computer, an administrator generates a one-time agent installer command in the hub interface. Run it on the intended machine and keep the agent reachable only over a trusted private network. Do not expose the hub or agent directly to the internet.
+Use the **RU / EN** selector in the header or sign-in dialog. The preference is saved locally and applies to the atlases. You can also open `/?lang=en` or `/?lang=ru`. English text is bundled and works without a translation service. User messages, model responses, commands and input values remain in their original language.
 
-## Documentation
+English educational text was prepared with offline machine translation and terminology corrections. Russian source text remains available for checking technical wording. The calculations and interactive logic are shared by both languages.
 
-- [User guide](docs/USER_GUIDE_EN.md) — setup, nodes, chat, security, and troubleshooting.
-- [Russian platform and API manual](CLUSTER_MANUAL.md).
-- [Security policy](SECURITY.md).
-- [MIT License](LICENSE).
+## MCP
 
-## Tests
+The gateway is disabled by default. Enable it through the hub's administration UI and issue your own scoped BlackFox token. MCP itself does not require a cloud-model API key. Use `blackfox_mcp_stdio.py --help` for the local stdio bridge. Cloud integrations are optional and need credentials supplied by the operator; no configured cloud accounts are included.
 
-Install pytest and run from the repository root:
+## Editions and data
 
-```bash
+The public edition retains the platform's security functions. Developer-only system-security chapters and their teaching modules are replaced with `[Данные Удалены]SCP` / `[DATA EXPUNGED]SCP`. The private edition retains the complete documentation and atlases. Both editions exclude operational data, credentials, certificates, conversations, logs and local caches.
+
+The runtime creates `data/` locally. Keep it and its backups private. Use your own trusted network and HTTPS configuration when connecting other devices. Local-only model operation does not require a cloud subscription.
+
+## Verification
+
+```sh
 python -m pip install pytest
 python -m pytest
 ```
 
-Some agent checks are Windows-specific. The presence of tests does not prove that a revision passed. Run them against the exact commit you intend to use. CI is not yet configured for this clean copy.
+Some checks are platform-specific. The workflow runs a focused platform suite; see `docs/RELEASE_2026-11-10.md` for the checks actually executed for this release and any known failures. A workflow definition is not evidence that a run passed.
 
-## Data and privacy
-
-The hub stores settings, conversations, credentials, certificates, uploaded files, and logs in data/, which is excluded from Git by default. Protect that directory and its backups. Prompts and attachments are sent to the selected inference server; use only servers you trust. Optional web search may retrieve third-party pages.
-
-Use a private network, keep password authentication enabled, and configure HTTPS with a trusted certificate when connecting from other devices. Review network restrictions before installing agents.
+To rebuild the atlas pages from their sources using Git Bash, run `sh atlas/build.sh`. The build preserves the offline language catalogs and copies the pages into the hub.
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](LICENSE).
+[MIT](LICENSE). Third-party tools and model services retain their respective licenses.

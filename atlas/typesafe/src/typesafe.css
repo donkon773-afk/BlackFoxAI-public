@@ -1,0 +1,163 @@
+/* Каркас TypeSafe: семантические линии маршрута и компактный рельс станций. */
+.ts-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--gut); border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+.ts-brand { color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 17px; }
+.ts-brand b { color: var(--inf); }
+.ts-layout { display: grid; grid-template-columns: minmax(210px, 250px) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); max-width: 1440px; margin: 0 auto; padding: 22px var(--gut) 64px; align-items: start; }
+.ts-rail { position: sticky; top: 12px; display: grid; gap: 3px; max-height: calc(100vh - 24px); overflow: auto; padding: 14px 12px 16px 18px; border-left: 3px solid var(--rule-strong); background: var(--surface); border-radius: 0 12px 12px 0; }
+.ts-rail strong { margin: 0 0 8px; color: var(--ink); font-family: var(--font-display); font-size: 14px; }
+.ts-rail a { position: relative; padding: 6px 7px; border-radius: 6px; color: var(--ink-2); text-decoration: none; font-size: 12.5px; line-height: 1.35; }
+.ts-rail a::before { position: absolute; left: -24px; top: 11px; width: 9px; height: 9px; border: 2px solid var(--inf); border-radius: 50%; background: var(--surface); content: ""; }
+.ts-rail a:hover, .ts-rail a:focus-visible { color: var(--ink); background: var(--surface-2); outline-color: var(--inf); }
+.ts-line-label { margin: 10px 0 2px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ts-content { min-width: 0; }
+.ts-station { scroll-margin-top: 20px; margin: 0 0 18px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--rule); border-top: 4px solid var(--line, var(--inf)); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.ts-station[data-line="base"] { --line: var(--base); }
+.ts-station[data-line="primitive"] { --line: var(--ext); }
+.ts-station[data-line="pattern"] { --line: var(--train); }
+.ts-station[data-line="practice"] { --line: var(--dec); }
+.ts-station[data-line="apply"] { --line: var(--srv); }
+.ts-map { --line: var(--inf); }
+.ts-kicker { margin: 0 0 8px; color: var(--line); font: 600 11px var(--font-mono); letter-spacing: .06em; }
+.ts-station h1, .ts-station h2 { margin: 0 0 12px; color: var(--ink); font-family: var(--font-display); line-height: 1.25; }
+.ts-station h1 { font-size: clamp(24px, 4vw, 38px); }
+.ts-station h2 { font-size: clamp(19px, 2.6vw, 25px); }
+.ts-station > p:last-child { margin-bottom: 0; }
+.ts-lines, .ts-crosslinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.ts-lines a, .ts-crosslinks a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--surface-2); color: var(--ink-2); font-size: 13px; text-decoration: none; }
+.ts-lines a:hover, .ts-crosslinks a:hover { color: var(--ink); border-color: var(--rule-strong); }
+.ts-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line-color); }
+.ts-base { --line-color: var(--base); }.ts-primitive { --line-color: var(--ext); }.ts-pattern { --line-color: var(--train); }.ts-practice { --line-color: var(--dec); }.ts-apply { --line-color: var(--srv); }
+.ts-note { margin-top: 20px !important; padding: 12px 14px; border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0; background: var(--sunken); }
+.ts-footer { max-width: 1440px; margin: 0 auto; padding: 0 var(--gut) 30px; color: var(--muted); font-size: 13px; }
+.ts-footer a { color: var(--inf); }
+.ts-lab { display: grid; gap: 12px; margin: 18px 0 8px; padding: 16px; border: 1px solid var(--rule); border-radius: 11px; background: var(--surface-2); }
+.ts-lab label { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(120px, 1.3fr) auto; align-items: center; gap: 10px; color: var(--ink-2); font-size: 13px; }
+.ts-lab input, .ts-lab select { min-width: 0; accent-color: var(--inf); }
+.ts-lab input[type="number"], .ts-lab select, .ts-lab input:not([type="range"]) { padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; }
+.ts-lab output { color: var(--ink); font: 600 12px var(--font-mono); }
+.ts-choice-sliders { display: grid; gap: 7px; }
+.ts-choice-sliders label { grid-template-columns: 120px minmax(90px, 1fr) 45px; }
+.ts-result { margin: 0; padding: 10px 12px; border-left: 3px solid var(--good); border-radius: 0 7px 7px 0; background: var(--surface); color: var(--ink); font-size: 13px; }
+.ts-playground { display: grid; gap: 16px; margin-top: 18px; }
+.ts-playground-editors, .ts-playground-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ts-editor, .ts-playground-results > section { min-width: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface-2); }
+.ts-editor h3, .ts-playground-results h3 { margin: 0 0 8px; color: var(--ink); font-size: 16px; }
+.ts-editor > label, .ts-playground-results label { display: inline-block; margin: 0 8px 8px 0; color: var(--ink-2); font-size: 13px; }
+.ts-editor textarea { display: block; width: 100%; min-height: 190px; resize: vertical; padding: 11px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--code-bg); color: var(--ink); font: 12px/1.55 var(--font-mono); tab-size: 2; }
+.ts-playground select, .ts-playground input { max-width: 100%; padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; }
+.ts-type-chips, .ts-playground-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ts-playground-actions { justify-content: space-between; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 9px; background: var(--surface-2); }
+.ts-type-chips button, .ts-playground button { padding: 8px 11px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.ts-playground button:hover, .ts-playground button:focus-visible { border-color: var(--inf); outline-color: var(--inf); }
+.ts-playground-results pre { max-height: 480px; overflow: auto; padding: 12px; border-radius: 8px; background: var(--code-bg); color: var(--ink); font: 11px/1.55 var(--font-mono); }
+.ts-preview-table { display: grid; gap: 7px; }
+.ts-preview-row { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--rule); border-radius: 7px; background: var(--surface); color: var(--ink-2); font-size: 13px; }
+.ts-preview-row strong { color: var(--inf); font-family: var(--font-mono); font-size: 12px; }
+.ts-warning { padding-left: 9px; border-left: 2px solid var(--warn); }
+.ts-caption { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.ts-error { margin: 0; color: var(--bad); font-size: 13px; }
+.ts-lab button { justify-self: start; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.ts-lab button:hover, .ts-lab button:focus-visible { border-color: var(--inf); outline-color: var(--inf); }
+.ts-station details { margin-top: 12px; color: var(--ink-2); }
+.ts-station summary { cursor: pointer; }
+.ts-station pre { overflow: auto; padding: 12px; border-radius: 8px; background: var(--code-bg); color: var(--ink); font: 12px/1.55 var(--font-mono); }
+.ts-station pre code { white-space: pre; }
+.ts-station details a { color: var(--inf); }
+.ts-weakness-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.ts-weakness { min-width: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface-2); }
+.ts-weakness h3 { margin: 0 0 9px; color: var(--ink); font-size: 16px; }
+.ts-weakness p { margin: 8px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+.ts-weakness strong { color: var(--ink); }
+.ts-practice { display: grid; gap: 12px; margin: 18px 0; }
+.ts-practice-item { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface-2); }
+.ts-practice-item legend { max-width: 100%; padding: 0 5px; color: var(--ink); font-weight: 650; line-height: 1.5; }
+.ts-practice-item label { display: flex; align-items: flex-start; gap: 7px; color: var(--ink-2); font-size: 13px; line-height: 1.5; cursor: pointer; }
+.ts-practice-item input { flex: 0 0 auto; margin-top: 3px; accent-color: var(--inf); }
+.ts-practice-item[data-correct="true"] { border-color: var(--good); }
+.ts-practice-item[data-correct="false"] { border-color: var(--warn); }
+.ts-practice-feedback { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
+#ts-practice-check { padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+#ts-practice-check:hover, #ts-practice-check:focus-visible { border-color: var(--inf); outline-color: var(--inf); }
+@media (max-width: 760px) { .ts-weakness-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .ts-topbar { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .ts-layout { grid-template-columns: minmax(0, 1fr); }
+  .ts-rail { position: static; max-height: none; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 3px solid var(--rule-strong); border-radius: 0 0 12px 12px; }
+  .ts-rail strong, .ts-line-label { grid-column: 1 / -1; }
+  .ts-rail a::before { display: none; }
+  .ts-lab label, .ts-choice-sliders label { grid-template-columns: minmax(0, 1fr) auto; }
+  .ts-lab input, .ts-lab select { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .ts-lab output { grid-column: 2; grid-row: 1; }
+  .ts-playground-editors, .ts-playground-results { grid-template-columns: minmax(0, 1fr); }
+  .ts-playground-actions { align-items: stretch; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .ts-rail *, .ts-content * { scroll-behavior: auto !important; } }
+.ts-example-library, .ts-response-panel { min-width: 0; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface-2); }
+.ts-example-library h3, .ts-response-panel h3 { margin: 0 0 9px; color: var(--ink); font-size: 16px; }
+.ts-example-library select { width: min(100%, 600px); }
+.ts-response { overflow-wrap: anywhere; color: var(--ink-2); }
+.ts-response > p { margin: 7px 0; }
+.ts-answer-card { margin: 10px 0; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+.ts-answer-card h4 { margin: 0 0 8px; color: var(--ink); }
+.ts-probabilities { display: grid; gap: 5px; }
+.ts-probability { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(100px, 2fr) 58px; align-items: center; gap: 8px; font: 12px var(--font-mono); }
+.ts-probability meter { width: 100%; height: 14px; accent-color: var(--inf); }
+#ts-live-status { margin-top: 8px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) { .ts-probability { grid-template-columns: minmax(65px, 1fr) minmax(70px, 2fr) 48px; gap: 5px; font-size: 11px; } }
+/* Станции 01–03 */
+.ts-lab textarea { min-width: 0; padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 7px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+.ts-lab meter { width: 100%; height: 14px; accent-color: var(--inf); }
+.ts-figure { margin: 14px 0; }
+.ts-svg { display: block; width: 100%; max-width: 680px; height: auto; }
+.ts-table { width: 100%; margin: 14px 0; border-collapse: collapse; font-size: 13.5px; }
+.ts-table caption { text-align: left; padding-bottom: 6px; }
+.ts-table th, .ts-table td { padding: 8px 10px; border: 1px solid var(--rule); text-align: left; vertical-align: top; color: var(--ink-2); }
+.ts-table thead th { background: var(--surface-2); color: var(--ink); }
+.ts-table tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.ts-task { margin: 0; padding: 10px 12px; border-left: 3px solid var(--base); border-radius: 0 7px 7px 0; background: var(--surface); color: var(--ink); font-size: 15px; }
+.ts-type-chips button[aria-pressed="true"] { border-color: var(--inf); background: var(--surface-2); font-weight: 600; }
+.ts-chart svg { display: block; width: 100%; max-width: 420px; height: auto; }
+.ts-mode-chart { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ts-hints { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 13px; }
+.ts-hints li { margin: 3px 0; }
+@media (max-width: 760px) { .ts-mode-chart { grid-template-columns: minmax(0, 1fr); } .ts-table tbody th { white-space: normal; } }
+.ts-metro { margin: 18px 0 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.ts-metro svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.ts-metro .metro-line { fill: none; stroke-width: 5; stroke-linecap: round; opacity: .8; }
+.ts-metro .metro-link { fill: none; stroke: var(--rule-strong); stroke-width: 2; stroke-dasharray: 4 6; }
+.ts-metro .metro-stop circle { fill: var(--surface); stroke: var(--metro-color); stroke-width: 3; }
+.ts-metro .metro-stop text { fill: var(--ink); font: 600 10px var(--font-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ts-metro .metro-stop:hover circle, .ts-metro .metro-stop:focus circle { fill: var(--metro-color); stroke-width: 4; }
+.ts-metro .metro-stop:hover text, .ts-metro .metro-stop:focus text { fill: var(--bg); }
+.ts-metro .metro-stop:focus { outline: none; }
+.ts-metro .metro-label { fill: var(--ink-2); font: 600 12px var(--font-display); }
+.ts-table-wrap { overflow-x: auto; margin: 12px 0; }
+.ts-source-list li { margin: 7px 0; }
+.ts-glossary { display: grid; grid-template-columns: minmax(130px, .3fr) 1fr; gap: 8px 16px; }
+.ts-glossary dt { font-weight: 700; color: var(--ink); }
+.ts-glossary dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 600px) { .ts-glossary { grid-template-columns: 1fr; gap: 3px; } .ts-glossary dd { margin-bottom: 9px; } }
+/* TS-13: контраст AA в светлой теме (muted на sunken и --ext на белом были 4.2–4.4) и таблицы без обёртки на телефоне */
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --muted: #535D6D; --ext: #067084; --srv: #8A6400; } }
+:root[data-theme="light"] { --muted: #535D6D; --ext: #067084; --srv: #8A6400; }
+.ts-station > table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* Станция 06b: Box и изображения — рамка на условной картинке (ts-box.js) и мини-кадр в ответе тренажёра (ts-trainer.js) */
+.ts-box-figure { border-radius: 9px; overflow: hidden; background: var(--surface); border: 1px solid var(--rule); }
+.ts-box-svg { display: block; width: 100%; height: auto; }
+.ts-box-frame { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; }
+.ts-box-grid line { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.ts-box-counter { fill: var(--sunken); }
+.ts-box-obj { fill: color-mix(in srgb, var(--ext) 22%, var(--surface)); stroke: var(--ext); stroke-width: 2; }
+.ts-box-obj-2 { fill: color-mix(in srgb, var(--base) 22%, var(--surface)); stroke: var(--base); }
+.ts-box-handle { fill: none; stroke: var(--ext); stroke-width: 5; stroke-linecap: round; }
+.ts-box-rect { fill: color-mix(in srgb, var(--dec) 10%, transparent); stroke: var(--dec); stroke-width: 2.5; }
+.ts-box-rect-other { fill: none; stroke: var(--inf); stroke-dasharray: 7 4; }
+.ts-box-pad { fill: none; stroke: var(--warn); stroke-width: 2; stroke-dasharray: 4 3; }
+.ts-box-label { font: 600 12px var(--font-mono); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.ts-box-ctrls { display: grid; gap: 8px; }
+.ts-box-ctrls label { grid-template-columns: minmax(160px, 1fr) minmax(120px, 1.3fr) 48px; }
+@media (max-width: 760px) { .ts-box-ctrls label { grid-template-columns: minmax(0, 1fr) auto; } }
+.ts-box-mini { display: block; width: min(100%, 240px); height: auto; margin: 6px 0; }
+/* Сноска-термин внутри интерактивного блока не должна выглядеть как кнопка блока (.ts-lab button задаёт рамку и поля). */
+.ts-lab button.term, .ts-playground button.term { justify-self: auto; padding: 0; border: 0; border-bottom: 1.5px dotted color-mix(in srgb, var(--tc, currentColor) 70%, transparent); border-radius: 0; background: none; color: inherit; font: inherit; cursor: help; }

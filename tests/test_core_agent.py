@@ -31,7 +31,7 @@ def test_cors_only_for_shell_origins(core):
 def test_login_relay_and_proxy(core, hub):
     c = core["c"]
     st, r = c.call("/control/login", {"role": "admin", "password": ADMIN_PW}, headers={"X-Control-Token": core["token"]})
-    assert st == 200 and r.get("token") and r["role"] == "admin", r
+    assert st == 200 and r.get("token") and r["role"] in ("admin", "super_admin"), r   # B20: пароль админа даёт роль super_admin
     st, r = c.call("/control/login", {"role": "user", "password": ADMIN_PW}, headers={"X-Control-Token": core["token"]})
     assert st == 401
     st, body = c.call("/", raw=True)                       # интерфейс хаба через прокси ядра

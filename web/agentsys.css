@@ -1,0 +1,14 @@
+/* Вкладка «Агентные системы» (agentsys.js). Каталог и читалка берут классы «Атласов» (style.css: .atlas-*),
+   здесь — только своё: значки вида и состояния, теги, недоступный агент и раскладка открытой панели. */
+#view-agents.reading .atlas-wrap { overflow: hidden; }
+.agent-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.agent-chip { font-size: 11px; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--bg-2); }
+.agent-chip.panel { color: var(--ac); border-color: color-mix(in srgb, var(--ac) 45%, var(--line)); }
+.agent-chip.link { border-style: dashed; }
+.agent-chip.st-ok { color: var(--ok); }
+.agent-chip.st-warn { color: var(--warn); }
+.agent-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 6px 0 2px; font-size: 12px; color: color-mix(in srgb, var(--ac) 70%, var(--muted)); }
+.agent-src { font-family: var(--mono); font-size: 11px; }
+.agent-problem { margin-top: 8px; font-size: 12px; color: var(--err); }
+.agent-card.off { opacity: .65; }
+.agent-card.off:hover { transform: none; }

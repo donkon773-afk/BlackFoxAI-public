@@ -1,0 +1,288 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Атлас TypeSafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="terms.css">
+
+<a class="skip" href="#main">К содержанию</a>
+<header class="ts-topbar">
+  <a class="ts-brand" href="#map">Атлас <b>TypeSafe</b></a>
+  <span>Решения из данных — маршрут по System One</span>
+</header>
+
+<div class="ts-layout">
+  <nav class="ts-rail" aria-label="Рельс атласа: станции">
+    <strong>Маршрут</strong>
+    <a href="#map">00 · Карта метро</a>
+    <span class="ts-line-label">Основы</span>
+    <a href="#s01">01 · System One и LLM</a>
+    <a href="#s02">02 · Калибровка</a>
+    <a href="#s03">03 · State</a>
+    <span class="ts-line-label">Примитивы</span>
+    <a href="#s04">04 · Noul</a>
+    <a href="#s05">05 · Choice</a>
+    <a href="#s06">06 · Score</a>
+    <a href="#s06b">06b · Box и изображения</a>
+    <a href="#s07">07 · Структура вопросов</a>
+    <a href="#s08">08 · Confidence</a>
+    <span class="ts-line-label">Паттерны</span>
+    <a href="#s09">09 · Fan-out</a>
+    <a href="#s10">10 · Маршрутизация</a>
+    <a href="#s11">11 · Составная оценка</a>
+    <a href="#s12">12 · Намерение</a>
+    <span class="ts-line-label">Практика</span>
+    <a href="#s13">13 · Слабые места</a>
+    <a href="#s14">14 · Playground</a>
+    <a href="#s15">15 · Практикум</a>
+    <a href="#s16">16 · Экономика</a>
+    <a href="#s17">17 · API и SDK</a>
+    <a href="#s18">18 · Cookbook</a>
+    <span class="ts-line-label">Применение и справка</span>
+    <a href="#s19">19 · Кластер BlackFox</a>
+    <a href="#s20">20 · Формулы</a>
+    <a href="#s21">21 · Источники</a>
+    <a href="#s22">22 · Глоссарий</a>
+  </nav>
+
+  <main id="main" class="ts-content">
+    <section class="ts-station ts-map" id="map" aria-labelledby="map-title">
+      <p class="ts-kicker">00 · КАРТА МЕТРО</p>
+      <h1 id="map-title">Атлас TypeSafe</h1>
+      <p class="lead">Этот атлас — пошаговый маршрут по моделям System One от компании TypeSafe: от самых основ до практики. Читать можно с нуля: трудные слова подчёркнуты пунктиром, и если нажать на такое слово, появится объяснение. В конце каждой станции все эти слова собраны в список. Выберите станцию на схеме ниже или в меню слева. Факты сверены с документацией TypeSafe на 31&nbsp;октября 2026&nbsp;года; актуальная модель на эту дату — Jev&nbsp;1.14.</p>
+      <div class="plainbox"><b>Простыми словами</b><p>System One работает как судья. Обычный чат-бот (LLM) отвечает на вопрос рассказом, а System One выносит короткий вердикт: «да, уверенность 93&nbsp;%», «вариант Б», «4 балла из 5» или «кружка вот в этой рамке». Такой ответ удобно передать программе. Она сама сравнит число с порогом и решит, что делать дальше, без участия человека.</p></div>
+      <div class="ts-lines" aria-label="Линии маршрута">
+        <a href="#s01"><i class="ts-dot ts-base"></i>Основы · 01–03</a>
+        <a href="#s04"><i class="ts-dot ts-primitive"></i>Примитивы · 04–08</a>
+        <a href="#s09"><i class="ts-dot ts-pattern"></i>Паттерны · 09–12</a>
+        <a href="#s13"><i class="ts-dot ts-practice"></i>Практика · 13–18</a>
+        <a href="#s19"><i class="ts-dot ts-apply"></i>Применение и справка · 19–22</a>
+      </div>
+      <div id="ts-metro" class="ts-metro" aria-label="Схема станций TypeSafe"></div>
+      <p class="ts-note">Схема — это оглавление в виде карты метро: линии — темы, кружки — станции (разделы). Нажмите на номер станции, чтобы перейти к ней.</p>
+    </section>
+
+    <section class="ts-station" id="s01" data-line="base" aria-labelledby="s01-title">
+      <p class="ts-kicker">ОСНОВЫ · СТАНЦИЯ 01</p>
+      <h2 id="s01-title">System One против LLM</h2>
+      <p class="lead">Обычная языковая модель (LLM) отвечает текстом. System One отвечает <b>решением</b>: выбирает вариант, ставит оценку или сообщает, насколько вероятен ответ «да». Программе нужно именно решение: его можно проверить и сравнить с порогом — например, «действуем, только если уверенность выше 0,8».</p>
+      <p><b>System One</b> — это вид моделей, которые читают ваш материал (он называется <code>state</code>) и возвращают ответ в строгом формате вместе с вероятностями. Первая такая модель называется Jev. Текст она понимает не хуже LLM, но сама ничего не пишет: не сочиняет ответы, не создаёт код и не объясняет, как пришла к решению (<a href="https://docs.typesafe.ai/concepts/system-one">System One</a>, снимок 31.10.2026). С октября 2026&nbsp;года Jev умеет смотреть и на картинки: находить на них предметы и отвечать на вопросы о них (станция 06b).</p>
+      <div class="plainbox"><b>Простыми словами</b><p>Сравните сочинение и тест. LLM похожа на студента, который пишет сочинение: ответ получается длинным и интересным, но его приходится читать и оценивать. System One отвечает как на тесте: ставит галочку у варианта и указывает, насколько уверена. Такой ответ автомат проверяет за долю секунды.</p></div>
+
+      <h3>Три способа «доучить» модель</h3>
+      <p>Любая современная языковая модель сначала проходит предобучение: читает горы текста и учится угадывать следующее слово. Потом её доучивают под конкретную задачу. Способов три, и от выбора зависит, что получится в итоге: чат-бот, «рассуждатель» или судья.</p>
+      <figure class="ts-figure">
+        <svg viewBox="0 0 640 230" role="img" aria-labelledby="s01-fig-t s01-fig-d" class="ts-svg">
+          <title id="s01-fig-t">Три ветви дообучения предобученной модели</title>
+          <desc id="s01-fig-d">Предобученная языковая модель делится на RLHF (чат-боты), RLVR (модели рассуждения) и RLCD (решения с калиброванными вероятностями).</desc>
+          <g fill="none" stroke="var(--rule-strong)" stroke-width="2"><path d="M130 115 C200 115 200 45 270 45 H330"/><path d="M130 115 H330"/><path d="M130 115 C200 115 200 185 270 185 H330"/></g>
+          <rect x="14" y="85" width="116" height="60" rx="10" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+          <text x="72" y="112" text-anchor="middle" font-size="13" fill="var(--ink)" font-weight="600">Предобучение</text><text x="72" y="130" text-anchor="middle" font-size="11" fill="var(--muted)">предсказать текст</text>
+          <rect x="330" y="18" width="296" height="54" rx="10" fill="var(--surface-2)" stroke="var(--base)"/>
+          <text x="344" y="40" font-size="14" fill="var(--ink)" font-weight="700">RLHF</text><text x="344" y="60" font-size="12" fill="var(--ink-2)">предпочтения людей → чат-боты</text>
+          <rect x="330" y="88" width="296" height="54" rx="10" fill="var(--surface-2)" stroke="var(--base)"/>
+          <text x="344" y="110" font-size="14" fill="var(--ink)" font-weight="700">RLVR</text><text x="344" y="130" font-size="12" fill="var(--ink-2)">проверяемые награды → модели рассуждения</text>
+          <rect x="330" y="158" width="296" height="54" rx="10" fill="var(--surface-2)" stroke="var(--train)" stroke-width="2.5"/>
+          <text x="344" y="180" font-size="14" fill="var(--train)" font-weight="700">RLCD</text><text x="344" y="200" font-size="12" fill="var(--ink)">калиброванные решения → System One (Jev)</text>
+        </svg>
+        <figcaption class="ts-caption">Схема пересказывает раздел «Three post-training approaches» на странице <a href="https://docs.typesafe.ai/introduction/machine-learning-primer">AI primer</a>, снимок 31.10.2026. Подробнее об RLHF и о том, как модель выбирает токен, — в «Атласе нейросети», в разделах <a href="../neural/index.html#training">об обучении</a> и <a href="../neural/index.html#sampling">о logits и вероятностях</a>.</figcaption>
+      </figure>
+
+      <table class="ts-table">
+        <caption class="ts-caption">Что возвращают модели разных классов</caption>
+        <thead><tr><th scope="col"></th><th scope="col">LLM (чат)</th><th scope="col">System One (Jev)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Результат</th><td>текст: ответ, код, объяснение</td><td>типизированное решение: <code>choice</code>, <code>score</code>, <code>noul</code>, а для картинок — рамка <code>box</code></td></tr>
+          <tr><th scope="row">Неуверенность</th><td>словами («кажется», «скорее всего») — программе такое понять трудно</td><td>числом: вероятности и <code>confidence</code> (уверенность)</td></tr>
+          <tr><th scope="row">Читает результат</th><td>человек</td><td>программа: порог, маршрут, проверка</td></tr>
+          <tr><th scope="row">Чем обучена</th><td>RLHF или RLVR</td><td>RLCD (по словам TypeSafe)</td></tr>
+        </tbody>
+      </table>
+      <p class="ts-note">Это мнение TypeSafe, а не проверенный факт: компания считает, что в будущем ИИ в автоматизации будет общаться почти только с программами, а не с людьми (по её оценке, примерно 99&nbsp;% общения против 1&nbsp;%). Поэтому ответы модели должны быть предсказуемыми и удобными для программ.</p>
+
+      <h3>Тренажёр: чем решить задачу</h3>
+      <p>Проверьте себя: для каждой задачи выберите, чем её лучше решать — System One, обычной LLM или простой программой (кодом).</p>
+      <div class="ts-lab" id="ts-sort-task">
+        <p id="ts-sort-text" class="ts-task" aria-live="polite"></p>
+        <div id="ts-sort-buttons" class="ts-type-chips" role="group" aria-label="Выберите инструмент">
+          <button type="button" data-answer="system-one">System One</button>
+          <button type="button" data-answer="llm">LLM</button>
+          <button type="button" data-answer="code">Обычный код</button>
+        </div>
+        <p id="ts-sort-result" class="ts-result" role="status" aria-live="polite"></p>
+        <button id="ts-sort-next" type="button">Следующая задача</button>
+        <p class="ts-caption">Правильные ответы заданы заранее. Они опираются на две вещи: System One не пишет ни текст, ни код, и у Jev есть известные слабые места (станция 13).</p>
+      </div>
+    </section>
+    <section class="ts-station" id="s02" data-line="base" aria-labelledby="s02-title">
+      <p class="ts-kicker">ОСНОВЫ · СТАНЦИЯ 02</p>
+      <h2 id="s02-title">Калибровка: что значит «вероятность 0,8»</h2>
+      <p class="lead">Вероятность полезна, только если ей можно верить. Проверяют это <em>на группе</em> ответов: если собрать все случаи, когда модель ответила «0,8», верными должны оказаться примерно 80 % из них. Про один отдельный ответ вероятность ничего не гарантирует.</p>
+      <div class="plainbox"><b>Простыми словами</b><p>Так проверяют синоптиков. Допустим, синоптик обещает дождь с вероятностью 70 %. По одному дню нельзя понять, честен ли он. Нужно собрать все дни, когда он называл 70 %, и посчитать, в скольких из них действительно шёл дождь. Если примерно в семи из десяти, прогноз откалиброван и его цифрам можно верить.</p></div>
+      <p>TypeSafe формулирует так же: события с вероятностью 0,2 должны случаться примерно в 20 % случаев, с 0,8 — в 80 %, с 1,0 — всегда (<a href="https://docs.typesafe.ai/introduction/machine-learning-primer">AI primer</a>, снимок 31.10.2026). Выполняется ли это у Jev на <em>ваших</em> задачах, покажет только проверка на ваших данных: в атласе таких измерений нет.</p>
+
+      <h3>Симулятор диаграммы надёжности</h3>
+      <p>Как проверяют калибровку: все ответы раскладывают по «корзинам» в зависимости от заявленной вероятности (например, 0,7–0,8 или 0,8–0,9) и в каждой считают, какая доля оказалась верной. Если точки лежат на пунктирной диагонали — калибровка идеальная. Если <em>ниже</em> — модель самоуверенная: обещает больше, чем выполняет. Подвигайте ползунок «Самоуверенность» и посмотрите, как точки уезжают вниз.</p>
+      <div class="ts-lab">
+        <label>Самоуверенность <input id="ts-cal-over" type="range" min="0" max="1" step="0.05" value="0.4"><output id="ts-cal-over-out" for="ts-cal-over">0,4</output></label>
+        <label>Число корзин <select id="ts-cal-bins"><option>5</option><option selected>10</option><option>20</option></select></label>
+        <div id="ts-cal-chart" class="ts-chart"></div>
+        <p id="ts-cal-result" class="ts-result" aria-live="polite"></p>
+        <p class="ts-caption">Все данные сгенерированы программой (при каждом открытии одни и те же): это не ответы Jev и не характеристика этой модели. Правило генератора: настоящая доля верных = 0,5 + (заявленная − 0,5) × (1 − самоуверенность).</p>
+      </div>
+
+      <h3>Две оценки качества вероятностей</h3>
+      <ul>
+        <li><b>Brier</b> — «средний промах». Для каждого ответа берут разницу между обещанной вероятностью и тем, что случилось (1 — ответ верный, 0 — неверный), возводят в квадрат и усредняют: Brier = (1/N) · Σ (p<sub>i</sub> − o<sub>i</sub>)². Чем меньше, тем лучше. Эта мера наказывает и за ошибки, и за излишнюю робость в верных ответах.</li>
+        <li><b>ECE</b> (средняя ошибка калибровки) — насколько в среднем по корзинам обещанное расходится с выполненным: ECE = Σ<sub>b</sub> (n<sub>b</sub>/N) · |доля верных<sub>b</sub> − средняя заявленная<sub>b</sub>|. Ловушка: модель, которая всегда отвечает «0,5» при точности 50 %, получит ECE ≈ 0 — идеально откалибрована, но совершенно бесполезна. Поэтому смотрят и на Brier, и на сами корзины.</li>
+      </ul>
+      <p class="ts-caption">Формулы стандартные; они запрограммированы в файле <code>ts-math.js</code> и проверены тестами. В документации TypeSafe значения ECE и Brier для Jev не приводятся.</p>
+
+      <h3>Почему чат-боты плохо откалиброваны: «потеря вариантов»</h3>
+      <p>По объяснению TypeSafe, когда модель учат нравиться людям (RLHF), она привыкает к одному «любимому» стилю ответа и начинает занижать шансы всех остальных вариантов — даже правильных. Это называют mode dropping. Для чата это не страшно, а для автоматики опасно: «убедительно» и «надёжно» — разные цели (<a href="https://docs.typesafe.ai/introduction/machine-learning-primer">AI primer</a>). Ползунок ниже показывает, как распределение «сжимается» к одному варианту.</p>
+      <div class="ts-lab">
+        <label>Степень сужения γ <input id="ts-mode-gamma" type="range" min="1" max="4" step="0.1" value="1"><output id="ts-mode-gamma-out" for="ts-mode-gamma">1</output></label>
+        <div id="ts-mode-chart" class="ts-mode-chart"></div>
+        <p id="ts-mode-result" class="ts-result" aria-live="polite"></p>
+        <p class="ts-caption">Как это посчитано: вероятности возводятся в степень γ и снова приводятся к сумме 1. Пять исходных вариантов придуманы для примера. О том, как модель выбирает следующее слово, — в «Атласе нейросети», в разделе <a href="../neural/index.html#sampling">о logits и выборе токена</a>.</p>
+      </div>
+    </section>
+    <section class="ts-station" id="s03" data-line="base" aria-labelledby="s03-title">
+      <p class="ts-kicker">ОСНОВЫ · СТАНЦИЯ 03</p>
+      <h2 id="s03-title">State: что дать модели</h2>
+      <p class="lead"><b>State</b> — это материал, который модель должна оценить: письмо клиента, текст документа, описание ситуации. В одном запросе — один state и один или несколько вопросов к нему. Все вопросы смотрят на один и тот же state, но модель отвечает на них независимо друг от друга (<a href="https://docs.typesafe.ai/concepts/state">State</a>, снимок 31.10.2026).</p>
+      <div class="plainbox"><b>Простыми словами</b><p>State похож на папку с делом, которую кладут на стол судье, а вопросы — на поручения: что именно судье нужно решить по этому делу. Судья знает только содержимое папки: чего в ней нет, того для него не существует.</p></div>
+      <table class="ts-table">
+        <caption class="ts-caption">Три формата state</caption>
+        <thead><tr><th scope="col">Формат</th><th scope="col">Когда</th><th scope="col">Пример</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Строка</th><td>одно сообщение или фрагмент</td><td><code>"My card was charged twice."</code></td></tr>
+          <tr><th scope="row">Объект</th><td>несколько подписанных полей (сообщение, номер заказа, правило); самый удобный вариант</td><td><code>{"message": "…", "order_id": "A-104"}</code></td></tr>
+          <tr><th scope="row">Массив</th><td>список по порядку: например, переписка</td><td><code>["Hi", "My card was charged twice."]</code></td></tr>
+        </tbody>
+      </table>
+      <p>Основа state — текст. С октября 2026&nbsp;года в state можно положить и картинки PNG или JPEG: это экспериментальная возможность, подробнее о ней — на станции 06b. Звук и видео модель не принимает: их сначала переводят в текст. Лучше всего модель понимает английский; другие языки она тоже принимает, но точность на них пока ниже (<a href="https://docs.typesafe.ai/models">Models</a>).</p>
+      <p class="ts-note">В самой документации здесь есть разнобой. На странице <a href="https://docs.typesafe.ai/images">Images</a> сказано, что картинки принимают Jev&nbsp;1.13 и Jev&nbsp;1.14, а на странице System One и в таблице на странице Models по-прежнему написано «только текст». Атлас опирается на страницу Images и на схему API, где поле для картинок уже есть.</p>
+
+      <h3>Данные отдельно, вопросы отдельно</h3>
+      <p>В state кладут только факты: обращение клиента, данные заказа, правило возврата. А то, что нужно решить, формулируют в вопросах: «просит ли клиент вернуть деньги?», «разрешает ли правило возврат?». Тогда один и тот же state можно использовать для многих вопросов, а формулировки менять, не трогая данные.</p>
+
+      <h3>Конструктор state и предел длины</h3>
+      <p>Соберите state сами и посмотрите, как он выглядит в запросе. Полоски внизу показывают, сколько места уже занято: у запроса есть предел длины.</p>
+      <div class="ts-lab">
+        <label>Формат <select id="ts-state-format"><option value="string">Строка</option><option value="object" selected>Объект</option><option value="array">Массив</option></select></label>
+        <label>Сообщение (в массиве — по строке на элемент) <textarea id="ts-state-message" rows="3">I was charged twice for order A-104.
+Please refund the duplicate.</textarea></label>
+        <label>Номер заказа <input id="ts-state-order" value="A-104" autocomplete="off"></label>
+        <label>Правило или контекст <input id="ts-state-policy" value="Duplicate charges are eligible for a refund." autocomplete="off"></label>
+        <label>Вопрос (уйдёт в <code>questions</code>, не в state) <input id="ts-state-question" value="Does the customer request a refund?" autocomplete="off"></label>
+        <label>Добавить лишнего текста (в токенах), чтобы увидеть предел <input id="ts-state-extra" type="range" min="0" max="70000" step="500" value="0"><output id="ts-state-extra-out" for="ts-state-extra">0</output></label>
+        <pre><code id="ts-state-json" aria-live="polite"></code></pre>
+        <label>Весь запрос (предел — 64&nbsp;тыс. токенов) <meter id="ts-state-request" min="0" max="1" value="0"></meter></label>
+        <label>State вместе с самым длинным вопросом (предел — 32&nbsp;тыс.) <meter id="ts-state-longest" min="0" max="1" value="0"></meter></label>
+        <ul id="ts-state-hints" class="ts-hints" aria-live="polite"></ul>
+        <p class="ts-caption">Пределы взяты со страницы <a href="https://docs.typesafe.ai/models">Models</a> (снимок 31.10.2026): 64&nbsp;тысячи токенов на весь запрос и 32&nbsp;тысячи — на state вместе с любым одним вопросом. Если включить «длинный контекст» особым заголовком запроса, оба предела вырастают до 262&nbsp;тысяч, но, по словам TypeSafe, ответ приходит медленнее и бывает менее точным (станция 16). Токены здесь посчитаны приблизительно. Подсказки под полосками — простая автоматическая проверка формулировок. О том, как падает точность при слишком большом state, — на станции 13.</p>
+      </div>
+    </section>
+    <section class="ts-station" id="s04" data-line="primitive"><p class="ts-kicker">ПРИМИТИВЫ · СТАНЦИЯ 04</p><h2>Noul: оценка да/нет</h2><p>Noul — вопрос «да или нет». Модель отвечает числом от 0 до 1 — вероятностью того, что верный ответ «да». Например, «это письмо — спам?» → 0,93, то есть «почти наверняка да». Ответ приходит в поле <code>noul</code>. Отдельного числа confidence у Noul нет: неуверенность и так видна по самому ответу — чем ближе к 0,5, тем больше сомнений.</p><div class="plainbox"><b>Простыми словами</b><p>Модель выдаёт число, а решение «да» или «нет» принимаете вы с помощью порога. Где его поставить, зависит от того, какая ошибка обойдётся дороже. Если пропущенный спам не страшен, а потерянное важное письмо недопустимо, порог ставят высоко, например 0,9. Тогда в спам попадёт только то, в чём модель почти уверена.</p><p>В калькуляторе ниже задайте ответ модели, порог и цену каждой ошибки, и он покажет решение и ожидаемые потери. Все числа вводите вы, это не ответы Jev.</p></div><div class="ts-lab"><label>Ответ модели (придуманный) <input id="ts-noul-value" type="range" min="0" max="1" step="0.01" value="0.72"><output id="ts-noul-value-out" for="ts-noul-value">0,72</output></label><label>Порог решения <input id="ts-noul-threshold" type="range" min="0" max="1" step="0.01" value="0.70"><output id="ts-noul-threshold-out" for="ts-noul-threshold">0,70</output></label><label>Цена ложноположительной ошибки («сказали да, а было нет») <input id="ts-noul-fp" type="number" min="0" step="1" value="5"></label><label>Цена ложноотрицательной ошибки («сказали нет, а было да») <input id="ts-noul-fn" type="number" min="0" step="1" value="2"></label><p id="ts-noul-result" class="ts-result" aria-live="polite"></p><p class="ts-caption">Порог — ваше правило для придуманного примера. По одной вероятности нельзя предсказать, ошибётся ли модель именно в этот раз, — только как часто это будет случаться.</p></div><details><summary>Как выглядит такой вопрос в запросе</summary><pre><code>{ "is_spam": { "type": "noul", "instructions": "Is this message spam?" } }</code></pre><p class="ts-caption">Можно добавить необязательное поле criteria — пояснить, что считать «да» (true), а что «нет» (false). Форма запроса взята из <a href="https://docs.typesafe.ai/primitives/noul">документации Noul</a>, снимок 31.10.2026.</p></details><details><summary>С какого порога начать</summary><p>TypeSafe советует начинать с 0,7 для «да» и 0,3 для «нет». Всё, что между ними, — «модель не решила». Чаще всего важен только ответ «да», и тогда достаточно одного порога 0,7. Его поднимают, если ложное «да» обходится дорого (<a href="https://docs.typesafe.ai/confidence">Confidence</a>).</p><p>Если программе нужно одно правило и для Noul, и для Choice, документация предлагает считать уверенность Noul как |2p&nbsp;−&nbsp;1|. При ответе 0,5 эта мера равна 0, а при ответе 0 или 1 — единице. Это то же самое, что confidence у Choice с двумя вариантами.</p></details></section>
+    <section class="ts-station" id="s05" data-line="primitive"><p class="ts-kicker">ПРИМИТИВЫ · СТАНЦИЯ 05</p><h2>Choice: выбор из вариантов</h2><p>Choice — вопрос «выбери один вариант из списка». Модель возвращает выбранный вариант и вероятности всех вариантов (в сумме они дают 1). Например, «какого цвета небо?» → синий 0,90, красный 0,06, зелёный 0,04.</p><p>Кроме того, Choice возвращает <b>confidence</b> — насколько уверенно сделан выбор. Это не то же самое, что вероятность лучшего варианта: при двух вариантах 0,5 — полная растерянность, а при пяти вариантах 0,5 — уже явный лидер. Confidence приводит всё к единой шкале: 0 — «все варианты равны», 1 — «никаких сомнений». Двигайте ползунки и смотрите, как он меняется. Распределение задаёте вы — это учебный пример, а не ответ модели.</p><div class="ts-lab"><label>Число вариантов <select id="ts-choice-n"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><div id="ts-choice-sliders" class="ts-choice-sliders"></div><p id="ts-choice-result" class="ts-result" aria-live="polite"></p><p class="ts-caption">Формула: confidence = (n × p<sub>max</sub> − 1) / (n − 1), где n — число вариантов, p<sub>max</sub> — вероятность лучшего из них. Сначала атлас вывел её сам по примерам, а теперь TypeSafe публикует её на странице <a href="https://docs.typesafe.ai/confidence">Confidence</a> (снимок 31.10.2026). Все 10 ответов Choice из документации с ней сходятся; в одном расчёт даёт 0,82 вместо 0,81 из-за округления.</p></div><details><summary>Как выглядит такой вопрос в запросе</summary><pre><code>{ "color": { "type": "choice", "instructions": "What color is the sky?", "criteria": { "blue": "Blue", "red": "Red", "green": "Green" } } }</code></pre><p class="ts-caption">Поля соответствуют <a href="https://docs.typesafe.ai/primitives/choice">документации Choice</a>, снимок 31.10.2026. Вариантов может быть до 255. Описание варианта можно не писать (<code>null</code>): тогда модель судит по его имени. Поэтому без описания имена вроде <code>A</code> или <code>option_1</code> ей ничего не говорят.</p></details><details><summary>Что делать, если не подходит ни один вариант</summary><p>Choice всегда выбирает какой-то вариант, даже если ни один не подходит. Можно добавить вариант «ничего из перечисленного», но документация предупреждает, что во многих задачах он работает плохо. Надёжнее задать в том же запросе отдельный Noul: «Есть ли здесь вообще подходящий вариант?» Программа читает ответ Choice, только когда этот Noul говорит «да» (<a href="https://docs.typesafe.ai/primitives/choice">Choice</a>).</p><p>В навыке TypeSafe для агентов-программистов (версия 0.6.2 от 23.10.2026) сказано прямо: начиная с Jev&nbsp;1.14 такой парный Noul обычно работает лучше варианта «ничего из перечисленного». Это совет компании, а не измерение атласа.</p></details><details><summary>Порядок вариантов</summary><p>TypeSafe заметила, что Jev&nbsp;1.13 иногда склоняется к варианту, который стоит первым. Совет простой: переставьте варианты и проверьте, что ответ не изменился (станция 13).</p></details></section>
+    <section class="ts-station" id="s06" data-line="primitive"><p class="ts-kicker">ПРИМИТИВЫ · СТАНЦИЯ 06</p><h2>Score: оценка по уровням</h2><p>Score — вопрос «оцени по шкале». Вы задаёте упорядоченные уровни (рубрику), например «непонятно → отчасти понятно → понятно». Модель возвращает вероятность каждого уровня, среднюю оценку <code>score</code>, подписи уровней (legend) и confidence.</p><p>Уровней может быть от двух (с одним шкалы не получится) до десяти. Важная тонкость: уровни нумеруются с нуля. Оценка 1,43 — это среднее положение на шкале, «чуть выше уровня 1 („отчасти понятно“)». Это вовсе не «43&nbsp;% уверенности во втором уровне».</p><div class="ts-lab"><label>Число уровней <select id="ts-score-n"><option>3</option><option selected>4</option><option>5</option></select></label><div id="ts-score-sliders" class="ts-choice-sliders"></div><p id="ts-score-result" class="ts-result" aria-live="polite"></p><p class="ts-caption">Распределение задаёте вы. Confidence для Score считается по формуле, которую TypeSafe опубликовала в октябре 2026&nbsp;года (<a href="https://docs.typesafe.ai/confidence">Confidence</a>, снимок 31.10.2026). Она сошлась со всеми 18 ответами Score из документации с точностью до округления. Как устроен сам вопрос, описано на странице <a href="https://docs.typesafe.ai/primitives/score">Score</a> (снимок 31.10.2026).</p></div><details><summary>Как считается confidence у Score</summary><p>Уровни шкалы упорядочены, поэтому формула учитывает, <em>как далеко</em> от самого вероятного уровня ушла остальная вероятность. Берут самый вероятный уровень m и считают среднее расстояние до него: Σ p<sub>i</sub>·|i − m|. Это число делят на такое же среднее для равномерного распределения, отсчитанное от середины шкалы, а результат вычитают из единицы. Если получилось меньше нуля, confidence равен 0.</p><p>Пример из документации: у трёх уровней распределение (0; 0,5; 0,5) даёт 0,25 — модель колеблется между соседними уровнями. А (0,5; 0; 0,5) даёт 0: модель колеблется между краями шкалы. Формула Choice в обоих случаях дала бы 0,25. Пока TypeSafe не опубликовала формулу, атлас не мог её восстановить: формула Choice сходилась с ответами из документации только на шкалах из трёх уровней.</p></details><details><summary>Как выглядит такой вопрос в запросе</summary><pre><code>{ "quality": { "type": "score", "instructions": "How clear is the answer?", "criteria": ["unclear", "partly clear", "clear"] } }</code></pre><p class="ts-caption">criteria — список уровней шкалы по порядку: номер уровня равен его месту в списке (счёт с нуля). Уровень можно описать и объектом, например с полем примеров.</p></details></section>
+    <section class="ts-station" id="s06b" data-line="primitive" aria-labelledby="s06b-title"><p class="ts-kicker">ПРИМИТИВЫ · СТАНЦИЯ 06b</p><h2 id="s06b-title">Box: где это на картинке</h2>
+      <p class="lead">Box — четвёртый тип вопроса. Он появился вместе с моделью Jev&nbsp;1.14, которую TypeSafe выпустила 14&nbsp;октября 2026&nbsp;года. Noul, Choice и Score отвечают на вопрос «что»: да или нет, какой вариант, какой уровень. Box отвечает на вопрос «где». Он находит на изображении один предмет и возвращает рамку — прямоугольник, в который этот предмет помещается целиком.</p>
+      <div class="plainbox"><b>Простыми словами</b><p>Представьте, что друг показывает вам кружку на фотографии, но говорить может только числами. Он скажет: «Кружка занимает по ширине от 44 до 84&nbsp;% снимка, а по высоте — от 25 до 82&nbsp;%». Это и есть ответ Box. Доли хороши тем, что подходят к снимку любого размера: и к маленькой копии, и к большому оригиналу.</p></div>
+      <p class="ts-note">Сама TypeSafe называет изображения и Box словом «dreamer-ready», то есть «для мечтателей». Компания прямо пишет, что для рабочих систем они пока не готовы и подходят для прототипов. Формат запроса, ответы и ограничения могут измениться с новой версией модели (<a href="https://docs.typesafe.ai/primitives/box">Box</a>, <a href="https://docs.typesafe.ai/images">Images</a>, снимок 31.10.2026).</p>
+
+      <h3>Как картинка попадает в запрос</h3>
+      <p>Изображение в формате PNG или JPEG кладут в отдельный раздел запроса <code>assets</code> («вложения»). У каждого вложения есть ссылка — короткое имя, которое вы придумываете сами, например <code>6e1d0b7c-kitchen</code>. Эту ссылку пишут в state или в тексте вопроса там, где должна стоять картинка, и сервис подставляет на её место изображение.</p>
+      <p>Чтобы сервис принял картинки или вопрос Box, к запросу добавляют заголовок <code>TypeSafe-Danger-Zone-Images: true</code>. Заголовок — служебная строка, которую сервис читает раньше самих данных. Слова «Danger Zone» («опасная зона») в его названии напоминают, что возможность экспериментальная. Картинки понимают обе модели, Jev&nbsp;1.13 и Jev&nbsp;1.14, причём во всех типах вопросов. Сам Box работает только на Jev&nbsp;1.14.</p>
+
+      <h3>Тренажёр: рамка и её разбор</h3>
+      <p>Выберите настоящий ответ из документации или задайте края рамки сами. Картинка ниже условная: в текстовой версии документации самих фотографий нет, поэтому предметы нарисованы по рамкам из ответа.</p>
+      <div class="ts-lab" id="ts-box-lab">
+        <label>Ответ <select id="ts-box-preset"></select></label>
+        <label>Какую рамку двигать <select id="ts-box-active"></select></label>
+        <div id="ts-box-figure" class="ts-box-figure"></div>
+        <div class="ts-box-ctrls">
+          <label>top — верхний край <input id="ts-box-top" type="range" min="0" max="1" step="0.01" value="0.25"><output id="ts-box-top-out" for="ts-box-top">0,25</output></label>
+          <label>bottom — нижний край <input id="ts-box-bottom" type="range" min="0" max="1" step="0.01" value="0.82"><output id="ts-box-bottom-out" for="ts-box-bottom">0,82</output></label>
+          <label>left — левый край <input id="ts-box-left" type="range" min="0" max="1" step="0.01" value="0.44"><output id="ts-box-left-out" for="ts-box-left">0,44</output></label>
+          <label>right — правый край <input id="ts-box-right" type="range" min="0" max="1" step="0.01" value="0.84"><output id="ts-box-right-out" for="ts-box-right">0,84</output></label>
+          <label>confidence рамки <input id="ts-box-conf" type="range" min="0" max="1" step="0.01" value="0.92"><output id="ts-box-conf-out" for="ts-box-conf">0,92</output></label>
+          <label>Ваш порог confidence <input id="ts-box-thr" type="range" min="0" max="1" step="0.01" value="0.6"><output id="ts-box-thr-out" for="ts-box-thr">0,60</output></label>
+          <label>Запас для неуверенной рамки (доля снимка) <input id="ts-box-pad" type="range" min="0" max="0.2" step="0.01" value="0.05"><output id="ts-box-pad-out" for="ts-box-pad">0,05</output></label>
+          <label>Ширина снимка в пикселях <input id="ts-box-w" type="number" min="1" step="1" value="1568"></label>
+          <label>Высота снимка в пикселях <input id="ts-box-h" type="number" min="1" step="1" value="1176"></label>
+        </div>
+        <div id="ts-box-out" class="ts-result" role="status" aria-live="polite"></div>
+        <pre><code id="ts-box-json"></code></pre>
+        <p class="ts-caption" id="ts-box-src"></p>
+        <p class="ts-caption">Порог 0,6 и запас 0,05 взяты из примера кода на странице Box. TypeSafe подчёркивает, что рекомендованного порога пока нет и подбирать его нужно на своих снимках. Размер 1568&nbsp;×&nbsp;1176 — пример из документации: такой получается фотография с 12-мегапиксельного телефона, если уменьшить её до допустимого размера.</p>
+      </div>
+
+      <h3>Из чего состоит ответ</h3>
+      <ul>
+        <li><code>type</code> — тип вопроса, здесь всегда <code>box</code>.</li>
+        <li><code>box</code> — четыре края рамки. Верхний (<code>top</code>) и нижний (<code>bottom</code>) — доли высоты снимка, считая сверху. Левый (<code>left</code>) и правый (<code>right</code>) — доли ширины, считая слева. Левый верхний угол снимка — точка (0, 0), правый нижний — (1, 1). Левый край всегда меньше правого, верхний — меньше нижнего.</li>
+        <li><code>confidence</code> — уверенность от 0 до 1. Как она считается, TypeSafe не публикует. Иногда модель её не сообщает, и тогда в поле стоит <code>null</code>.</li>
+      </ul>
+      <p>Чтобы нарисовать рамку или вырезать предмет, края умножают на размер снимка в пикселях: левый и правый — на ширину, верхний и нижний — на высоту. Тренажёр выше делает это сам.</p>
+
+      <h3>Четыре правила хорошего вопроса Box</h3>
+      <div class="ts-weakness-grid">
+        <article class="ts-weakness"><h3>1. Рамка приходит всегда</h3><p>Ответа «не нашёл» у Box нет: даже если кружки на фото нет, он вернёт четыре числа. Поэтому в тот же запрос добавляют Noul «Есть ли на фото кружка?» и смотрят на рамку, только если Noul уверенно отвечает «да». В рецепте с птичьей кормушкой на пустом кадре Noul ответил 0,07, а Box всё равно прислал рамку с confidence 0,14.</p></article>
+        <article class="ts-weakness"><h3>2. Один вопрос — одна рамка</h3><p>Чтобы найти несколько предметов, задают по вопросу Box на каждый. Называть предмет лучше по виду, а не по месту. В том же рецепте рамки «самой левой» и «самой правой» птицы легли на одну и ту же птицу, а рамки «красного кардинала» и «чёрно-белого дятла» нашли каждую птицу отдельно. Сравните оба ответа в тренажёре.</p></article>
+        <article class="ts-weakness"><h3>3. Назовите предмет и снимок</h3><p>Хватит короткой фразы: «кружка на <code>`photo`</code>». Имя в обратных кавычках указывает, на каком изображении искать, если их несколько. Искомый предмет можно задать и картинкой: «человек на <code>`photo`</code>, похожий на это фото с пропуска».</p></article>
+        <article class="ts-weakness"><h3>4. Мелкое ищут по частям</h3><p>Предмет размером в несколько десятков пикселей на большом снимке модель может пропустить. Сначала находят нужную часть снимка, например вопросом Choice, где варианты — куски изображения. Потом задают Box по этому куску и пересчитывают края в доли всего снимка.</p></article>
+      </div>
+
+      <details><summary>Как выглядит запрос целиком</summary>
+        <p>Документация советует отправлять картинки «многочастным» запросом (multipart/form-data). Первая часть с именем <code>request</code> содержит JSON запроса, остальные части — сами файлы. В <code>assets</code> у картинки указано имя её части (<code>part</code>). Это пример со страницы Box, в который добавлен парный Noul, как там же советуют:</p>
+        <pre><code>curl https://api.typesafe.ai/v1/systemone \
+  -H "Authorization: Bearer $TYPESAFE_API_KEY" \
+  -H "TypeSafe-Danger-Zone-Images: true" \
+  -F 'request={
+    "model": "jev-latest",
+    "state": {"photo": "6e1d0b7c-kitchen"},
+    "assets": {"6e1d0b7c-kitchen": {"type": "image", "part": "kitchen-photo"}},
+    "questions": {
+      "mug_visible": {"type": "noul", "instructions": "Is there a coffee mug in `photo`?"},
+      "mug": {"type": "box", "instructions": "the coffee mug in `photo`"}
+    }
+  };type=application/json' \
+  -F 'kitchen-photo=@kitchen.jpg;type=image/jpeg'</code></pre>
+        <p>Можно обойтись и обычным JSON: тогда файл кодируют в base64 (поле <code>data_base64</code>) и указывают формат (<code>format</code>: <code>png</code> или <code>jpg</code>). Так картинка становится примерно на треть больше. Библиотеки SDK создают ссылки и загружают файлы сами: в Python это <code>Image</code> и <code>Box</code> (версия 0.7.5 и новее), в JavaScript — <code>image()</code> и <code>box()</code> (версия 0.7.0, нужен Node.js&nbsp;22 или новее).</p>
+        <p>Ответ из документации на запрос с одним вопросом Box (страница <a href="https://docs.typesafe.ai/primitives/box">Box</a>):</p>
+        <pre><code>{ "model": "jev-1.14.0",
+  "answers": { "mug": { "type": "box",
+    "box": { "top": 0.25, "bottom": 0.82, "left": 0.44, "right": 0.84 },
+    "confidence": 0.92 } },
+  "usage": { "input_tokens": 290, "output_tokens": 21 } }</code></pre>
+        <p class="ts-caption">В справочнике API сказано, что каждый край — это ожидаемое (среднее) положение края по оценке модели. Поэтому неуверенная рамка может оказаться «размазанной» по краям, и запас при низкой уверенности не лишний.</p>
+      </details>
+      <details><summary>Правила и пределы для изображений</summary>
+        <div class="ts-table-wrap"><table class="ts-table"><caption class="ts-caption">Пределы со страницы <a href="https://docs.typesafe.ai/images">Images</a>, снимок 31.10.2026; границы включены</caption><thead><tr><th scope="col">Что</th><th scope="col">Предел</th></tr></thead><tbody>
+          <tr><th scope="row">Формат</th><td>PNG или JPEG, только неподвижные; анимированный PNG отклоняется</td></tr>
+          <tr><th scope="row">Файл</th><td>до 16&nbsp;МиБ (для base64 — после раскодирования)</td></tr>
+          <tr><th scope="row">Стороны</th><td>каждая от 280 до 1568&nbsp;пикселей; площадь от 78&nbsp;400 до 2&nbsp;458&nbsp;624&nbsp;пикселей</td></tr>
+          <tr><th scope="row">Весь запрос</th><td>до 32&nbsp;МиБ вместе с JSON и base64; все картинки после обработки — тоже до 32&nbsp;МиБ</td></tr>
+          <tr><th scope="row">Ссылки</th><td>каждая до 1024&nbsp;байт, все вместе до 65&nbsp;536&nbsp;байт</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li>Картинку, которая не проходит по размеру, сервис не уменьшает, а отклоняет весь запрос. Частичных ответов не бывает.</li>
+          <li>Сервис удаляет из файла служебные данные (EXIF) и не поворачивает снимок по ним. Фото с телефона может попасть к модели боком, поэтому снимок нужно заранее повернуть самому.</li>
+          <li>Каждое вложение должно где-то упоминаться, иначе сервис ответит ошибкой 400. Ссылка ищется как обычный текст в любом месте строки, поэтому короткое имя вроде <code>cat</code> найдётся и внутри слова <code>category</code>. Надёжнее всего давать каждой картинке уникальное случайное имя, например UUID.</li>
+          <li>В именах вариантов и ключах вопросов ссылки не ищутся: сервис просматривает только значения, а не имена полей. Чтобы задать вариант Choice картинкой, ссылку пишут в его описание.</li>
+          <li>Каждое упоминание добавляет картинку ещё раз. Если одна картинка нужна многим вопросам, её кладут в state один раз и ссылаются на неё путём в обратных кавычках.</li>
+          <li>Картинки оплачиваются как входные токены по той же цене, что и текст. Как заранее оценить их число, TypeSafe пока не объясняет: точный счёт приходит в <code>usage.input_tokens</code>.</li>
+        </ul>
+      </details>
+      <details><summary>Картинки в обычных вопросах</summary>
+        <p>Картинку можно поставить везде, где может стоять текст. В state — чтобы все вопросы смотрели на один снимок или на серию кадров. В тексте вопроса — например: «Та же ли это собака, что на этом фото: <code>77b0d4a1-poster</code>?» В criteria — тогда варианты Choice или уровни Score задаются примерами-картинками: жест «палец вверх», открытая ладонь, кулак.</p>
+        <p>Документация перечисляет готовые приёмы: сравнить снимок с известной картинкой; задать варианты примерами; спросить, что изменилось между кадрами; сначала посмотреть на уменьшенную копию и лишь при необходимости — на крупную; искать по частям большого снимка; найти место предмета вопросом Box (<a href="https://docs.typesafe.ai/images">Images</a>). Три рецепта cookbook с изображениями — на станции 18.</p>
+      </details>
+    </section>
+<script defer src="js/ts-math.js"></script>
+<script defer src="js/ts-primitives.js"></script>
+<script defer src="js/ts-box.js"></script>
+<script defer src="js/ts-basics.js"></script>

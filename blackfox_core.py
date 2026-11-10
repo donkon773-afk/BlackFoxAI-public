@@ -16,7 +16,8 @@ Control API (только 127.0.0.1, заголовок X-Control-Token — то
   GET  /control/status        режим, порты, состояние подсистем, версия
   POST /control/login         {role, password} → сессионный токен хаба
   POST /control/logout        {token}
-  POST /control/pair          {hub_url, code} → регистрация узла (хаб: B3)
+  POST /control/pair          {hub_url, code, ca_pin?} → регистрация узла (хаб: B3); с отпечатком ЦС —
+                              через внутренний контур (docs/SHIELD.md)
   POST /control/mode          {mode, hub_url} → сохранить и перезапустить только ядро
   POST /control/restart       перезапустить только ядро (окно приложения остаётся открытым)
   GET  /control/telemetry     телеметрия этой машины
@@ -53,6 +54,7 @@ BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))   # P
 SRC_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC_DIR))
 STARTED = time.time()
+import shield as shieldlib
 
 
 # ---------------------------------------------------------------------------
@@ -60,7 +62,7 @@ STARTED = time.time()
 # ---------------------------------------------------------------------------
 def parse_args(argv):
     a = {"mode": "node", "port": 8765, "agent_port": 8766, "hub": "", "data": "", "control": 8770,
-         "control_token": "", "web": "", "bind": "0.0.0.0"}
+         "control_token": "", "web": "", "bind": "0.0.0.0", "shield_port": 8768}
     i = 0
     while i < len(argv):
         k = argv[i]
@@ -83,6 +85,8 @@ def parse_args(argv):
             a["control_token"] = v; i += 2
         elif k == "--bind":
             a["bind"] = v; i += 2
+        elif k == "--shield-port":
+            a["shield_port"] = int(v); i += 2
         else:
             i += 1
     if not a["data"]:
@@ -98,7 +102,8 @@ DATA_DIR = Path(ARGS["data"])
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 os.environ["BLACKFOX_DATA"] = str(DATA_DIR)
 os.environ["BLACKFOX_WEB"] = ARGS["web"]
-NODE_FILE = DATA_DIR / "node.json"          # режим node: {hub_url, secret, node_key, paired_at}
+NODE_FILE = DATA_DIR / "node.json"          # режим node: {hub_url, secret, node_key, paired_at, shield_url?}
+CREDS = shieldlib.NodeCreds(DATA_DIR)       # режим node: сертификат контура от хаба (docs/SHIELD.md)
 CORE_FILE = DATA_DIR / "core.json"          # последняя выбранная конфигурация (режим, хаб)
 
 LOG_PATH = DATA_DIR / "core.log"
@@ -140,7 +145,7 @@ def log(msg):
     if _REDIRECTED["stdout"]:
         return
     try:
-        with _log_lock, open(LOG_PATH, "a", encoding="utf-8") as f:
+        with _log_lock, open(LOG_PATH, "a", encoding="utf-8", errors="replace") as f:
             f.write(line + "\n")
     except Exception:
         pass
@@ -155,7 +160,7 @@ def read_json(path, default):
 
 def write_json(path, data):
     tmp = Path(str(path) + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8", errors="replace")
     os.replace(tmp, path)
 
 
@@ -163,7 +168,7 @@ def write_json(path, data):
 # подсистемы
 # ---------------------------------------------------------------------------
 STATE = {"mode": ARGS["mode"], "hub_url": ARGS["hub"], "hub": {"running": False, "error": ""},
-         "agent": {"running": False, "error": ""}, "errors": []}
+         "agent": {"running": False, "error": ""}, "shield": {"running": False, "error": ""}, "errors": []}
 agentlib = None
 hubmod = None
 
@@ -173,7 +178,14 @@ def hub_base():
     if STATE["mode"] == "hub":
         scheme = "https" if hubmod and hubmod.scheme_is_https() else "http"
         return "%s://127.0.0.1:%d" % (scheme, ARGS["port"])
+    if shielded():
+        return CREDS.meta().get("hub_url", "")          # контур: только mTLS, без отката на открытый порт
     return STATE["hub_url"] or read_json(NODE_FILE, {}).get("hub_url", "")
+
+
+def shielded():
+    """Узел спарен через контур: к хабу ходим только по нему."""
+    return STATE["mode"] == "node" and CREDS.present() and bool(CREDS.meta().get("hub_url"))
 
 
 def start_agent():
@@ -185,8 +197,25 @@ def start_agent():
     if STATE["mode"] == "hub" and hubmod is not None:
         secret = hubmod.security.agent_secret() or secret     # хаб-машина подписывается своим же секретом
     agentlib.AGENT_SECRET = secret
+    bind = ARGS["bind"]
+    # fail-closed (B22, critic codex): узел спарен с контуром (ключи есть или в node.json остался shield_url,
+    # а ключи утрачены) — открытый агент в сеть не смотрит ни при каком исходе: если контур не поднялся,
+    # узел недоступен снаружи, а не открыт без mTLS
+    if shielded() or (STATE["mode"] == "node" and node.get("shield_url")):
+        bind = "127.0.0.1"
+    if not shielded() and bind == "127.0.0.1" and node.get("shield_url"):
+        STATE["shield"] = {"running": False, "error": "узел спарен с контуром, но ключей контура нет — нужна повторная спарка"}
+        log("контур: ключи утрачены — открытый агент только на 127.0.0.1, нужна повторная спарка")
+    if shielded():
+        try:
+            agentlib.start_shield(DATA_DIR, ARGS["shield_port"], ARGS["bind"])
+            STATE["shield"] = {"running": True, "error": "", "port": ARGS["shield_port"]}
+            log("контур: mTLS на порту %d, открытый агент только на 127.0.0.1" % ARGS["shield_port"])
+        except Exception as e:
+            STATE["shield"] = {"running": False, "error": str(e)}
+            log("контур: не запущен — %s" % e)
     try:
-        srv = http.server.ThreadingHTTPServer((ARGS["bind"], ARGS["agent_port"]), agentlib.Handler)
+        srv = http.server.ThreadingHTTPServer((bind, ARGS["agent_port"]), agentlib.Handler)
         srv.daemon_threads = True
         threading.Thread(target=srv.serve_forever, daemon=True, name="agent").start()
         STATE["agent"] = {"running": True, "error": "", "port": ARGS["agent_port"], "signed": bool(secret)}
@@ -297,6 +326,8 @@ def _hub_open(req, base, timeout, fingerprint=None):
     to this process.
     """
     parsed = urllib.parse.urlparse(base)
+    if shielded() and base == CREDS.meta().get("hub_url"):
+        return CREDS.hub_opener().open(req, timeout=timeout)
     pin = _normalise_fingerprint(fingerprint) or _node_fingerprint()
     if parsed.scheme == "https" and pin:
         return urllib.request.build_opener(_PinnedHTTPSHandler(pin)).open(req, timeout=timeout)
@@ -328,7 +359,7 @@ def restart_core(mode=None, hub_url=None):
     mode = mode or STATE["mode"]
     hub_url = (hub_url if hub_url is not None else STATE["hub_url"]).rstrip("/")
     write_json(CORE_FILE, {"mode": mode, "hub_url": hub_url})
-    args = ["--mode", mode, "--port", str(ARGS["port"]), "--agent-port", str(ARGS["agent_port"]),
+    args = ["--mode", mode, "--port", str(ARGS["port"]), "--agent-port", str(ARGS["agent_port"]), "--shield-port", str(ARGS["shield_port"]),
             "--control", str(ARGS["control"]), "--data", str(DATA_DIR), "--web", ARGS["web"], "--bind", ARGS["bind"]]
     if hub_url:
         args += ["--hub", hub_url]
@@ -336,11 +367,17 @@ def restart_core(mode=None, hub_url=None):
         args += ["--control-token", ARGS["control_token"]]
     if getattr(sys, "frozen", False):
         command = [sys.executable] + args
+        os.environ["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+        os.environ.pop("_MEIPASS2", None)
     else:
-        # On Windows os.execv forwards argv through CreateProcess.  Quote the
-        # source path explicitly: the project folder contains a space and an
-        # unquoted argument makes Python try to execute only the part before the space.
-        command = [sys.executable, '"%s"' % Path(__file__).resolve()] + args
+        command = [sys.executable, str(Path(__file__).resolve())] + args
+    if os.name == "nt":
+        # On Windows os.execv joins argv into one command line WITHOUT quoting.
+        # Every element with a space (the interpreter inside ".venv" of the
+        # "BlackFoxGroup AI" folder, the script, a profile path) must be quoted,
+        # otherwise the new process sees "…\BlackFoxGroup" and "AI\…" apart.
+        import subprocess
+        command = [subprocess.list2cmdline([c]) for c in command]
     log("перезапуск ядра: режим %s" % mode)
     os.execv(sys.executable, command)
 
@@ -413,6 +450,8 @@ class ControlHandler(http.server.BaseHTTPRequestHandler):
                                "hub": STATE["hub"], "agent": STATE["agent"], "paired": bool(node.get("secret")),
                                "node_key": node.get("node_key"), "data_dir": str(DATA_DIR),
                                "certificate_pinned": bool(_normalise_fingerprint(node.get("cert_sha256"))),
+                               "shield": dict(STATE["shield"], paired=shielded(), identity=CREDS.meta().get("identity", ""),
+                                              tofu=bool(CREDS.meta().get("tofu")), ca_pin=CREDS.meta().get("ca_sha256", "")),
                                "hub_reachable": _port_open(*_host_port(hub_base())) if hub_base() else False,
                                "uptime_s": round(time.time() - STARTED), "errors": STATE["errors"][-10:]})
         if path == "/control/telemetry":
@@ -433,9 +472,13 @@ class ControlHandler(http.server.BaseHTTPRequestHandler):
                 role = body.get("role") or ""
                 st, raw = hub_request("POST", "/api/auth/login", {"password": body.get("password", ""), "role": role})
                 data = json.loads(raw or b"{}")
-                if role and data.get("role") and data["role"] != role:
-                    # хаб до B3 проверяет «любой из паролей»; приложение выбрало роль явно
-                    return self._json({"error": "пароль не от роли «%s»" % ("администратор" if role == "admin" else "пользователь")}, 401)
+                got = data.get("role")
+                # админ-алиас (B21): пока свой пароль супер-админа не задан, кнопка
+                # «Администратор» тоже открывает полный доступ — это не ошибка выбора роли
+                mismatch = role and got and got != role and not (role == "admin" and got == "super_admin")
+                if mismatch:
+                    label = {"admin": "администратор", "user": "пользователь", "super_admin": "супер-админ"}.get(role, role)
+                    return self._json({"error": "пароль не от роли «%s»" % label}, 401)
                 return self._json(data, st)
             if path == "/control/logout":
                 st, raw = hub_request("POST", "/api/auth/logout", {}, {"X-BF-Auth": body.get("token", "")})
@@ -473,6 +516,18 @@ class ControlHandler(http.server.BaseHTTPRequestHandler):
         code = (body.get("code") or "").strip().upper()
         if not hub or not code:
             return self._json({"error": "нужны hub_url и code"}, 400)
+        raw_pin = body.get("ca_pin") or body.get("pin") or ""
+        pin = shieldlib.normalise_pin(raw_pin)
+        if raw_pin and not pin:
+            return self._json({"error": "отпечаток ЦС слишком короткий: нужно не меньше %d шестнадцатеричных знаков" % shieldlib.PIN_MIN_HEX}, 400)
+        try:
+            info = shieldlib.fetch_info(hub)
+        except Exception as e:
+            info = None
+            if pin:
+                return self._json({"error": "хаб не отдал сертификат ЦС контура (%s) — отпечаток проверить нечем" % str(e)[:120]}, 502)
+        if info:
+            return self._pair_shield(hub, code, pin, info)
         # With a public CA certificate the platform validates the name normally.
         # A self-signed hub has no chain to validate, so pair it once using the
         # supplied QR fingerprint or TOFU and pin that exact leaf certificate.
@@ -503,6 +558,56 @@ class ControlHandler(http.server.BaseHTTPRequestHandler):
             STATE["agent"]["signed"] = True
         log("узел спарен с %s как %s" % (hub, node["node_key"]))
         return self._json({"status": "ok", "node_key": node["node_key"], "hub_url": hub})
+
+    def _pair_shield(self, hub, code, pin, info):
+        """Спаривание через контур: ЦС сверяется с отпечатком из приглашения
+        (переданным вне Tailscale), затем код уходит уже по TLS 1.3 с этим ЦС."""
+        if pin and not shieldlib.pin_matches(pin, info["pin"]):
+            log("СПАРИВАНИЕ ОТМЕНЕНО: отпечаток ЦС хаба %s не совпал с приглашением — возможен перехват" % hub)
+            return self._json({"error": "Отпечаток ЦС хаба не совпадает с приглашением. Возможен перехват соединения — "
+                                        "не продолжайте и сверьте отпечаток с администратором.", "mitm_suspected": True,
+                               "got": shieldlib.pretty_pin(info["pin"], 5)}, 409)
+        tofu = not pin
+        if tofu:
+            log("хаб %s: отпечаток ЦС не передан — доверие при первом подключении (TOFU): %s" % (hub, shieldlib.pretty_pin(info["pin"], 5)))
+        surl = shieldlib.shield_url_for(hub, info.get("port") or shieldlib.DEFAULT_HUB_PORT)
+        hw = agentlib.telemetry.get() if agentlib else {}
+        payload = {"code": code, "hostname": socket.gethostname(), "agent_port": ARGS["agent_port"], "shield_port": ARGS["shield_port"],
+                   "platform": hw.get("platform"), "gpus": hw.get("gpus") or [], "ram": hw.get("ram") or {}, "cpu": hw.get("cpu") or {},
+                   "core_version": CORE_VERSION}
+        req = urllib.request.Request(surl + "/api/node/pair", data=json.dumps(payload).encode("utf-8"), method="POST",
+                                     headers={"Content-Type": "application/json", "User-Agent": "BlackFoxCore/%s" % CORE_VERSION})
+        try:
+            with shieldlib.opener(info["ca_pem"], shieldlib.HUB_IDENTITY).open(req, timeout=30) as r:
+                st, data = r.status, json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            try:
+                return self._json(json.loads(e.read() or b"{}"), e.code)
+            except Exception:
+                return self._json({"error": "хаб: HTTP %d" % e.code}, e.code)
+        except Exception as e:
+            return self._json({"error": "контур хаба %s недоступен: %s" % (surl, str(e)[:160])}, 502)
+        bundle = data.get("shield") or {}
+        if st != 200 or not data.get("secret") or not bundle.get("cert_pem"):
+            return self._json({"error": data.get("error") or "хаб не выдал сертификат контура"}, st if st != 200 else 502)
+        if shieldlib.cert_pin(bundle["ca_pem"]) != info["pin"]:
+            return self._json({"error": "хаб прислал другой ЦС, чем проверенный — отмена"}, 502)
+        meta = CREDS.save(bundle, surl, tofu)
+        node = {"hub_url": hub, "shield_url": surl, "secret": data["secret"], "node_key": data.get("key"),
+                "paired_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+        write_json(NODE_FILE, node)
+        try:
+            os.chmod(NODE_FILE, 0o600)
+        except Exception:
+            pass
+        if agentlib:
+            agentlib.AGENT_SECRET = node["secret"]
+            STATE["agent"]["signed"] = True
+        log("узел спарен с %s через контур как %s (%s)" % (hub, meta["identity"], "TOFU" if tofu else "отпечаток сверен"))
+        # порт контура и перевод открытого агента на 127.0.0.1 — после перезапуска ядра
+        self._json({"status": "ok", "node_key": node["node_key"], "hub_url": hub, "shield": True, "tofu": tofu,
+                    "ca_pin": shieldlib.pretty_pin(info["pin"], 5), "restart": True})
+        threading.Timer(0.5, restart_core).start()
 
     # ---- прокси интерфейса хаба (режим node) --------------------------------
     def _proxy(self):
