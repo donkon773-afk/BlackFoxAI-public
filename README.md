@@ -72,4 +72,14 @@ python -m pytest
 
 Пересборка атласов в Git Bash: `sh atlas/build.sh`. Сборка сохраняет языковые словари и копирует страницы в хаб.
 
+## 🦊 BlackFox ecosystem
+
+| Project | What it is |
+|---|---|
+| [BlackFox Link](https://github.com/donkon773-afk/blackfox-link) | Several PCs as one local AI workstation: one LLM across machines, plus the BFCode agent |
+| [BlackFox AI Workstation](https://github.com/donkon773-afk/BlackFoxAI-public) | Web platform for a cluster of local LLMs: hub, node agents, PWA |
+| [OnePC Plus](https://github.com/donkon773-afk/OnePC-Plus) | Links your Windows PCs: files, programs, shared compute, remote windows, AI agent |
+| [BlackFox Multi-Harness](https://github.com/donkon773-afk/BlackFox-Multi-Harness) | Android remote for Claude Code, Codex, Antigravity and Mistral Vibe on your PC |
+| [Antigravity Remote](https://github.com/donkon773-afk/Antigravity-Remote) | Unofficial Android client for Google Antigravity on your PC |
+
 Лицензия: [MIT](LICENSE).
