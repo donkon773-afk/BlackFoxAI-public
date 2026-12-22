@@ -5,6 +5,7 @@ __pycache__/
 data/
 *.token
 agent.json
+!hub/defaults/agent.json
 terminal.json
 speed.json
 pc_peer.json
