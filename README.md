@@ -37,6 +37,29 @@
 
 </details>
 
+## Скриншоты
+
+Демо-хаб с двумя узлами llama.cpp на одном ПК и небольшой моделью Qwen3-0.6B.
+
+<table>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/chat.png"><img src="docs/screenshots/chat.png" width="420" alt="Чат с локальной моделью"></a><br><sub>Чат с локальной моделью</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/telemetry.png"><img src="docs/screenshots/telemetry.png" width="420" alt="Карта кластера и телеметрия"></a><br><sub>Карта кластера и телеметрия</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/models.png"><img src="docs/screenshots/models.png" width="420" alt="Модели на узле и расчёт памяти"></a><br><sub>Модели на узле и расчёт памяти</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/terminal.png"><img src="docs/screenshots/terminal.png" width="420" alt="Терминал и схема сети"></a><br><sub>Терминал и схема сети</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/agents.png"><img src="docs/screenshots/agents.png" width="420" alt="Агентные системы"></a><br><sub>Агентные системы</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/atlases.png"><img src="docs/screenshots/atlases.png" width="420" alt="Библиотека атласов"></a><br><sub>Библиотека атласов</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="docs/screenshots/atlas-neural.png"><img src="docs/screenshots/atlas-neural.png" width="420" alt="Атлас нейросети"></a><br><sub>Атлас нейросети</sub></td>
+    <td align="center" valign="top"><a href="docs/screenshots/atlas-cluster.png"><img src="docs/screenshots/atlas-cluster.png" width="420" alt="Атлас кластера BlackFox"></a><br><sub>Атлас кластера BlackFox</sub></td>
+  </tr>
+</table>
+
 ## Запуск
 
 Нужен Python 3.10 или новее; проверки выпуска выполняются на Python 3.12. Ядро использует стандартную библиотеку Python. Необязательные средства управления рабочим столом и запуска моделей имеют собственные зависимости.
