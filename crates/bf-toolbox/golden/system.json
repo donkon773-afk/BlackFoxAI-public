@@ -1,0 +1,538 @@
+[
+ {
+  "tool": "system.overview",
+  "args": {
+   "x": 1
+  },
+  "want": {
+   "ok": false,
+   "error": "Лишние поля: x"
+  }
+ },
+ {
+  "tool": "system.processes",
+  "args": {
+   "path": "C:/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Лишние поля: path"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {},
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Папка»"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:/нет такой папки"
+  },
+  "want": {
+   "ok": false,
+   "error": "Папка недоступна: C:\\нет такой папки"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "Cargo.toml"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:\\Windows\\win.ini"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:\\Documents and Settings"
+  },
+  "want": {
+   "ok": false,
+   "error": "Начальная папка не должна быть символической ссылкой или точкой соединения"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:\\System Volume Information"
+  },
+  "want": {
+   "ok": true,
+   "text": "В обойденной части «C:\\System Volume Information»: файлов 0, общий размер 0 Б.\nПропущено ссылок, специальных или недоступных элементов: 1.",
+   "data": {
+    "path": "C:\\System Volume Information",
+    "total_size": 0,
+    "total_files": 0,
+    "folders": [],
+    "visited": 0,
+    "skipped": 1,
+    "truncated": false,
+    "reason": ""
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Папка",
+     "Файлов",
+     "Размер, Б",
+     "Размер"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:/x",
+   "max_files": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Максимум элементов обхода»: допустимо от 1 до 200000"
+  }
+ },
+ {
+  "tool": "system.folder_sizes",
+  "args": {
+   "path": "C:/x",
+   "seconds": "долго"
+  },
+  "want": {
+   "ok": false,
+   "error": "«Время обхода, с»: нужно число"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {},
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Папка»"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:/нет такой папки"
+  },
+  "want": {
+   "ok": false,
+   "error": "Папка недоступна: C:\\нет такой папки"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "Cargo.toml"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:\\Windows\\win.ini"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:\\Documents and Settings"
+  },
+  "want": {
+   "ok": false,
+   "error": "Начальная папка не должна быть символической ссылкой или точкой соединения"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:\\System Volume Information"
+  },
+  "want": {
+   "ok": true,
+   "text": "Самые большие файлы в обойденной части «C:\\System Volume Information»:\nФайлы не найдены\nПропущено ссылок, специальных или недоступных элементов: 1.",
+   "data": {
+    "path": "C:\\System Volume Information",
+    "files": [],
+    "matched": 0,
+    "visited": 0,
+    "skipped": 1,
+    "truncated": false,
+    "reason": ""
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Размер, Б",
+     "Размер",
+     "Изменён UTC"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:/x",
+   "max_files": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Максимум элементов обхода»: допустимо от 1 до 200000"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:/x",
+   "seconds": "долго"
+  },
+  "want": {
+   "ok": false,
+   "error": "«Время обхода, с»: нужно число"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {},
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Папка»"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:/нет такой папки"
+  },
+  "want": {
+   "ok": false,
+   "error": "Папка недоступна: C:\\нет такой папки"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "Cargo.toml"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:\\Windows\\win.ini"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:\\Documents and Settings"
+  },
+  "want": {
+   "ok": false,
+   "error": "Начальная папка не должна быть символической ссылкой или точкой соединения"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:\\System Volume Information"
+  },
+  "want": {
+   "ok": true,
+   "text": "Дубликаты среди обычных файлов не найдены.\nПропущено ссылок, специальных или недоступных элементов: 1.",
+   "data": {
+    "path": "C:\\System Volume Information",
+    "groups": [],
+    "wasted_size": 0,
+    "hashed_files": 0,
+    "visited": 0,
+    "skipped": 1,
+    "truncated": false,
+    "reason": ""
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Размер, Б",
+     "Копий",
+     "Пути"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:/x",
+   "max_files": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Максимум элементов обхода»: допустимо от 1 до 200000"
+  }
+ },
+ {
+  "tool": "system.duplicates",
+  "args": {
+   "path": "C:/x",
+   "seconds": "долго"
+  },
+  "want": {
+   "ok": false,
+   "error": "«Время обхода, с»: нужно число"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {},
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Папка»"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/нет такой папки"
+  },
+  "want": {
+   "ok": false,
+   "error": "Папка недоступна: C:\\нет такой папки"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "Cargo.toml"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:\\Windows\\win.ini"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите существующую папку, а не файл"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:\\Documents and Settings"
+  },
+  "want": {
+   "ok": false,
+   "error": "Начальная папка не должна быть символической ссылкой или точкой соединения"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:\\System Volume Information"
+  },
+  "want": {
+   "ok": true,
+   "text": "По условиям найдено файлов: 0. Показано: 0.\nПропущено ссылок, специальных или недоступных элементов: 1.",
+   "data": {
+    "path": "C:\\System Volume Information",
+    "files": [],
+    "matched": 0,
+    "results_truncated": false,
+    "visited": 0,
+    "skipped": 1,
+    "truncated": false,
+    "reason": ""
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Размер, Б",
+     "Изменён UTC"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/x",
+   "max_files": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Максимум элементов обхода»: допустимо от 1 до 200000"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/x",
+   "seconds": "долго"
+  },
+  "want": {
+   "ok": false,
+   "error": "«Время обхода, с»: нужно число"
+  }
+ },
+ {
+  "tool": "system.largest_files",
+  "args": {
+   "path": "C:/x",
+   "limit": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Сколько показать»: допустимо от 1 до 200"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "mask": "*.nope",
+   "max_files": 1
+  },
+  "want": {
+   "ok": true,
+   "text": "По условиям найдено файлов: 0. Показано: 0.\nПроверка остановлена: достигнут предел числа обойдённых элементов.",
+   "data": {
+    "path": "C:\\Windows\\System32\\drivers\\etc",
+    "files": [],
+    "matched": 0,
+    "results_truncated": false,
+    "visited": 1,
+    "skipped": 0,
+    "truncated": true,
+    "reason": "достигнут предел числа обойдённых элементов"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Размер, Б",
+     "Изменён UTC"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "mask": "[z-a]",
+   "max_files": 1,
+   "days": 1,
+   "min_mb": 0.5
+  },
+  "want": {
+   "ok": true,
+   "text": "По условиям найдено файлов: 0. Показано: 0.\nПроверка остановлена: достигнут предел числа обойдённых элементов.",
+   "data": {
+    "path": "C:\\Windows\\System32\\drivers\\etc",
+    "files": [],
+    "matched": 0,
+    "results_truncated": false,
+    "visited": 1,
+    "skipped": 0,
+    "truncated": true,
+    "reason": "достигнут предел числа обойдённых элементов"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Размер, Б",
+     "Изменён UTC"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "mask": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Маска не должна быть пустой"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "days": -1
+  },
+  "want": {
+   "ok": false,
+   "error": "«Изменены за последние дней»: допустимо от 0 до 36500"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "min_mb": "много"
+  },
+  "want": {
+   "ok": false,
+   "error": "«Больше, МБ»: нужно число"
+  }
+ },
+ {
+  "tool": "system.find_files",
+  "args": {
+   "path": "C:/Windows//System32/./drivers/etc/",
+   "лишнее": 1
+  },
+  "want": {
+   "ok": false,
+   "error": "Лишние поля: лишнее"
+  }
+ }
+]

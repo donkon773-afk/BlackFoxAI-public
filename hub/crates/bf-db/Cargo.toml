@@ -1,0 +1,17 @@
+[package]
+name = "bf-db"
+description = "Хранилище разделов хаба вместо SQLite: таблицы JSON-документов на redb (чистый Rust) и полнотекстовый индекс BM25"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[dependencies]
+redb = "5"
+serde_json.workspace = true
+thiserror.workspace = true
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+tempfile.workspace = true

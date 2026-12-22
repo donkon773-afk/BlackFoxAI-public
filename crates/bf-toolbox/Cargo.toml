@@ -1,0 +1,46 @@
+[package]
+name = "bf-toolbox"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Пакет «Инструменты» BlackFox на Rust: общий для хаба и агента узла, без Python"
+
+[dependencies]
+bf-proto = { path = "../../hub/crates/bf-proto" }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+base64.workspace = true
+sha2.workspace = true
+sha1 = "0.10"
+blake2 = "0.10"
+hex.workspace = true
+getrandom.workspace = true
+chrono.workspace = true
+flate2.workspace = true
+regex = "1"
+fancy-regex = { version = "0.14", default-features = false, features = ["std", "unicode", "perf"] }
+indexmap = "2"
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+encoding_rs = "0.8"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+# сжатые TAR и архивы внутри документов: bzip2 — на libbz2-rs-sys, xz и lzma — на чистом Rust
+bzip2 = "0.6"
+lzma-rust2 = { version = "0.26", default-features = false, features = ["std", "xz", "encoder"] }
+crc32fast = "1"
+x509-parser.workspace = true
+unicode-normalization = "0.1"
+unicode-general-category = "1"
+percent-encoding.workspace = true
+rustls.workspace = true
+# доверие системного хранилища для net.tls_certificate и net.http_head
+rustls-platform-verifier = "0.7"
+# data.sql: SQLite собирается из исходников крейта (обёртка rusqlite не взята: тянет ahash, его сборку блокирует Defender)
+libsqlite3-sys = { version = "0.30", features = ["bundled"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Registry", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_ProcessStatus", "Win32_System_Memory", "Win32_System_Diagnostics_ToolHelp", "Win32_Globalization", "Win32_UI_Shell"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+rcgen.workspace = true

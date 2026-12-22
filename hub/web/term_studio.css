@@ -1,0 +1,301 @@
+/* Студия разработки: три панели, нейросхема моделей, анимации работы. Цвета — токены хаба; нейроны — классы Синапса. */
+/* Раскладка считается по ширине самой Студии: хаб забирает часть окна, поэтому @media по окну ошибается на его боковую панель. */
+.st-wrap { container: st-wrap / inline-size; }
+/* --st-h считает StudioUI.fit от настоящего верха Студии. Значения по умолчанию действуют до первого замера. */
+.st-root { position: relative; display: grid; grid-template-columns: var(--st-side-w, 240px) minmax(0, 1fr) 0; height: var(--st-h, calc(100dvh - 150px)); min-height: var(--st-h, 520px); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-1); }
+.st-root.pane-open { grid-template-columns: var(--st-side-w, 240px) minmax(0, 1fr) var(--st-pane-w, minmax(320px, 38%)); }
+.st-root [hidden], .st-dialog [hidden] { display: none !important; }
+.st-root .st-side, .st-root .st-pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--bg-2); }
+.st-root .st-side { position: relative; border-right: 1px solid var(--line); }
+.st-root .st-pane { position: relative; border-left: 1px solid var(--line); overflow: hidden; }
+/* Разделители панелей: размеры в --st-side-w, --st-pane-w, --st-map-h задаёт StudioLayout. */
+.st-root .st-split { position: absolute; z-index: 6; touch-action: none; outline: none; }
+.st-root .st-split::after { content: ""; position: absolute; background: var(--accent); opacity: 0; transition: opacity .15s; }
+.st-root .st-split:hover::after, .st-root .st-split:focus-visible::after, .st-root.st-resizing .st-split:active::after { opacity: 1; }
+.st-root .st-split[data-split="side"], .st-root .st-split[data-split="pane"] { top: 0; bottom: 0; width: 9px; cursor: col-resize; }
+.st-root .st-split[data-split="side"] { right: -5px; }
+.st-root .st-split[data-split="pane"] { left: 0; }
+.st-root .st-split[data-split="side"]::after, .st-root .st-split[data-split="pane"]::after { top: 0; bottom: 0; left: 4px; width: 2px; }
+.st-root .st-split[data-split="pane"]::after { left: 0; }
+.st-root .st-split[data-split="map"] { z-index: 4; left: 0; right: 0; bottom: 0; height: 9px; cursor: row-resize; }
+.st-root .st-split[data-split="map"]::after { left: 0; right: 0; bottom: 0; height: 2px; }
+.st-root.st-resizing { user-select: none; }
+.st-root.st-resizing iframe { pointer-events: none; }
+/* Прокрутка нужна только при открытой схеме на низком экране: поле ввода не должно уйти за край. */
+.st-root .st-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; }
+.st-root .st-side-top { display: flex; gap: 6px; padding: 10px; }
+.st-root .st-side-top .btn { flex: 1; }
+.st-root .st-side-close, .st-root .st-scrim, .st-root .st-head [data-st="side"] { display: none; }
+.st-root .st-list { flex: 1; overflow-y: auto; padding: 0 6px 10px; }
+.st-root .st-group { margin-top: 10px; }
+.st-root .st-group-h { display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--text-3); text-transform: uppercase; }
+.st-root .st-group-h .grow { flex: 1; }
+.st-root .st-group-h button { background: none; border: 0; color: var(--text-3); cursor: pointer; font-size: 13px; padding: 0 3px; }
+.st-root .st-chat { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 9px; border: 0; border-radius: 7px; background: none; color: var(--text-2); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.st-root .st-chat span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-root .st-chat:hover { background: var(--bg-3); }
+.st-root .st-chat-row { position: relative; }
+.st-root .st-chat-row .st-chat { padding-right: 24px; }
+.st-root .st-chat-del { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--text-3); font: inherit; line-height: 1; cursor: pointer; opacity: 0; }
+.st-root .st-chat-row:hover .st-chat-del, .st-root .st-chat-del:focus-visible { opacity: 1; }
+.st-root .st-chat-del:hover { color: var(--err); background: var(--bg-3); }
+@media (hover: none) { .st-root .st-chat-del { opacity: .7; } }
+.st-root .st-chat.active { background: var(--accent-soft); color: var(--text); }
+.st-root .st-chat i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); animation: st-beat 1.2s ease-in-out infinite; }
+.st-root .st-side-foot { padding: 8px 10px; border-top: 1px solid var(--line); }
+.st-root .st-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.st-root .st-head h2 { margin: 0; font-size: 14px; flex: 1; min-width: 120px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-root .st-head select, .st-root .st-tools select { background: var(--bg-input); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; font: inherit; font-size: 12px; padding: 4px 6px; }
+.st-root .st-status { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--signal); }
+
+/* Мало высоты: панель раздела прокручивается целиком, полосы разделов уезжают вверх, поле ввода видно сразу. */
+.tp.st-compact { display: block; overflow-y: auto; }
+.tp.st-compact .tp-sub.scroll.active { overflow: visible; }
+
+/* нейросхема */
+/* Минимум задан явно: автоматический у вложенного flex равен базе карты, и схема не сжималась бы вовсе. */
+.st-root .st-brain { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 150px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%); }
+.st-root .st-brain[hidden] { display: none; }
+.st-root .st-brain-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; flex-wrap: wrap; }
+.st-root .st-brain-bar .grow { flex: 1; min-width: 0; }
+.st-root .st-brain-bar #stHint { flex: 1 1 100%; order: 10; }
+.st-root.pane-open #stHint { display: none; }
+.st-root #stAdd { max-width: 170px; background: var(--bg-input); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; font: inherit; font-size: 12px; padding: 4px 6px; }
+.st-root .st-map { position: relative; flex: 0 1 var(--st-map-h, 240px); min-height: 60px; touch-action: none; user-select: none; }
+.st-root .st-map svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.st-root .st-map .syn-n { cursor: grab; }
+.st-root .st-map .syn-n.dragging { cursor: grabbing; }
+.st-root .st-map .syn-n:focus { outline: none; }
+.st-root .st-map .syn-n:focus-visible .syn-ring { opacity: 1; stroke: var(--accent); }
+.st-root .st-port { fill: var(--bg-2); stroke: var(--signal); stroke-width: 1.5; opacity: 0; cursor: crosshair; transition: opacity .15s; }
+.st-root .st-map .syn-n:hover .st-port, .st-root .st-map .syn-n.is-sel .st-port, .st-root .st-map.linking .st-port { opacity: 1; }
+.st-root .st-del { opacity: 0; cursor: pointer; transition: opacity .15s; }
+.st-root .st-del circle { fill: var(--bg-2); stroke: var(--err); stroke-width: 1.5; }
+.st-root .st-del path { fill: none; stroke: var(--err); stroke-width: 1.8; stroke-linecap: round; }
+.st-root .st-del:hover circle { fill: var(--err); }
+.st-root .st-del:hover path { stroke: var(--bg-2); }
+.st-root .st-map .syn-n:hover .st-del, .st-root .st-map .syn-n.is-sel .st-del, .st-root .st-map .syn-n:focus-visible .st-del { opacity: 1; }
+.st-root .st-map.linking .st-del { display: none; }
+@media (hover: none) { .st-root .st-map .st-del { opacity: .8; } }
+.st-root .st-draft { fill: none; stroke: var(--signal); stroke-width: 2; stroke-dasharray: 5 5; pointer-events: none; }
+.st-root .st-loop .syn-ax { stroke-dasharray: 7 5; }
+.st-root .st-zone rect { fill: color-mix(in srgb, var(--zc) 7%, transparent); stroke: var(--zc); stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
+.st-root .st-zone text { fill: var(--zc); font-size: 11px; pointer-events: none; }
+.st-root .st-map.st-moving .st-zone { visibility: hidden; }
+.st-root .st-place { margin-left: 6px; font-weight: 400; font-size: 11px; color: var(--text-3); }
+.st-root #stShow { max-width: 150px; }
+.st-root .st-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
+.st-root .st-lk:hover .syn-ax { stroke: var(--err); }
+.st-root .st-map.st-moving .st-lk { visibility: hidden; }
+.st-root .st-map.st-placed .st-lk { animation: st-lk-in .25s ease-out; }
+@keyframes st-lk-in { from { opacity: 0; } to { opacity: 1; } }
+.st-root .st-inspect { position: absolute; z-index: 5; right: 10px; top: 42px; width: 260px; padding: 10px; display: flex; flex-direction: column; gap: 7px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); font-size: 12px; }
+.st-root .st-inspect-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 6px; background: var(--bg-2); }
+.st-root .st-inspect-head b { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text); }
+.st-root .st-inspect label { display: flex; flex-direction: column; gap: 3px; color: var(--text-3); }
+.st-root .st-inspect select, .st-root .st-inspect textarea, .st-root .st-inspect input { background: var(--bg-input); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; font: inherit; padding: 4px 6px; }
+.st-root .st-links { display: flex; flex-direction: column; gap: 3px; color: var(--text-3); }
+.st-root .st-link { display: flex; align-items: center; gap: 6px; color: var(--text-2); }
+.st-root .st-link span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* анимации работы: нейрон */
+.st-root .st-map .syn-n.w-think .syn-b { animation: st-pulse 1.25s ease-in-out infinite; }
+.st-root .st-map .syn-n.w-think .syn-soma { stroke: var(--signal); filter: drop-shadow(0 0 11px var(--signal)); }
+.st-root .st-map .syn-n.w-think .syn-nucl { fill: var(--signal); animation: st-beat 1.25s ease-in-out infinite; }
+.st-root .st-map .syn-n.w-think .syn-den { stroke: var(--signal); animation: st-dendrite 1.25s ease-in-out infinite; }
+.st-root .st-ripple { fill: none; stroke: var(--signal); stroke-width: 1.5; opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.st-root .st-map .syn-n.w-think .st-ripple { animation: st-ripple 1.9s ease-out infinite; }
+.st-root .st-map .syn-n.w-think .st-ripple.r2 { animation-delay: .63s; }
+.st-root .st-map .syn-n.w-think .st-ripple.r3 { animation-delay: 1.26s; }
+.st-root .st-map .syn-n.w-wait .syn-soma { stroke: var(--warn); }
+.st-root .st-map .syn-n.w-wait .syn-halo { fill: var(--warn); animation: syn-wait 1.1s ease-in-out infinite; }
+.st-root .st-map .syn-n.w-tool .syn-soma { stroke: var(--accent); filter: drop-shadow(0 0 9px var(--accent)); }
+.st-root .st-map .syn-n.w-tool .syn-ring { opacity: 1; stroke: var(--accent); stroke-dasharray: 5 6; transform-box: fill-box; transform-origin: center; animation: syn-spin 2.2s linear infinite; }
+.st-root .st-map .syn-n.w-done .syn-soma { stroke: var(--ok); fill: color-mix(in srgb, var(--ok) 24%, var(--bg-2)); }
+.st-root .st-map .syn-n.w-done .syn-b { animation: st-fire .7s ease-out; }
+.st-root .st-map .syn-n.w-error .syn-soma { stroke: var(--err); fill: color-mix(in srgb, var(--err) 24%, var(--bg-2)); filter: drop-shadow(0 0 9px var(--err)); }
+.st-root .st-map .syn-n.w-error .syn-b { animation: st-shake .45s ease-in-out; }
+.st-root .st-map .syn-n.w-offline { opacity: .7; }
+.st-root .st-map .syn-n.w-offline .syn-soma { stroke: var(--err); stroke-dasharray: 3 3; fill: var(--bg-2); filter: none; opacity: .55; }
+.st-root .st-map.st-live .syn-n.w-offline .syn-soma { animation: st-flicker 1.6s steps(2) infinite; }
+.st-root .st-map .syn-n.w-offline .syn-nucl { fill: var(--text-3); }
+.st-root .st-map .syn-n.w-offline .syn-den { stroke: var(--text-3); opacity: .45; }
+
+/* анимации работы: связь */
+.st-root .st-dot { fill: var(--signal); filter: drop-shadow(0 0 4px var(--signal)); pointer-events: none; }
+.st-root .st-lk.f-signal .syn-ax { stroke: var(--signal); stroke-width: 2.4; }
+.st-root .st-lk.f-signal .syn-glow { stroke: var(--signal); opacity: .25; animation: st-glow 1s ease-in-out infinite; }
+.st-root .st-lk.f-done .syn-ax { stroke: var(--ok); animation: st-settle 1.4s ease-out forwards; }
+.st-root .st-lk.f-broken .syn-ax { stroke: var(--err); stroke-dasharray: 18 14; animation: st-snap .8s cubic-bezier(.3, 1.4, .5, 1) forwards; }
+.st-root .st-lk.f-broken .syn-glow { display: none; }
+.st-root .st-spark { fill: var(--err); pointer-events: none; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.st-root .st-lk.f-broken .st-spark { animation: st-spark .9s ease-out forwards; }
+.st-root .st-lk.f-broken .st-spark.s2 { animation-delay: .1s; }
+
+@keyframes st-pulse { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.09); } }
+@keyframes st-beat { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes st-dendrite { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@keyframes st-ripple { 0% { transform: scale(.75); opacity: .55; } 100% { transform: scale(2.3); opacity: 0; } }
+.st-root .st-map.st-settled .syn-n .syn-b, .st-root .st-map.st-settled .st-spark { animation: none; }
+.st-root .st-map.st-settled .st-lk.f-broken .syn-ax { animation: none; stroke-dasharray: 6 12; opacity: .55; }
+.st-root .st-map.st-settled .st-lk.f-done .syn-ax { animation: none; stroke-width: 1.6; }
+@keyframes st-fire { 0% { transform: scale(1); } 30% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes st-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes st-flicker { 0% { opacity: 1; } 100% { opacity: .35; } }
+@keyframes st-glow { 0%, 100% { opacity: .12; } 50% { opacity: .32; } }
+@keyframes st-settle { 0% { stroke-width: 2.6; } 100% { stroke-width: 1.6; } }
+@keyframes st-snap { 0% { stroke-dasharray: 18 0; stroke-dashoffset: 0; opacity: 1; } 35% { stroke-dasharray: 16 14; } 100% { stroke-dasharray: 6 12; opacity: .55; } }
+@keyframes st-spark { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.4) translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .st-root .st-map *, .st-root .st-chat i { animation: none !important; }
+  .st-root .st-dot { display: none; }
+}
+
+/* лента */
+.st-root .st-log { flex: 1 1 120px; min-height: 0; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.st-root .st-empty { margin: auto; max-width: 440px; text-align: center; color: var(--text-3); font-size: 13px; }
+.st-root .st-log > [data-item] { display: flex; flex-direction: column; }
+.st-root .st-msg { max-width: 92%; font-size: 13.5px; line-height: 1.55; }
+.st-root .st-msg.user { align-self: flex-end; padding: 8px 12px; border-radius: 12px 12px 3px 12px; background: var(--accent-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-root .st-msg.text { align-self: stretch; max-width: 100%; }
+.st-root .st-author { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-3); margin-bottom: 2px; }
+.st-root .st-author button { border: 0; background: none; color: var(--text-3); cursor: pointer; }
+.st-root .st-author button:first-of-type { margin-left: auto; }
+.st-root .st-card { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); font-size: 12px; }
+.st-root .st-card summary { display: flex; gap: 8px; padding: 6px 10px; cursor: pointer; list-style: none; align-items: center; }
+.st-root .st-card summary b { font-family: var(--mono); font-weight: 600; }
+.st-root .st-card summary span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-3); }
+.st-root .st-card pre { margin: 0; padding: 8px 10px; max-height: 260px; overflow: auto; border-top: 1px solid var(--line); font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-root .st-card .ok { color: var(--ok); } .st-root .st-card .err { color: var(--err); } .st-root .st-card .run { color: var(--signal); }
+.st-root .st-approval { padding: 10px 12px; border: 1px solid var(--warn); border-radius: 9px; background: color-mix(in srgb, var(--warn) 9%, var(--bg-2)); font-size: 13px; }
+.st-root .st-approval pre { max-height: 180px; overflow: auto; font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+.st-root .st-approval pre.st-whole { max-height: none; overflow: visible; }
+/* Что подтверждается и кнопки стоят над телом и закреплены: при любой длине команды они рядом с её началом, тело прокручивается под ними. */
+.st-root .st-approval-head { position: sticky; top: 0; z-index: 1; padding-bottom: 6px; background: var(--bg-2); }
+.st-root .st-approval-head .st-about { max-height: 4.8em; overflow-y: auto; overflow-wrap: anywhere; }
+.st-root .st-approval .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.st-root .st-lines { font-size: 12px; color: var(--warn); }
+:is(.st-root, .st-dialog) .st-note { font-size: 12px; color: var(--text-3); text-align: center; }
+.st-root .st-err { font-size: 13px; color: var(--err); }
+.st-root .st-raw { margin: 4px 0 0; font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-root .st-usage { font-size: 11px; color: var(--text-3); font-family: var(--mono); }
+.st-root .st-think { font-size: 12px; color: var(--text-3); }
+.st-root .st-art { display: inline-flex; gap: 6px; padding: 5px 10px; margin: 3px 0; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg-3); color: var(--text); cursor: pointer; font: inherit; font-size: 12.5px; }
+.st-root .st-art:hover { border-color: var(--accent); }
+
+/* Текст длиннее одного показа, общее для всех md(): чат хаба, Sky, лаборатория, Студия. */
+.md .md-cut { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0; padding: 6px 10px; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--text-3); font-size: 12px; }
+.md pre.md-rest { padding: 8px 12px; font: 12px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* композер */
+.st-root .st-composer { position: relative; flex: none; border-top: 1px solid var(--line); padding: 8px 12px 10px; }
+.st-root .st-composer.drop { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.st-root .st-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; max-height: 64px; overflow-y: auto; }
+.st-root .st-chips:empty { display: none; }
+.st-root .st-agent { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--text); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 4px 2px 12px; max-width: 100%; }
+.st-root .st-agent[hidden] { display: none; }
+.st-root .st-agent small { color: var(--text-3); }
+.st-root .st-agent .st-icon { width: 24px; height: 24px; }
+.st-root .st-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 12px; background: var(--bg-3); font-size: 11.5px; }
+.st-root .st-chip button { border: 0; background: none; color: var(--text-3); cursor: pointer; }
+.st-root .st-input { width: 100%; resize: none; min-height: 44px; max-height: 200px; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--bg-input); color: var(--text); font: inherit; font-size: 13.5px; }
+.st-root .st-tools { display: flex; align-items: center; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.st-root .st-tools .grow { flex: 1; }
+:is(.st-root, .st-dialog) .st-icon { min-width: 30px; height: 30px; padding: 0 7px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--bg-2); color: var(--text-2); cursor: pointer; font: inherit; font-size: 13px; }
+:is(.st-root, .st-dialog) .st-icon:hover { color: var(--text); border-color: var(--accent); }
+:is(.st-root, .st-dialog) .st-icon.on { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+:is(.st-root, .st-dialog) .st-icon.rec { background: color-mix(in srgb, var(--err) 25%, var(--bg-2)); border-color: var(--err); animation: st-beat 1s ease-in-out infinite; }
+:is(.st-root, .st-dialog) .st-icon:disabled { opacity: .45; cursor: not-allowed; }
+.st-root .st-palette { position: absolute; left: 12px; right: 12px; bottom: calc(100% - 2px); z-index: 6; max-height: 280px; overflow-y: auto; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 9px; box-shadow: 0 -8px 24px rgba(0, 0, 0, .3); }
+.st-root .st-palette button { display: flex; gap: 10px; width: 100%; padding: 6px 10px; border: 0; background: none; color: var(--text); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.st-root .st-palette button.sel, .st-root .st-palette button:hover { background: var(--accent-soft); }
+.st-root .st-palette b { font-family: var(--mono); white-space: nowrap; }
+.st-root .st-palette span { color: var(--text-3); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-root .st-palette i { font-style: normal; font-family: var(--mono); color: var(--text-3); white-space: nowrap; }
+.st-root .st-palette em { margin-left: auto; font-style: normal; font-size: 10.5px; color: var(--text-3); white-space: nowrap; }
+
+/* модели OpenCode: каталог на десятки строк показывается целиком, без внутренней прокрутки */
+.st-dialog .st-skill-off.st-go-list { max-height: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.st-dialog .st-skill-off.st-go-list label { font-size: 12px; }
+.st-dialog #goFind { flex: 0 1 180px; min-width: 0; }
+
+/* свой режим работы */
+.st-dialog .st-mode-branch { display: flex; flex-direction: column; gap: 6px; padding: 10px; margin: 10px 0; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); }
+.st-dialog .st-mode-branch > .btn { align-self: flex-start; }
+.st-dialog .st-mode-seat { display: grid; grid-template-columns: minmax(90px, 1fr) repeat(auto-fit, minmax(130px, 1fr)); align-items: center; gap: 6px; font-size: 12px; }
+.st-dialog .st-mode-seat b { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text); }
+.st-dialog .st-mode-plan { padding-top: 4px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.st-dialog #mdName { flex: 1; min-width: 0; }
+
+/* готовые схемы */
+.st-dialog .st-tpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.st-dialog .st-tpl { display: flex; flex-direction: column; gap: 5px; padding: 10px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); }
+.st-dialog .st-tpl .btn { margin-top: auto; }
+.st-dialog .st-tpl-map { width: 100%; height: auto; }
+.st-dialog .st-tpl-seats { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--text-2); }
+.st-dialog .st-tpl-map line { stroke: var(--line-2); stroke-width: 1.5; }
+.st-dialog .st-tpl-map circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.st-dialog .st-tpl-map circle.w { fill: color-mix(in srgb, var(--signal) 30%, transparent); stroke: var(--signal); }
+
+/* правая панель и окно настроек */
+.st-root .st-pane-tabs, .st-dialog .st-dlg-tabs { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.st-root .st-pane-tabs button, .st-dialog .st-dlg-tabs button { border: 0; border-radius: 6px; background: none; color: var(--text-3); padding: 5px 9px; cursor: pointer; font: inherit; font-size: 12px; }
+.st-root .st-pane-tabs button.active, .st-dialog .st-dlg-tabs button.active { background: var(--accent-soft); color: var(--text); }
+.st-root .st-pane-body { flex: 1; min-height: 0; overflow: auto; padding: 10px; font-size: 13px; }
+.st-root .st-pane-body pre { font: 11.5px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+:is(.st-root, .st-dialog) .st-row { display: flex; align-items: center; gap: 6px; padding: 5px 2px; flex-wrap: wrap; }
+:is(.st-root, .st-dialog) .st-row .grow { flex: 1; min-width: 80px; }
+.st-root .st-file { display: block; width: 100%; padding: 3px 6px; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; border-radius: 5px; }
+.st-root .st-file:hover { background: var(--bg-3); }
+.st-root .st-frame { width: 100%; height: 62vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.st-root .st-screen { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; cursor: crosshair; }
+.st-dialog { margin: auto; width: min(760px, 94vw); max-height: 86vh; min-width: min(360px, 94vw); min-height: 220px; max-width: 96vw; overflow: auto; resize: both; padding: 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-1); color: var(--text); }
+.st-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+.st-dialog .st-dlg-head { display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.st-dialog .st-dlg-head h3 { margin: 0; flex: 1; font-size: 15px; }
+.st-dialog .st-dlg-body { padding: 12px 14px; max-height: 66vh; overflow: auto; font-size: 13px; }
+.st-dialog .st-dlg-body input, .st-dialog .st-dlg-body textarea, .st-dialog .st-dlg-body select { background: var(--bg-input); color: var(--text); border: 1px solid var(--line-2); border-radius: 6px; font: inherit; padding: 5px 7px; box-sizing: border-box; }
+.st-dialog .st-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.st-dialog .st-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-3); }
+.st-dialog .st-form .wide { grid-column: 1 / -1; }
+.st-dialog .st-item { display: flex; align-items: center; gap: 8px; padding: 6px 2px; border-bottom: 1px solid var(--line); }
+.st-dialog .st-item div { flex: 1; min-width: 0; }
+.st-dialog .st-item b { font-family: var(--mono); font-size: 12.5px; }
+.st-dialog .st-item p { margin: 1px 0 0; color: var(--text-3); font-size: 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.st-dialog .st-skill-text { max-height: 40vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 12px; }
+.st-dialog .st-skill-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; margin: 8px 0 4px; font-size: 12px; }
+.st-dialog .st-skill-info dt { font-family: var(--mono); color: var(--text-3); }
+.st-dialog .st-skill-info dd { margin: 0; overflow-wrap: anywhere; }
+.st-dialog .st-skill-off { display: flex; flex-wrap: wrap; gap: 4px 12px; max-height: 160px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.st-dialog .st-skill-off label { flex-direction: row; align-items: center; font-family: var(--mono); }
+.st-dialog .st-file { display: block; width: 100%; padding: 3px 2px; border: 0; background: none; color: var(--text); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.st-dialog .st-file:hover { background: var(--accent-soft); }
+
+/* Панель третьей колонкой: рамка 2 + 240 + 320 + 38% внутренней ширины, то есть от 906 px. Уже список уступает ей место и открывается поверх кнопкой ☰. */
+@container st-wrap (max-width: 905px) {
+  .st-root.pane-open { grid-template-columns: minmax(0, 1fr) var(--st-pane-w, minmax(320px, 42%)); }
+  .st-root.pane-open .st-side { display: none; }
+  .st-root.pane-open .st-head [data-st="side"] { display: inline-block; }
+  .st-root.pane-open.side-open .st-side { display: flex; position: absolute; inset: 0 auto 0 0; z-index: 8; width: min(300px, 80%); }
+  .st-root.pane-open.side-open .st-scrim { display: block; }
+  .st-root.pane-open.side-open .st-side-close { display: inline-block; flex: none; }
+}
+/* Узкая Студия, порог в StudioUI.fitBrain: внутренняя ширина от 640 px оставляет основной колонке рядом с панелью 320 px. Уже панель открывается поверх всего. */
+@container st-wrap (max-width: 641px) {
+  .st-root, .st-root.pane-open { grid-template-columns: minmax(0, 1fr); height: var(--st-h, calc(100dvh - 130px)); }
+  .st-root .st-side, .st-root.pane-open .st-side { display: none; }
+  .st-root .st-head [data-st="side"] { display: inline-block; }
+  .st-root.side-open .st-side { display: flex; position: absolute; inset: 0 auto 0 0; z-index: 8; width: min(300px, 80%); }
+  .st-root.side-open .st-scrim { display: block; }
+  .st-root.side-open .st-side-close { display: inline-block; flex: none; }
+  .st-root.pane-open .st-pane { position: absolute; inset: 0; z-index: 9; }
+  .st-root .st-split[data-split="side"], .st-root .st-split[data-split="pane"] { display: none; }
+  .st-root .st-head h2 { min-width: 70px; }
+  .st-root #stHint { display: none; }
+  .st-root .st-map { flex-basis: 190px; }
+  .st-root .st-brain { position: static; }
+  .st-root .st-input { max-height: 120px; }
+  .st-root .st-inspect { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: calc(100% - 16px); overflow-y: auto; box-sizing: border-box; }
+}
+/* Затемнение под открытым списком: тап по нему закрывает список и не доходит до кнопок ленты и поля ввода. */
+.st-root .st-scrim { position: absolute; inset: 0; z-index: 7; background: rgba(0, 0, 0, .45); cursor: pointer; }

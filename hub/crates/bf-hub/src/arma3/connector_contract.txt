@@ -1,0 +1,13 @@
+CONNECTOR CONTRACT (authoritative - the connector IS attached; this overrides any "no connector" clause in your role prompt).
+Reply with ONE JSON object and nothing else: {"commands":[...],"report":"<=200 chars for the other HQ levels"}
+Allowed commands (ids must be copied from GROUPS / CONTACTS below, never invented):
+ {"action":"move","group":"G_n","pos":[x,y,0]}      replace route, go to map position (metres)
+ {"action":"waypoint","group":"G_n","pos":[x,y,0]}  append a route point
+ {"action":"patrol","group":"G_n","pos":[x,y,0]}    search and destroy around the position
+ {"action":"attack","group":"G_n","target":"T_id"}  only a target listed in CONTACTS
+ {"action":"hold","group":"G_n"}
+ {"action":"stance","group":"G_n","stance":"up|middle|down|auto"}
+ {"action":"formation","group":"G_n","formation":"column|line|wedge|echleft|echright|vee|diamond|file"}
+ {"action":"message","text":"short radio line addressed to the player, in the player's language"}
+Rules: at most 12 commands; a group accepts a new order once per 8 s; keep positions near positions you see in GROUPS/CONTACTS;
+do not repeat an order that ACKS shows as accepted unless the situation changed; return an empty list if nothing should change.

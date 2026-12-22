@@ -1,0 +1,103 @@
+/* «Чат ИИ» → рабочая среда (work.js): палитра команд, очередь, план, diff, строка режима, вкладка «Изменения» */
+.cl-compose { position: relative; }
+.wk-palette { position: absolute; left: max(16px, calc((100% - 820px) / 2)); right: max(16px, calc((100% - 820px) / 2)); bottom: calc(100% - 4px); max-height: min(46vh, 380px); overflow-y: auto;
+  background: var(--bg-1); border: 1px solid var(--line-2); border-radius: 12px; padding: 4px; box-shadow: 0 -8px 30px rgba(0, 0, 0, .35); z-index: 6; }
+.wk-opt { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; font: inherit; color: var(--text-2); background: none; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.wk-opt.on, .wk-opt:hover { background: var(--bg-3); color: var(--text); }
+.wk-opt b { font-weight: 600; white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.wk-opt i { font-style: normal; color: var(--text-3); font-size: 12px; white-space: nowrap; }
+.wk-opt span { color: var(--text-3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.wk-none { padding: 8px 10px; color: var(--text-3); font-size: 12px; }
+
+.wk-queue { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 12px; color: var(--text-3); }
+.wk-q { display: inline-flex; gap: 4px; align-items: center; max-width: 100%; background: var(--bg-2); border: 1px dashed var(--line-2); border-radius: 999px; padding: 3px 4px 3px 10px; color: var(--text-2); }
+.wk-q button { font: inherit; background: none; border: 0; color: var(--text-3); cursor: pointer; padding: 0 4px; }
+.wk-q button:hover { color: var(--text); }
+
+.wk-todo { margin-bottom: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-1); font-size: 13px; }
+.wk-todo summary { padding: 6px 10px; cursor: pointer; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-todo summary span { color: var(--text); }
+.wk-todo ol { list-style: none; margin: 0; padding: 2px 10px 8px; max-height: 30vh; overflow-y: auto; }
+.wk-todo li { display: flex; gap: 8px; padding: 2px 0; color: var(--text-2); }
+.wk-todo li i { font-style: normal; width: 14px; flex: none; color: var(--text-3); }
+.wk-todo li.done { color: var(--text-3); text-decoration: line-through; }
+.wk-todo li.done i { color: var(--ok); text-decoration: none; }
+.wk-todo li.in_progress { color: var(--text); font-weight: 600; }
+.wk-todo li.in_progress i { color: var(--signal); }
+
+.wk-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--text-3); }
+.wk-place { max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk-modes { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.wk-modes button { font: inherit; background: none; border: 0; color: var(--text-3); padding: 3px 9px; cursor: pointer; }
+.wk-modes button + button { border-left: 1px solid var(--line); }
+.wk-modes button:hover { color: var(--text); }
+.wk-modes button.on { background: var(--accent-soft); color: var(--text); }
+.wk-chg, .wk-help { font: inherit; background: none; border: 0; color: var(--text-3); cursor: pointer; padding: 0; }
+.wk-chg { color: var(--signal); }
+.wk-chg:hover, .wk-help:hover { color: var(--text); }
+
+.cl-msg.user { position: relative; }
+.wk-acts { position: absolute; right: 6px; bottom: -22px; display: flex; gap: 2px; opacity: 0; transition: opacity .12s; z-index: 1; }
+.cl-msg.user:hover .wk-acts, .wk-acts:focus-within { opacity: 1; }
+.wk-acts button { font: inherit; font-size: 13px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; color: var(--text-3); cursor: pointer; padding: 1px 6px; }
+.wk-acts button:hover { color: var(--text); border-color: var(--accent); }
+@media (hover: none) { .wk-acts { opacity: 1; position: static; justify-content: flex-end; margin-top: 6px; } }
+
+.wk-tool summary { align-items: baseline; }
+.wk-tool summary b { font-family: ui-monospace, Consolas, monospace; font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70%; }
+.wk-tool summary em { font-style: normal; margin-left: auto; color: var(--text-3); font-size: 11px; white-space: nowrap; }
+.wk-tool u, .wk-patch u { text-decoration: none; font-size: 12px; }
+.wk-tool u.add, .wk-patch u.add { color: var(--ok); }
+.wk-tool u.del, .wk-patch u.del { color: var(--err); }
+.wk-flat summary { cursor: default; list-style: none; }
+.wk-term { background: #0b0d12; }
+.wk-term summary b { color: #d6e2ff; }
+.wk-term pre { color: #c9d4e8; }
+:root[data-theme="light"] .wk-term { background: #f4f5f8; }
+:root[data-theme="light"] .wk-term summary b, :root[data-theme="light"] .wk-term pre { color: #1d2433; }
+.wk-out { max-height: 320px; }
+pre.wk-diff, .cl-tool pre.wk-diff { margin: 0; padding: 6px 0; border-top: 1px solid var(--line); font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre; overflow: auto; max-height: 360px; }
+.wk-diff span { display: block; padding: 0 10px; min-width: max-content; }
+.wk-diff .add { background: rgba(46, 160, 67, .16); }
+.wk-diff .del { background: rgba(248, 81, 73, .16); }
+.wk-diff .hunk { color: var(--text-3); background: var(--bg-2); }
+
+.wk-files { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 8px 0; }
+.wk-file { font: 12px ui-monospace, Consolas, monospace; background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--text-2); }
+.wk-file.st-A { border-color: var(--ok); }
+.wk-file.st-D { border-color: var(--err); }
+.wk-patch { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; background: var(--bg-1); }
+.wk-patch summary { padding: 6px 10px; cursor: pointer; font: 600 12.5px ui-monospace, Consolas, monospace; }
+.wk-patch pre.wk-diff { max-height: none; }
+#wkCommitMsg { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.wk-keys kbd, .wk-keys code { font: 12px ui-monospace, Consolas, monospace; background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+
+/* узкая основная колонка (открыта правая панель): шапка переносится на вторую строку, а не уезжает под панель */
+.cl-main { min-width: 0; }
+.cl-top { flex-wrap: wrap; row-gap: 6px; }
+.wk-diff span:empty::after { content: " "; }
+
+/* телефон: режимы прокручиваются в своей строке, таблица справки переносит описание */
+.wk-modes { max-width: 100%; overflow-x: auto; }
+.wk-modes button { white-space: nowrap; }
+.wk-keys { width: 100%; }
+.wk-keys td { text-align: left; vertical-align: top; white-space: normal; }
+.wk-keys td:first-child { width: 1%; padding-right: 12px; }
+.wk-keys code { white-space: normal; }
+
+/* сжатие контекста, терминал человека, подсветка кода */
+.wk-compact { border: 1px dashed var(--line-2); border-radius: 10px; background: var(--bg-1); font-size: 13px; }
+.wk-compact > summary { padding: 7px 10px; cursor: pointer; color: var(--text-2); }
+.wk-compact > .md, .wk-compact > .cl-muted { padding: 4px 12px 8px; }
+.wk-compact > pre { margin: 0 12px 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; font-size: 12px; overflow-y: auto; }
+.wk-cmd { margin-top: 8px; }
+.wk-cmd input { flex: 1; min-width: 0; font: 13px ui-monospace, Consolas, monospace; color: var(--text); background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.wk-prompt { font: 600 13px ui-monospace, Consolas, monospace; color: var(--ok); }
+.tk-c { color: #7d8799; font-style: italic; }
+.tk-s { color: #9ccc65; }
+.tk-n { color: #f5a97f; }
+.tk-k { color: #c792ea; }
+:root[data-theme="light"] .tk-c { color: #6a737d; }
+:root[data-theme="light"] .tk-s { color: #22863a; }
+:root[data-theme="light"] .tk-n { color: #b3541e; }
+:root[data-theme="light"] .tk-k { color: #6f42c1; }

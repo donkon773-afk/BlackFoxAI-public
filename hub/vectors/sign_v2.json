@@ -1,0 +1,719 @@
+{
+ "_": "Сгенерировано tools/rust_vectors.py из функций Python-хаба. Руками не править.",
+ "window_s": 600,
+ "now": 1797000000.0,
+ "method": "POST",
+ "target": "/control?x=1",
+ "body_b64": "eyJhY3Rpb24iOiAic2hlbGwifQ==",
+ "derive": [
+  {
+   "master_hex": "00112233445566778899aabbccddeeff0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "node_id": "pc_3070",
+   "kver": 1,
+   "k_node_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12",
+   "k_h2n_hex": "459b69e8f156f2dbca182636a3f95fea13f24d39c4de7e44e9fbbddc6941cb10",
+   "k_n2h_hex": "2670e5b95f31577ffcaf939e556465201e0107f11723f97c3350d9d3cda0644a"
+  },
+  {
+   "master_hex": "00112233445566778899aabbccddeeff0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "k_h2n_hex": "9ee8b59938b01a6d5d309842ad08dce4c0177f9a50328d93315e6a85984bbbad",
+   "k_n2h_hex": "ddb27e17074c88d18d4513496ac6b5a3778dcca240c891c8ed9180ea3933fbe7"
+  },
+  {
+   "master_hex": "00112233445566778899aabbccddeeff0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "node_id": "laptop",
+   "kver": 1,
+   "k_node_hex": "4da85be9e1c6688fe5c90b2c919e852127ef513ecc45f837c444657c1821e199",
+   "k_h2n_hex": "5ab9547397f4265d956846b146ad501fc30370ca0644478a269bbf1a56805260",
+   "k_n2h_hex": "0ca0051d601d701a951563bf386452c55a485a0e2d663c906155be3b62def782"
+  },
+  {
+   "master_hex": "00112233445566778899aabbccddeeff0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "node_id": "a",
+   "kver": 4294967296,
+   "k_node_hex": "413d292259b6f0a4d2722ce406a7d8ed89b89ccc993dd0ca5f0a10e26676ee93",
+   "k_h2n_hex": "55238c05a4b27530208c4984abacf5865e92f460fcea23cb61fca2c321ca308d",
+   "k_n2h_hex": "13451e12ec166346d9636a43665db516d67fd5406f20559fad31996e03c5e4e9"
+  }
+ ],
+ "canonical": [
+  {
+   "direction": "h2n",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "method": "POST",
+   "target": "/control",
+   "ts": "1797000000",
+   "nonce": "AAAAAAAAAAAAAAAAAAAAAA",
+   "body_b64": "eyJhY3Rpb24iOiAibmV0X3NwZWVkIn0=",
+   "canonical": "BFX2\nh2n\npc_3070\n2\nPOST\n/control\n1797000000\nAAAAAAAAAAAAAAAAAAAAAA\nc938d6277f75b2bfac79a57a8c659c75e1ae6591d17df6aea3520fa1c14e0cbb"
+  },
+  {
+   "direction": "n2h",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "method": "post",
+   "target": "/api/enroll/rotate?step=2&x=%D1%84",
+   "ts": "1797000001",
+   "nonce": "-_-_-_-_-_-_-_-_-_-_-_",
+   "body_b64": "",
+   "canonical": "BFX2\nn2h\npc_3070\n2\nPOST\n/api/enroll/rotate?step=2&x=%D1%84\n1797000001\n-_-_-_-_-_-_-_-_-_-_-_\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "direction": "h2n",
+   "node_id": "laptop",
+   "kver": 17,
+   "method": "GET",
+   "target": "/telemetry?full=1",
+   "ts": "5",
+   "nonce": "0123456789abcdefghijkl",
+   "body_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+   "canonical": "BFX2\nh2n\nlaptop\n17\nGET\n/telemetry?full=1\n5\n0123456789abcdefghijkl\n40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+  }
+ ],
+ "sign_headers": [
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "method": "POST",
+   "target": "/control",
+   "body_b64": "eyJhY3Rpb24iOiAibmV0X3NwZWVkIn0=",
+   "direction": "h2n",
+   "now": 1797000000.0,
+   "ts": null,
+   "nonce": null,
+   "random_hex": "9577086b7cf729e8fa615a3b549576f5",
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "lXcIa3z3Kej6YVo7VJV29Q",
+    "X-BF-Sig2": "86c060a233aae86814102a4e0075c516c7fa57e7a83c90208f6831734e951068"
+   }
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "method": "GET",
+   "target": "/telemetry?full=1",
+   "body_b64": "",
+   "direction": "h2n",
+   "now": 1797000000.0,
+   "ts": null,
+   "nonce": null,
+   "random_hex": "f167e398d24bcdf7fcccbb69a1fef712",
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "8WfjmNJLzff8zLtpof73Eg",
+    "X-BF-Sig2": "363344fb7061a64250fe65d07bbdef5c71a47409bd7e0aedcd18fc6be3e60514"
+   }
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "node_id": "pc_3070",
+   "kver": 2,
+   "method": "POST",
+   "target": "/api/node/report",
+   "body_b64": "0L7RgtGH0ZHRgiDRg9C30LvQsA==",
+   "direction": "n2h",
+   "now": 1797000000.0,
+   "ts": null,
+   "nonce": null,
+   "random_hex": "fb65cab6443ade0e4f00d788622354bc",
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "-2XKtkQ63g5PANeIYiNUvA",
+    "X-BF-Sig2": "75c0c0f889b567e350bc793c002afa0af95673d33d85b027f816ade91305e7d4"
+   }
+  },
+  {
+   "k_node_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12",
+   "node_id": "pc_3070",
+   "kver": 1,
+   "method": "put",
+   "target": "/models/a.gguf?part=3",
+   "body_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+   "direction": "h2n",
+   "now": 1797000000.0,
+   "ts": "1797000123",
+   "nonce": "Zm9vYmFyYmF6cXV4MDEyMw",
+   "random_hex": "",
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "1",
+    "X-BF-Ts": "1797000123",
+    "X-BF-Nonce": "Zm9vYmFyYmF6cXV4MDEyMw",
+    "X-BF-Sig2": "f2e17a8b22ad667bbc4c93df228594face58992c3953acb80a79feb701be2807"
+   }
+  }
+ ],
+ "verify": [
+  {
+   "name": "верная подпись",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "56tt_54ODaNkPyINB-8-Gg",
+    "X-BF-Sig2": "776eb6b25ddb9bf66b752d0f896c14c35c6c1a9b28fce50c392c1eb26afeba80"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "повтор того же запроса",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "56tt_54ODaNkPyINB-8-Gg",
+    "X-BF-Sig2": "776eb6b25ddb9bf66b752d0f896c14c35c6c1a9b28fce50c392c1eb26afeba80"
+   },
+   "ok": false,
+   "reason": "повтор запроса (nonce уже использован)",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "без запоминания nonce",
+   "direction": "h2n",
+   "remember": false,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "GxLc1tIoYGIYVrlpDpLlOg",
+    "X-BF-Sig2": "5b052af242ede636f19e44b2d2ec879f1cd564426c39f011703df1d109234156"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "без запоминания nonce — второй раз тоже проходит",
+   "direction": "h2n",
+   "remember": false,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "GxLc1tIoYGIYVrlpDpLlOg",
+    "X-BF-Sig2": "5b052af242ede636f19e44b2d2ec879f1cd564426c39f011703df1d109234156"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "нет заголовков",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {},
+   "ok": false,
+   "reason": "нет подписи v2",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "нет подписи",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "teMfadBsz3ljddSnIVDI6w"
+   },
+   "ok": false,
+   "reason": "нет подписи v2",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "другой узел",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "laptop",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "TTaH8ZkjYRhd4P5GSzairQ",
+    "X-BF-Sig2": "6619f2cd84938d9197f2ac2fa202b4298083a3e1476d45d0ea7a77cb803d6111"
+   },
+   "ok": false,
+   "reason": "запрос подписан для другого узла",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "личности узла нет",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "UU8Tmk_EDz5loCiKgg-ZJw",
+    "X-BF-Sig2": "a17b81245778de9b132c9b4db19ff1654045720730b2e4b416b7b735f735f72d"
+   },
+   "ok": false,
+   "reason": "запрос подписан для другого узла",
+   "creds": null
+  },
+  {
+   "name": "версия ключа не число",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "два",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "BsNK3BYMZir_13xaOLSn6w",
+    "X-BF-Sig2": "bfa79de93605ce559810ad2c8bca5bb01e57cab4b68f9cf291feb02f63172393"
+   },
+   "ok": false,
+   "reason": "некорректные версия ключа или метка времени",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "метка не число",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000.5",
+    "X-BF-Nonce": "nwiRLnQSkPg8wjFjBG5tQg",
+    "X-BF-Sig2": "5cd1eaeb7589d2d1bdc612daad7cb0d1770e52f8b4ecdbe12ae7e8b3c8f7dac8"
+   },
+   "ok": false,
+   "reason": "некорректные версия ключа или метка времени",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "неизвестная версия ключа",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "3",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "LOxou7MBJg1WOBVNQ_PRSw",
+    "X-BF-Sig2": "1ca8b721f4dd4b43fa578310ed13f7bcbe2140463262f5051281f8c61c02a1d6"
+   },
+   "ok": false,
+   "reason": "версия ключа 3 не действует",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "прежний ключ на срок замены",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "1",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "feJ8f8KD57G2UpBSP8wm0A",
+    "X-BF-Sig2": "45a3c7b562dacffa5f6446294eb0a6c6a8aa308c7537b9050356d538bcef73b0"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "прежний ключ после срока замены",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "1",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "lZhpXEegSIBkbPLRyfejHA",
+    "X-BF-Sig2": "7ea178783121a3a74bba0cccf09c14dc90099afd9c7fcc828fec7e2cc3e09823"
+   },
+   "ok": false,
+   "reason": "версия ключа 1 не действует",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1796999999.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "прежнего ключа нет",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "1",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "i8uXwE0J25iZZdzFR5avHA",
+    "X-BF-Sig2": "f700701ac98ba03bf84677704c77a2dd2746e4072f5eb9f72a94fb184bc551c9"
+   },
+   "ok": false,
+   "reason": "версия ключа 1 не действует",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": null,
+    "prev_until": null,
+    "k_node_prev_hex": null
+   }
+  },
+  {
+   "name": "версия с ведущими нулями",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "002",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "1WXIFnr83OxxAHvraF5vdQ",
+    "X-BF-Sig2": "7b2c55ec09bee2022a5076e0e88870f173b5fe6c2df1d86eabbff998bd38bfb4"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "метка на краю окна",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1796999400",
+    "X-BF-Nonce": "1nPPQ0aZIPqx70YN6PjtGQ",
+    "X-BF-Sig2": "2a86c3c1282cedfd57612a1b60922098a3ba19051a7d869d3d37f528a38d9815"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "метка за окном",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1796999399",
+    "X-BF-Nonce": "q2Xn-ao8qs0RZnF1PUnV3w",
+    "X-BF-Sig2": "9d0a8a517edfff1ae000bd98bd8e77115d0af90f5aae7acfc904533f671fac82"
+   },
+   "ok": false,
+   "reason": "метка времени устарела на 601 с (проверьте часы)",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "метка из будущего за окном",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000700",
+    "X-BF-Nonce": "MZHELDLhO85rV7I-pzc-1A",
+    "X-BF-Sig2": "2497afa969eff8979ca7f358e01d3adfb2a738eb83fee12418c563f19aed00c5"
+   },
+   "ok": false,
+   "reason": "метка времени устарела на 700 с (проверьте часы)",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "nonce короче 22 знаков",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "short",
+    "X-BF-Sig2": "097d3cf2a6723fa8814b80ddfe1e9c598643cc3005b9c794d643686ac14662fb"
+   },
+   "ok": false,
+   "reason": "некорректный nonce",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "nonce с чужим знаком",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "AAAAAAAAAAAAAAAAAAAAA+",
+    "X-BF-Sig2": "b9fe1c2144184d5b9a55a1e863f631c23c5c8a04487f2dc9bf0f49da1b6b1918"
+   },
+   "ok": false,
+   "reason": "некорректный nonce",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "подпись не совпадает",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "ySdj9iRwd7LdXYA_1vb3lQ",
+    "X-BF-Sig2": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "подпись другим ключом",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "qOk3xDD5uZiI-YbWLkswZw",
+    "X-BF-Sig2": "ac857a635a0a6a202b8ec6878a879fbfcbea227acb5d0b066b69beced9b0c2a9"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "подпись другого направления",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "S94MH_CgOl8yozsvqjFlUw",
+    "X-BF-Sig2": "b09bcf7f0cd4c89d5717a959ac608317d396f633853576770724cb3ae1c040f8"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "n2h проверяется как n2h",
+   "direction": "n2h",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "2KxgeZliLLYsshUoGhBxlw",
+    "X-BF-Sig2": "3a7ed60cecc74c22e1505aaa0a5296dbfd6cc2ac7c87aae34d6df8032ad77ed3"
+   },
+   "ok": true,
+   "reason": "",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "подпись другого target (query входит в подпись)",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "ZdZc5avCr_Gx3hKJbJtgog",
+    "X-BF-Sig2": "a76bde81bb5121ef04e68f2ccc4d58e07e12fce327d3af66a3c83a81a432bab6"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  },
+  {
+   "name": "подпись другого тела",
+   "direction": "h2n",
+   "remember": true,
+   "headers": {
+    "X-BF-Node": "pc_3070",
+    "X-BF-Kver": "2",
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "GWV6BcFEo1Nw0kA7_A-Gjg",
+    "X-BF-Sig2": "b03e02bcb6c2883995a72593f151cb19be727014a11aa574c12810c3f65137e5"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает",
+   "creds": {
+    "node_id": "pc_3070",
+    "kver": 2,
+    "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+    "kver_prev": 1,
+    "prev_until": 1797003600.0,
+    "k_node_prev_hex": "2bbf57c189a88c7863f46c0cf69ef4f8b179e4d30ceff26903b159db40f56f12"
+   }
+  }
+ ]
+}

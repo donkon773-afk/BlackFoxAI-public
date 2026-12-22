@@ -1,0 +1,4 @@
+# Windows: C-рантайм (vcruntime140.dll) вшивается в каждый exe. Иначе bf-agent.exe, который хаб раздаёт узлам,
+# на машине без Visual C++ Redistributable не стартует (0xC0000135, DLL не найдена).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

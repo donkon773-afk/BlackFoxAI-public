@@ -1,0 +1,1440 @@
+{
+ "_": "Сгенерировано tools/rust_defaults.py из hub_server. Руками не править.",
+ "value": {
+  "profiles": [
+   {
+    "key": "claude-fable-5-2",
+    "match": "fable",
+    "scores": {
+     "code": 10,
+     "reason": 10,
+     "review": 10,
+     "research": 9,
+     "write": 9,
+     "fast": 4,
+     "longctx": 8
+    },
+    "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40).",
+    "best_for": [
+     "самые трудные задачи",
+     "сложный код и архитектура",
+     "аудит важных ответов"
+    ],
+    "bench": {
+     "hle": 73.2,
+     "hle_tools": 74.2,
+     "frontiercode_2_0": 49.1,
+     "frontierswe_v2": 69.9,
+     "automationbench": 51.4,
+     "terminal_bench_science": 74.6,
+     "wandr": 82.1,
+     "osworld_2_1_offline": 89.3
+    },
+    "context_k": 1000,
+    "speed_tps": 112,
+    "price": [
+     8.0,
+     40.0
+    ],
+    "sources": [
+     "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+     "https://artificialanalysis.ai/models/claude-fable-5-2",
+     "https://benchlm.ai/compare/claude-fable-5-2-vs-claude-opus-5-5"
+    ]
+   },
+   {
+    "key": "claude-opus-5-5",
+    "match": "opus|cli:claude\\|default\\|",
+    "scores": {
+     "code": 9,
+     "reason": 9,
+     "review": 10,
+     "research": 8,
+     "write": 9,
+     "fast": 5,
+     "longctx": 8
+    },
+    "summary": "Claude Opus 5.5 — агентный код (Terminal-Bench 4.0 66,4), управление компьютером (OSWorld 2.1 87,2), суждение в открытых задачах.",
+    "best_for": [
+     "координация команды моделей",
+     "аудит и проверка",
+     "тексты и документы"
+    ],
+    "bench": {
+     "terminal_bench_4": 66.4,
+     "hle": 64.4,
+     "hle_tools": 67.7,
+     "frontiercode_1_1": 54.4,
+     "frontiercode_2_0": 45.5,
+     "frontierswe_v2": 62.3,
+     "cursorbench_4": 57.8,
+     "gdpval_aa_v2_1": 1846
+    },
+    "context_k": 1000,
+    "speed_tps": 117,
+    "price": [
+     4.0,
+     20.0
+    ],
+    "sources": [
+     "https://www.anthropic.com/news/claude-opus-5-5",
+     "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+     "https://www.morphllm.com/claude-benchmarks"
+    ]
+   },
+   {
+    "key": "claude-sonnet-5-5",
+    "match": "sonnet",
+    "scores": {
+     "code": 10,
+     "reason": 8,
+     "review": 8,
+     "research": 7,
+     "write": 8,
+     "fast": 7,
+     "longctx": 8
+    },
+    "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с.",
+    "best_for": [
+     "написание кода",
+     "агентная работа",
+     "основная модель на каждый день"
+    ],
+    "bench": {
+     "terminal_bench_4": 70.6,
+     "hle": 56.9,
+     "hle_tools": 64.5,
+     "frontiercode_1_1": 52.1,
+     "cursorbench_4": 55.5,
+     "gdpval_aa_v2_1": 1844,
+     "aa_briefcase": 1811,
+     "osworld_2_1_partial": 80.1
+    },
+    "context_k": 1000,
+    "speed_tps": 147,
+    "price": [
+     2.0,
+     10.0
+    ],
+    "sources": [
+     "https://www.anthropic.com/news/claude-sonnet-5-5",
+     "https://www.anthropic.com/news/claude-haiku-5-5",
+     "https://artificialanalysis.ai/models/claude-sonnet-5-5"
+    ]
+   },
+   {
+    "key": "claude-haiku-5-5",
+    "match": "haiku",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 5,
+     "research": 5,
+     "write": 6,
+     "fast": 10,
+     "longctx": 6
+    },
+    "summary": "Claude Haiku 5.5 — самая быстрая (~257 т/с) и дешёвая ($0,10/$0,50) модель крупной лаборатории.",
+    "best_for": [
+     "быстрые ответы",
+     "исполнитель частей",
+     "сортировка и классификация"
+    ],
+    "bench": {
+     "terminal_bench_4": 39.2,
+     "hle": 45.9,
+     "hle_tools": 57.4,
+     "frontiercode_1_1": 46.4,
+     "gdpval_aa_v2_1": 1620,
+     "osworld_2_1_offline": 72.4,
+     "chartography": 46.4,
+     "aa_index": 36
+    },
+    "context_k": 1000,
+    "speed_tps": 257,
+    "price": [
+     0.1,
+     0.5
+    ],
+    "sources": [
+     "https://www.anthropic.com/news/claude-haiku-5-5",
+     "https://artificialanalysis.ai/models/claude-haiku-5-5"
+    ]
+   },
+   {
+    "key": "gpt-6-astra",
+    "match": "astra",
+    "scores": {
+     "code": 8,
+     "reason": 10,
+     "review": 9,
+     "research": 10,
+     "write": 7,
+     "fast": 2,
+     "longctx": 9
+    },
+    "summary": "GPT-6 Astra — математика (FrontierMath T4 97,6), GPQA 96,0, поиск (BrowseComp 91,5), длинный контекст (MRCR 96,3). Медленная (~43 т/с) и дорогая.",
+    "best_for": [
+     "математика и точные расчёты",
+     "глубокий поиск",
+     "сложные рассуждения"
+    ],
+    "bench": {
+     "terminal_bench_4": 57.7,
+     "gpqa_diamond": 96.0,
+     "hle_tools": 57.2,
+     "browsecomp": 91.5,
+     "mrcr": 96.3,
+     "deepswe": 74.1,
+     "agents_last_exam": 59.3,
+     "osworld_2_0": 72.6
+    },
+    "context_k": 1050,
+    "speed_tps": 43,
+    "price": [
+     10.0,
+     50.0
+    ],
+    "sources": [
+     "https://www.vellum.ai/md/blog/gpt-6-astra-benchmarks-explained",
+     "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+     "https://artificialanalysis.ai/models/gpt-6-astra"
+    ]
+   },
+   {
+    "key": "gpt-6.1-sol",
+    "match": "gpt-6\\.1-sol",
+    "scores": {
+     "code": 9,
+     "reason": 8,
+     "review": 7,
+     "research": 7,
+     "write": 7,
+     "fast": 3,
+     "longctx": 8
+    },
+    "summary": "GPT-6.1 Sol — лучший DeepSWE у OpenAI (75,2) за 1/5 цены Astra; долгий первый токен.",
+    "best_for": [
+     "агентный код",
+     "тяжёлая модель для кода"
+    ],
+    "bench": {
+     "deepswe": 75.2,
+     "osworld_2_0_offline": 71.4,
+     "gdp_pdf": 32.0,
+     "automationbench": 36.0,
+     "aa_index": 55
+    },
+    "context_k": 1050,
+    "speed_tps": 49,
+    "price": [
+     2.0,
+     10.0
+    ],
+    "sources": [
+     "https://openai.com/index/introducing-gpt-6-1-sol/",
+     "https://www.vellum.ai/md/blog/gpt-6-1-sol-benchmarks-explained",
+     "https://artificialanalysis.ai/models/gpt-6-1-sol"
+    ]
+   },
+   {
+    "key": "gpt-6.1-terra",
+    "match": "terra",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 9,
+     "research": 7,
+     "write": 7,
+     "fast": 6,
+     "longctx": 7
+    },
+    "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5).",
+    "best_for": [
+     "независимый аудитор",
+     "картинки и графики",
+     "проверка фактов"
+    ],
+    "bench": {
+     "mmmu": 85.5,
+     "agents_last_exam": 60.0,
+     "agents_last_exam_v1_1": 69.8,
+     "osworld_2_1_offline": 74.2,
+     "automationbench_aa": 60.2,
+     "chartography": 63.2,
+     "terminal_bench_science": 58.3,
+     "hle_diamond": 47.3
+    },
+    "context_k": 1050,
+    "speed_tps": 71,
+    "price": [
+     1.0,
+     5.0
+    ],
+    "sources": [
+     "https://emergent.sh/learn/gpt-6-1-terra-benchmarks",
+     "https://benchlm.ai/blog/posts/gpt-6-models-compared",
+     "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+    ]
+   },
+   {
+    "key": "gpt-6-sol",
+    "match": "gpt-6-sol",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 6,
+     "research": 6,
+     "write": 7,
+     "fast": 7,
+     "longctx": 7
+    },
+    "summary": "GPT-6 Sol — предыдущая Sol, быстрее 6.1 (~124 т/с); устаревает.",
+    "best_for": [
+     "запасная модель"
+    ],
+    "bench": {
+     "deepswe": 68.8,
+     "agents_last_exam": 56.4,
+     "frontiercode_1_1": 49.3,
+     "osworld_2_0_offline": 64.4,
+     "gdpval_aa_v2_1": 1487,
+     "aa_index": 44
+    },
+    "context_k": 1050,
+    "speed_tps": 124,
+    "price": [
+     2.0,
+     10.0
+    ],
+    "sources": [
+     "https://benchlm.ai/blog/posts/gpt-6-models-compared",
+     "https://www.anthropic.com/news/claude-sonnet-5-5",
+     "https://artificialanalysis.ai/models/gpt-6-sol"
+    ]
+   },
+   {
+    "key": "gpt-6-luna",
+    "match": "gpt-6-luna",
+    "scores": {
+     "code": 6,
+     "reason": 4,
+     "review": 2,
+     "research": 4,
+     "write": 5,
+     "fast": 8,
+     "longctx": 5
+    },
+    "summary": "GPT-6 Luna — дешёвая, DeepSWE 66,6, но много галлюцинаций (79%): не ставить проверяющей.",
+    "best_for": [
+     "дешёвый исполнитель простого кода"
+    ],
+    "bench": {
+     "terminal_bench_4": 16.4,
+     "deepswe": 66.6,
+     "frontiercode_1_1": 42.4,
+     "osworld_2_1_offline": 48.9,
+     "gdpval_aa_v2_1": 1437,
+     "chartography": 29.1,
+     "aa_index": 28
+    },
+    "context_k": 1050,
+    "speed_tps": 103,
+    "price": [
+     0.1,
+     0.5
+    ],
+    "sources": [
+     "https://benchlm.ai/blog/posts/gpt-6-models-compared",
+     "https://www.anthropic.com/news/claude-haiku-5-5",
+     "https://artificialanalysis.ai/models/gpt-6-luna"
+    ]
+   },
+   {
+    "key": "gpt-5.6-sol",
+    "match": "gpt-5\\.6-sol",
+    "scores": {
+     "code": 7,
+     "reason": 8,
+     "review": 7,
+     "research": 9,
+     "write": 7,
+     "fast": 6,
+     "longctx": 7
+    },
+    "summary": "GPT-5.6 Sol — сильная модель прошлого поколения: GPQA 94,1, BrowseComp 90,4.",
+    "best_for": [
+     "поиск",
+     "запасная универсальная"
+    ],
+    "bench": {
+     "swe_bench_pro": 64.6,
+     "terminal_bench_2": 88.8,
+     "terminal_bench_4": 37.3,
+     "gpqa_diamond": 94.1,
+     "hle": 44.5,
+     "hle_tools": 58.0,
+     "browsecomp": 90.4,
+     "mmmu": 83.0
+    },
+    "context_k": 1000,
+    "speed_tps": 102,
+    "price": [
+     4.0,
+     20.0
+    ],
+    "sources": [
+     "https://huggingface.co/zai-org/GLM-5.3",
+     "https://huggingface.co/moonshotai/Kimi-K3",
+     "https://www.vellum.ai/md/blog/gpt-6-astra-benchmarks-explained"
+    ]
+   },
+   {
+    "key": "gpt-5.6-luna",
+    "match": "gpt-5\\.6-luna",
+    "scores": {
+     "code": 4,
+     "reason": 4,
+     "review": 3,
+     "research": 4,
+     "write": 5,
+     "fast": 8,
+     "longctx": 5
+    },
+    "summary": "GPT-5.6 Luna — дешёвая и быстрая; официальных цифр почти нет.",
+    "best_for": [
+     "простые ответы"
+    ],
+    "bench": {
+     "aa_index": 24
+    },
+    "context_k": 1000,
+    "speed_tps": 105,
+    "price": [
+     0.2,
+     1.2
+    ],
+    "sources": [
+     "https://artificialanalysis.ai/models/gpt-5-6-luna"
+    ]
+   },
+   {
+    "key": "gemini-4-carbon",
+    "match": "gemini-4-carbon",
+    "scores": {
+     "code": 8,
+     "reason": 9,
+     "review": 8,
+     "research": 8,
+     "write": 8,
+     "fast": 4,
+     "longctx": 10
+    },
+    "summary": "Gemini 4 Carbon — сильнейший Gemini (индекс AA 60), лидер длинного контекста (GraphWalks 1M 96,2), кибербезопасность. ~64 т/с.",
+    "best_for": [
+     "длинные документы и большие кодовые базы",
+     "аудит не от Anthropic",
+     "мультимодальность"
+    ],
+    "bench": {
+     "terminal_bench_4": 65.2,
+     "frontierswe_v2": 61.2,
+     "frontiercode_2_0": 41.1,
+     "swe_sweep": 9.6,
+     "agents_last_exam": 77.4,
+     "osworld_2_1_offline": 81.5,
+     "automationbench": 53.9,
+     "graphwalks_256k_1m": 96.2
+    },
+    "context_k": 1000,
+    "speed_tps": 64,
+    "price": [
+     2.0,
+     10.0
+    ],
+    "sources": [
+     "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+     "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+     "https://aistudio.google.com/docs/pricing"
+    ]
+   },
+   {
+    "key": "gemini-4-hydrogen",
+    "match": "gemini-4-hydrogen",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 6,
+     "research": 7,
+     "write": 7,
+     "fast": 9,
+     "longctx": 9
+    },
+    "summary": "Gemini 4 Hydrogen — быстрый (~175 т/с) и недорогой ($1,5/$7,5), индекс AA 54 — выше Argon; есть бесплатный уровень.",
+    "best_for": [
+     "исполнитель частей",
+     "быстрые ответы с длинным контекстом"
+    ],
+    "bench": {
+     "terminal_bench_4": 57.0,
+     "swe_sweep": 13.5,
+     "agents_last_exam": 71.6,
+     "automationbench_aa": 76.1,
+     "osworld_2_1_offline": 77.6,
+     "chartography": 66.6,
+     "terminal_bench_science": 51.4,
+     "hle_diamond": 58.8
+    },
+    "context_k": 1000,
+    "speed_tps": 173,
+    "price": [
+     1.5,
+     7.5
+    ],
+    "sources": [
+     "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+     "https://aistudio.google.com/docs/pricing",
+     "https://artificialanalysis.ai/models/gemini-4-hydrogen"
+    ]
+   },
+   {
+    "key": "gemini-4-argon",
+    "match": "gemini-4-argon",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 6,
+     "research": 6,
+     "write": 7,
+     "fast": 4,
+     "longctx": 9
+    },
+    "summary": "Gemini 4 Argon — по цене Carbon, по силе ниже Hydrogen (индекс AA 50): невыгоден.",
+    "best_for": [
+     "длинные задачи с экономией токенов"
+    ],
+    "bench": {
+     "terminal_bench_4": 57.1,
+     "frontierswe_v2": 55.0,
+     "swe_sweep": 4.3,
+     "agents_last_exam": 69.0,
+     "osworld_2_1_offline": 74.7,
+     "automationbench": 51.3,
+     "graphwalks_256k_1m": 84.2,
+     "terminal_bench_science": 52.9
+    },
+    "context_k": 1000,
+    "speed_tps": 66,
+    "price": [
+     2.0,
+     10.0
+    ],
+    "sources": [
+     "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+     "https://aistudio.google.com/docs/pricing",
+     "https://artificialanalysis.ai/models/gemini-4-argon"
+    ]
+   },
+   {
+    "key": "gemini-3-pro",
+    "match": "gemini-3(?:\\.\\d)?-pro|gemini-pro-latest",
+    "scores": {
+     "code": 7,
+     "reason": 8,
+     "review": 7,
+     "research": 7,
+     "write": 7,
+     "fast": 4,
+     "longctx": 9
+    },
+    "summary": "Gemini 3.x Pro — прошлое поколение Pro.",
+    "best_for": [
+     "запасная модель Gemini"
+    ],
+    "bench": {},
+    "context_k": null,
+    "speed_tps": null,
+    "price": [
+     null,
+     null
+    ],
+    "sources": []
+   },
+   {
+    "key": "gemini-flash",
+    "match": "gemini-(?:[\\d.]+-)?flash",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 5,
+     "research": 6,
+     "write": 6,
+     "fast": 8,
+     "longctx": 9
+    },
+    "summary": "Gemini 3.x/2.5 Flash — быстрые прошлого поколения; 2.5 с 01.12.2026 перенаправляется на 3.8/3.5.",
+    "best_for": [
+     "быстрые ответы"
+    ],
+    "bench": {},
+    "context_k": null,
+    "speed_tps": null,
+    "price": [
+     null,
+     null
+    ],
+    "sources": []
+   },
+   {
+    "key": "gemini-2.5-pro",
+    "match": "gemini-2\\.5-pro",
+    "scores": {
+     "code": 6,
+     "reason": 7,
+     "review": 6,
+     "research": 6,
+     "write": 7,
+     "fast": 4,
+     "longctx": 9
+    },
+    "summary": "Gemini 2.5 Pro — устаревает: с 01.12.2026 перенаправляется на Gemini 3.8 Flash. Перейдите на Gemini 4.",
+    "best_for": [
+     "переход на Gemini 4"
+    ],
+    "bench": {},
+    "context_k": null,
+    "speed_tps": null,
+    "price": [
+     null,
+     null
+    ],
+    "sources": []
+   },
+   {
+    "key": "deepseek-v4-pro",
+    "match": "deepseek-v4-pro",
+    "scores": {
+     "code": 8,
+     "reason": 8,
+     "review": 6,
+     "research": 8,
+     "write": 6,
+     "fast": 6,
+     "longctx": 8
+    },
+    "summary": "DeepSeek V4 Pro — олимпиадное программирование (Codeforces 3206, LiveCodeBench 93,5), математика, поиск (BrowseComp 83,4), 1M контекст.",
+    "best_for": [
+     "алгоритмы и олимпиадный код",
+     "поиск",
+     "недорогая тяжёлая модель"
+    ],
+    "bench": {
+     "swe_bench_verified": 80.6,
+     "swe_bench_pro": 55.4,
+     "terminal_bench_2": 67.9,
+     "terminal_bench_4": 12.4,
+     "livecodebench": 93.5,
+     "gpqa_diamond": 90.1,
+     "hle": 37.7,
+     "hle_tools": 48.2
+    },
+    "context_k": 1000,
+    "speed_tps": 95,
+    "price": [
+     1.32,
+     3.96
+    ],
+    "sources": [
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "https://arxiv.org/pdf/2606.19348"
+    ]
+   },
+   {
+    "key": "deepseek-flash",
+    "match": "deepseek-v4\\.1-flash|deepseek-flash|deepseek-chat",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 6,
+     "research": 8,
+     "write": 6,
+     "fast": 10,
+     "longctx": 7
+    },
+    "summary": "DeepSeek V4.1 Flash — лучшее соотношение цены и качества: ~242 т/с, $0,30/$1,20, DeepSWE 74,2, GPQA 90,9. Алиас deepseek-chat у DeepSeek объявлен устаревшим — рабочее имя deepseek-flash.",
+    "best_for": [
+     "исполнитель частей",
+     "быстрый код",
+     "ведущая модель с передачей сильнее"
+    ],
+    "bench": {
+     "terminal_bench_2": 90.6,
+     "terminal_bench_4": 31.2,
+     "gpqa_diamond": 90.9,
+     "hle": 36.8,
+     "hle_tools": 63.9,
+     "browsecomp": 83.4,
+     "deepswe": 74.2,
+     "terminal_bench_3": 30.0
+    },
+    "context_k": 1000,
+    "speed_tps": 242,
+    "price": [
+     0.3,
+     1.2
+    ],
+    "sources": [
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "https://api-docs.deepseek.com/quick_start/pricing",
+     "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+    ]
+   },
+   {
+    "key": "mistral-large-4",
+    "match": "mistral-large",
+    "scores": {
+     "code": 5,
+     "reason": 5,
+     "review": 7,
+     "research": 8,
+     "write": 7,
+     "fast": 6,
+     "longctx": 6
+    },
+    "summary": "Mistral Large 4 — дешёвая европейская модель с открытыми весами: поиск (BrowseComp 84,5), стойкость к подсказкам-атакам (B3 97,1), экономна в токенах.",
+    "best_for": [
+     "поиск",
+     "безопасность и отказ вредному",
+     "тексты на европейских языках"
+    ],
+    "bench": {
+     "terminal_bench_4": 41.0,
+     "browsecomp": 84.5,
+     "frontiercode_2_0": 19.7,
+     "aa_coding_agent_index": 48,
+     "aa_cyber_index": 51,
+     "finworkbench": 73.3,
+     "cyber_malicious_refusal": 96.6,
+     "b3_agent_security": 97.1
+    },
+    "context_k": 1000,
+    "speed_tps": 75,
+    "price": [
+     0.7,
+     2.1
+    ],
+    "sources": [
+     "https://docs.mistral.ai/models/mistral-large-4-0.md",
+     "https://mistral.ai/news/mistral-large-4-oss/",
+     "https://mistral.ai/news/mistral-large-4/"
+    ]
+   },
+   {
+    "key": "glm-5.3-flash",
+    "match": "glm-5\\.3-flash",
+    "scores": {
+     "code": 6,
+     "reason": 5,
+     "review": 4,
+     "research": 5,
+     "write": 6,
+     "fast": 5,
+     "longctx": 6
+    },
+    "summary": "GLM-5.3 Flash — очень дешёвая, разбор документов, мультимодальная.",
+    "best_for": [
+     "дешёвый исполнитель",
+     "разбор документов"
+    ],
+    "bench": {
+     "terminal_bench_2": 84.3,
+     "deepswe": 63.4,
+     "agents_last_exam": 26.3,
+     "parsebench_mean": 70.75,
+     "frontiercode_2_0": 14.2,
+     "aa_cyber_index": 50,
+     "aa_index": 28
+    },
+    "context_k": 1000,
+    "speed_tps": 57,
+    "price": [
+     0.15,
+     0.5
+    ],
+    "sources": [
+     "https://huggingface.co/zai-org/GLM-5.3-Flash",
+     "https://mistral.ai/news/mistral-large-4-oss/",
+     "https://artificialanalysis.ai/models/glm-5-3-flash"
+    ]
+   },
+   {
+    "key": "glm-5.3",
+    "match": "glm-5\\.3",
+    "scores": {
+     "code": 8,
+     "reason": 7,
+     "review": 7,
+     "research": 7,
+     "write": 7,
+     "fast": 6,
+     "longctx": 7
+    },
+    "summary": "GLM-5.3 — лучшая открытая модель для кода (Terminal-Bench 2.1 88,2), офисные задачи (GDPval-AA 1769).",
+    "best_for": [
+     "код",
+     "офисные и рабочие задачи"
+    ],
+    "bench": {
+     "terminal_bench_2": 88.2,
+     "terminal_bench_4": 37.9,
+     "gpqa_diamond": 91.7,
+     "hle": 42.3,
+     "hle_tools": 62.5,
+     "browsecomp": 82.5,
+     "terminal_bench_3": 28.3,
+     "deepswe": 66.9
+    },
+    "context_k": 1000,
+    "speed_tps": 89,
+    "price": [
+     1.4,
+     4.4
+    ],
+    "sources": [
+     "https://huggingface.co/zai-org/GLM-5.3",
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "https://mistral.ai/news/mistral-large-4-oss/"
+    ]
+   },
+   {
+    "key": "glm-5.2",
+    "match": "glm-5\\.2",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 5,
+     "research": 6,
+     "write": 6,
+     "fast": 5,
+     "longctx": 6
+    },
+    "summary": "GLM-5.2 — прошлая версия, устаревает: берите GLM-5.3.",
+    "best_for": [
+     "переход на GLM-5.3"
+    ],
+    "bench": {
+     "terminal_bench_2": 81.0,
+     "gpqa_diamond": 91.2,
+     "hle_tools": 54.7,
+     "terminal_bench_3": 4.6,
+     "deepswe": 46.2,
+     "frontierswe": 67.5,
+     "automationbench": 26.2,
+     "agents_last_exam": 23.8
+    },
+    "context_k": 1000,
+    "speed_tps": 66,
+    "price": [
+     1.4,
+     4.4
+    ],
+    "sources": [
+     "https://huggingface.co/zai-org/GLM-5.3",
+     "https://huggingface.co/moonshotai/Kimi-K3",
+     "https://artificialanalysis.ai/models/glm-5-2"
+    ]
+   },
+   {
+    "key": "grok-4.7",
+    "match": "grok",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 5,
+     "research": 6,
+     "write": 6,
+     "fast": 5,
+     "longctx": 7
+    },
+    "summary": "Grok 4.7 — средний уровень (индекс AA 35), окно 500K; официальной карточки нет.",
+    "best_for": [
+     "запасная модель"
+    ],
+    "bench": {
+     "terminal_bench_4": 38.0,
+     "cursorbench_4": 46.3,
+     "gdpval": 1695,
+     "aa_index": 35
+    },
+    "context_k": 500,
+    "speed_tps": 71,
+    "price": [
+     2.0,
+     6.0
+    ],
+    "sources": [
+     "https://benchlm.ai/md/models/grok-4-7.md",
+     "https://www.datacamp.com/blog/grok-4-7",
+     "https://artificialanalysis.ai/models/grok-4-7"
+    ]
+   },
+   {
+    "key": "hy4-preview",
+    "match": "hy4",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 6,
+     "research": 6,
+     "write": 6,
+     "fast": 5,
+     "longctx": 7
+    },
+    "summary": "Hy4 preview (Tencent) — агентный код (SWE-bench Pro 65,7), открытые веса.",
+    "best_for": [
+     "код"
+    ],
+    "bench": {
+     "swe_bench_pro": 65.7,
+     "terminal_bench_2": 85.4,
+     "gpqa_diamond": 92.3,
+     "swe_bench_multilingual": 82.9,
+     "deepswe": 64.3,
+     "apex_agents": 37.1,
+     "cwe_bench": 52
+    },
+    "context_k": 1000,
+    "speed_tps": null,
+    "price": [
+     null,
+     null
+    ],
+    "sources": [
+     "https://huggingface.co/tencent/Hy4-preview",
+     "https://x.com/TencentHunyuan/status/2093222928720761009"
+    ]
+   },
+   {
+    "key": "hy3",
+    "match": "\\bhy3\\b|\\|hy3",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 5,
+     "research": 5,
+     "write": 5,
+     "fast": 5,
+     "longctx": 5
+    },
+    "summary": "Hy3 (Tencent) — компактная (21B активных), естественные науки.",
+    "best_for": [
+     "дешёвые задачи STEM"
+    ],
+    "bench": {
+     "swe_bench_verified": 78.0,
+     "swe_bench_pro": 57.9,
+     "terminal_bench_2": 71.7,
+     "gpqa_diamond": 90.4,
+     "swe_bench_multilingual": 75.8,
+     "deepswe": 28.0,
+     "apex_agents": 25.6
+    },
+    "context_k": 256,
+    "speed_tps": null,
+    "price": [
+     null,
+     null
+    ],
+    "sources": [
+     "https://huggingface.co/Tencent/Hy3",
+     "https://github.com/Tencent-Hunyuan/Hy3-preview"
+    ]
+   },
+   {
+    "key": "kimi-k2.7-code",
+    "match": "kimi-k2\\.7",
+    "scores": {
+     "code": 7,
+     "reason": 5,
+     "review": 5,
+     "research": 5,
+     "write": 5,
+     "fast": 4,
+     "longctx": 6
+    },
+    "summary": "Kimi K2.7 Code — код и инструменты MCP; цифры только от Moonshot и оспариваются.",
+    "best_for": [
+     "код с инструментами"
+    ],
+    "bench": {
+     "kimi_code_bench_v2": 62.0,
+     "mcpmark_verified": 81.1
+    },
+    "context_k": 256,
+    "speed_tps": 55,
+    "price": [
+     0.95,
+     4.0
+    ],
+    "sources": [
+     "https://www.marktechpost.com/2026/06/12/moonshot-ai-releases-kimi-k2-7-code-a-coding-model-reporting-21-8-on-kimi-code-bench-v2-over-k2-6/",
+     "https://venturebeat.com/technology/kimi-k2-7-code-cuts-thinking-tokens-30-practitioners-say-benchmarks-dont-check-out",
+     "https://artificialanalysis.ai/models/kimi-k2-7-code"
+    ]
+   },
+   {
+    "key": "kimi-k3",
+    "match": "kimi-k3",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 7,
+     "research": 10,
+     "write": 7,
+     "fast": 3,
+     "longctx": 9
+    },
+    "summary": "Kimi K3 — исследование и поиск (BrowseComp 91,2, DeepSearchQA 95,0), инструменты MCP (94,5), документы. Медленная.",
+    "best_for": [
+     "глубокое исследование",
+     "работа с инструментами",
+     "документы и картинки"
+    ],
+    "bench": {
+     "terminal_bench_2": 88.3,
+     "terminal_bench_4": 12.6,
+     "gpqa_diamond": 93.5,
+     "hle": 43.5,
+     "hle_tools": 56.0,
+     "browsecomp": 91.2,
+     "mmmu": 81.6,
+     "deepswe": 67.5
+    },
+    "context_k": 1048,
+    "speed_tps": 47,
+    "price": [
+     3.0,
+     15.0
+    ],
+    "sources": [
+     "https://huggingface.co/moonshotai/Kimi-K3",
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+     "https://artificialanalysis.ai/models/kimi-k3"
+    ]
+   },
+   {
+    "key": "mimo-v2.6-pro",
+    "match": "mimo-v2\\.6-pro",
+    "scores": {
+     "code": 8,
+     "reason": 6,
+     "review": 5,
+     "research": 6,
+     "write": 6,
+     "fast": 4,
+     "longctx": 7
+    },
+    "summary": "MiMo-V2.6-Pro — самый дешёвый сильный агентный кодер (DeepSWE 71,9), кибербезопасность (CyberGym 94,0).",
+    "best_for": [
+     "дешёвый исполнитель кода",
+     "безопасность кода"
+    ],
+    "bench": {
+     "terminal_bench_2": 89.9,
+     "terminal_bench_4": 34.9,
+     "deepswe": 71.9,
+     "automationbench": 53.1,
+     "toolathlon_verified": 76.9,
+     "agents_last_exam": 31.6,
+     "osworld_verified": 82.0,
+     "cybergym": 94.0
+    },
+    "context_k": 1000,
+    "speed_tps": 55,
+    "price": [
+     0.43,
+     0.87
+    ],
+    "sources": [
+     "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+     "https://artificialanalysis.ai/models/mimo-v2-6-pro"
+    ]
+   },
+   {
+    "key": "mimo-v2.6-flash",
+    "match": "mimo-v2\\.6-flash",
+    "scores": {
+     "code": 7,
+     "reason": 5,
+     "review": 4,
+     "research": 5,
+     "write": 5,
+     "fast": 3,
+     "longctx": 7
+    },
+    "summary": "MiMo-V2.6-Flash — крайне дешёвая ($0,14/$0,28), близка к Pro, но медленная.",
+    "best_for": [
+     "массовые дешёвые части"
+    ],
+    "bench": {
+     "terminal_bench_2": 87.6,
+     "terminal_bench_4": 28.8,
+     "deepswe": 67.9,
+     "automationbench": 52.3,
+     "toolathlon_verified": 73.6,
+     "agents_last_exam": 27.6,
+     "osworld_verified": 80.8,
+     "cybergym": 95.1
+    },
+    "context_k": 1000,
+    "speed_tps": 42,
+    "price": [
+     0.14,
+     0.28
+    ],
+    "sources": [
+     "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+     "https://artificialanalysis.ai/models/mimo-v2-6-flash"
+    ]
+   },
+   {
+    "key": "minimax-m3.1-flash",
+    "match": "minimax-m3\\.1",
+    "scores": {
+     "code": 7,
+     "reason": 5,
+     "review": 2,
+     "research": 6,
+     "write": 6,
+     "fast": 9,
+     "longctx": 7
+    },
+    "summary": "MiniMax M3.1 Flash — автоматизация (AutomationBench 62,8), быстрая и дешёвая, но много галлюцинаций: не ставить проверяющей.",
+    "best_for": [
+     "автоматизация",
+     "быстрый исполнитель"
+    ],
+    "bench": {
+     "terminal_bench_4": 38.1,
+     "hle": 43.4,
+     "deepswe": 73.7,
+     "automationbench": 62.8,
+     "bankertoolbench": 76.2,
+     "loca_bench_256k": 60.3,
+     "agents_last_exam": 29.6,
+     "osworld_2_0": 61.7
+    },
+    "context_k": 1000,
+    "speed_tps": 138,
+    "price": [
+     0.15,
+     0.6
+    ],
+    "sources": [
+     "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+     "https://artificialanalysis.ai/models/minimax-m3-1-flash"
+    ]
+   },
+   {
+    "key": "minimax-m3",
+    "match": "minimax-m3",
+    "scores": {
+     "code": 6,
+     "reason": 4,
+     "review": 4,
+     "research": 7,
+     "write": 6,
+     "fast": 8,
+     "longctx": 7
+    },
+    "summary": "MiniMax M3 — быстрая, дешёвая, поиск (BrowseComp 83,5), видео.",
+    "best_for": [
+     "поиск",
+     "видео"
+    ],
+    "bench": {
+     "swe_bench_pro": 59.0,
+     "terminal_bench_2": 66.0,
+     "browsecomp": 83.5,
+     "mcp_atlas": 74.2,
+     "osworld_verified": 70.06,
+     "video_mme": 84.6,
+     "aa_index": 19
+    },
+    "context_k": 1000,
+    "speed_tps": 110,
+    "price": [
+     0.3,
+     1.2
+    ],
+    "sources": [
+     "https://www.minimax.io/blog/minimax-m3",
+     "https://artificialanalysis.ai/models/minimax-m3"
+    ]
+   },
+   {
+    "key": "longcat-2.0",
+    "match": "longcat",
+    "scores": {
+     "code": 6,
+     "reason": 6,
+     "review": 6,
+     "research": 7,
+     "write": 9,
+     "fast": 5,
+     "longctx": 6
+    },
+    "summary": "LongCat-2.0 — сильна в текстах (WritingBench 83,8, IFEval 90,0).",
+    "best_for": [
+     "тексты и стиль",
+     "следование инструкциям"
+    ],
+    "bench": {
+     "swe_bench_pro": 59.5,
+     "terminal_bench_2": 70.8,
+     "gpqa_diamond": 88.9,
+     "browsecomp": 79.9,
+     "swe_bench_multilingual": 77.3,
+     "forte": 73.2,
+     "rwsearch": 78.8,
+     "ifeval": 90.0
+    },
+    "context_k": 1000,
+    "speed_tps": 61,
+    "price": [
+     0.75,
+     2.95
+    ],
+    "sources": [
+     "https://huggingface.co/meituan-longcat/LongCat-2.0",
+     "https://artificialanalysis.ai/models/longcat-2-0"
+    ]
+   },
+   {
+    "key": "step-5-preview",
+    "match": "step-5",
+    "scores": {
+     "code": 6,
+     "reason": 5,
+     "review": 5,
+     "research": 5,
+     "write": 6,
+     "fast": 9,
+     "longctx": 6
+    },
+    "summary": "Step 5 Preview — быстрая (~136 т/с), самый короткий первый токен в своём классе.",
+    "best_for": [
+     "быстрый исполнитель"
+    ],
+    "bench": {
+     "terminal_bench_4": 33.3,
+     "deepswe": 67.7,
+     "agents_last_exam": 29.5,
+     "programbench": 80.5,
+     "vals_index": 54.76,
+     "aa_index": 29
+    },
+    "context_k": 1000,
+    "speed_tps": 136,
+    "price": [
+     1.0,
+     2.7
+    ],
+    "sources": [
+     "https://huggingface.co/stepfun-ai/Step-5-Preview",
+     "https://www.vals.ai/models/stepfun_step-5-preview",
+     "https://artificialanalysis.ai/models/step-5-preview"
+    ]
+   },
+   {
+    "key": "qwen3.8-max",
+    "match": "qwen3\\.8-max",
+    "scores": {
+     "code": 7,
+     "reason": 7,
+     "review": 7,
+     "research": 7,
+     "write": 7,
+     "fast": 5,
+     "longctx": 9
+    },
+    "summary": "Qwen3.8 Max — зрение и видео, управление компьютером (OSWorld 86,1), длинный контекст (MRCR 92,9). Устаревает (замена Qwen4 Max).",
+    "best_for": [
+     "картинки и видео",
+     "длинный контекст"
+    ],
+    "bench": {
+     "swe_bench_pro": 67.7,
+     "terminal_bench_2": 86.6,
+     "gpqa_diamond": 92.6,
+     "hle": 43.6,
+     "hle_tools": 56.2,
+     "mmmu": 82.3,
+     "mrcr": 92.9,
+     "terminal_bench_3": 29.0
+    },
+    "context_k": 1000,
+    "speed_tps": 61,
+    "price": [
+     2.0,
+     6.0
+    ],
+    "sources": [
+     "https://www.datacamp.com/blog/qwen3-8-max",
+     "https://huggingface.co/zai-org/GLM-5.3",
+     "https://artificialanalysis.ai/models/qwen3-8-max"
+    ]
+   },
+   {
+    "key": "qwen3.8-flash",
+    "match": "qwen3\\.8-flash",
+    "scores": {
+     "code": 7,
+     "reason": 6,
+     "review": 5,
+     "research": 5,
+     "write": 6,
+     "fast": 5,
+     "longctx": 7
+    },
+    "summary": "Qwen3.8 Flash — дешёвая, LiveCodeBench 91,9.",
+    "best_for": [
+     "дешёвый код"
+    ],
+    "bench": {
+     "swe_bench_pro": 62.5,
+     "livecodebench": 91.9,
+     "gpqa_diamond": 91.7,
+     "hle": 35.9,
+     "swe_bench_multilingual": 81.0,
+     "deepswe": 58.7,
+     "toolathlon_verified": 73.5,
+     "aa_index": 29
+    },
+    "context_k": 1000,
+    "speed_tps": 55,
+    "price": [
+     0.15,
+     0.47
+    ],
+    "sources": [
+     "https://codersera.com/blog/qwen-3-8-flash-complete-guide-2026/",
+     "https://artificialanalysis.ai/leaderboards/models"
+    ]
+   },
+   {
+    "key": "gpt-oss-20b",
+    "match": "gpt-oss",
+    "scores": {
+     "code": 5,
+     "reason": 4,
+     "review": 3,
+     "research": 2,
+     "write": 4,
+     "fast": 7,
+     "longctx": 3
+    },
+    "summary": "gpt-oss-20b (локально) — бесплатно и в своей сети; математика с инструментами (AIME 98,7), SWE-bench Verified 60,7.",
+    "best_for": [
+     "локальная ведущая модель",
+     "приватные данные"
+    ],
+    "bench": {
+     "swe_bench_verified": 60.7,
+     "gpqa_diamond": 71.5,
+     "hle": 10.9,
+     "hle_tools": 17.3,
+     "aime_2025": 91.7,
+     "mmlu_pro": 73.6,
+     "aime_2025_tools": 98.7,
+     "mmlu": 85.3
+    },
+    "context_k": 131,
+    "speed_tps": null,
+    "price": [
+     0,
+     0
+    ],
+    "sources": [
+     "https://arxiv.org/html/2508.10925v1",
+     "https://huggingface.co/openai/gpt-oss-20b"
+    ]
+   },
+   {
+    "key": "qwen3.5-9b",
+    "match": "qwen3\\.5",
+    "scores": {
+     "code": 4,
+     "reason": 5,
+     "review": 4,
+     "research": 3,
+     "write": 5,
+     "fast": 7,
+     "longctx": 4
+    },
+    "summary": "Qwen3.5-9B (локально) — лучшая малая по знаниям и инструментам (GPQA 81,7, tau2 79,1).",
+    "best_for": [
+     "локальные ответы",
+     "приватные данные"
+    ],
+    "bench": {
+     "livecodebench": 65.6,
+     "gpqa_diamond": 81.7,
+     "aime_2026": 92.5,
+     "mmlu_pro": 82.5,
+     "tau2_bench": 79.1,
+     "mmmu": 78.4,
+     "bfcl_v4": 66.1,
+     "longbench_v2": 55.2
+    },
+    "context_k": 262,
+    "speed_tps": null,
+    "price": [
+     0,
+     0
+    ],
+    "sources": [
+     "https://huggingface.co/Qwen/Qwen3.5-9B"
+    ]
+   },
+   {
+    "key": "gemma-4-12b",
+    "match": "gemma",
+    "scores": {
+     "code": 5,
+     "reason": 4,
+     "review": 3,
+     "research": 2,
+     "write": 4,
+     "fast": 7,
+     "longctx": 3
+    },
+    "summary": "Gemma 4 12B (локально) — лучшая малая для кода (LiveCodeBench 72,0), картинки.",
+    "best_for": [
+     "локальный код"
+    ],
+    "bench": {
+     "livecodebench": 72.0,
+     "gpqa_diamond": 78.8,
+     "hle": 5.2,
+     "aime_2026": 77.5,
+     "mmlu_pro": 77.2,
+     "tau2_bench": 69.0,
+     "mmmu": 69.1,
+     "mrcr": 43.4
+    },
+    "context_k": 256,
+    "speed_tps": null,
+    "price": [
+     0,
+     0
+    ],
+    "sources": [
+     "https://huggingface.co/google/gemma-4-12b-it",
+     "https://arxiv.org/pdf/2607.02770"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "jupyterlab",
+  "title": "JupyterLab",
+  "about": "Блокноты Python, расчёты, анализ данных и нейросети. Ядра блокнотов выполняются на ПК хаба.",
+  "license": "BSD-3-Clause",
+  "license_url": "https://github.com/jupyterlab/jupyterlab/blob/main/LICENSE",
+  "argv": ["{venv_python}", "-m", "jupyterlab", "--no-browser", "--ServerApp.ip=127.0.0.1", "--ServerApp.port={port}", "--ServerApp.port_retries=0", "--ServerApp.base_url={prefix}", "--ServerApp.root_dir={workspace}", "--ServerApp.allow_remote_access=False"],
+  "port": 8897,
+  "ready_path": "/api/status",
+  "prefix": true,
+  "ram_mb": 512,
+  "install": "jupyter-venv",
+  "model": {"kind": "http", "about": "Найти через @apps → capabilities; API /x/jupyterlab/api/contents и /api/kernels после запуска владельцем. Команды блокнота выполняются с правами владельца."}
+}

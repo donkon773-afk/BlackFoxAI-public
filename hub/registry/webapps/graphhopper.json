@@ -1,0 +1,13 @@
+{
+  "id": "graphhopper",
+  "title": "Маршруты",
+  "about": "Офлайн-маршруты по Украине: авто, пешком и велосипед. Первый запуск строит граф из OSM и может занять до часа. Подготовка и запуск — во вкладке «Карты».",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/graphhopper/graphhopper/blob/11.1/LICENSE.txt",
+  "argv": ["{java}", "-Xmx6g", "-jar", "{home}/.blackfox/downloads/graphhopper/graphhopper-web-11.1.jar", "server", "{workspace}/../config.yml"],
+  "port": 8990,
+  "ready_path": "/info",
+  "prefix": false,
+  "ram_mb": 8192,
+  "model": {"kind": "http", "about": "@apps → maps → route. Запуск сервиса предварительно подтверждает супер-админ во вкладке «Карты»."}
+}

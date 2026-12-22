@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Приглашение — BlackFox</title>
+<link rel="stylesheet" href="invite.css?v=2">
+</head>
+<body>
+<main class="card">
+  <h1>BlackFox AI</h1>
+  <p id="lead">Проверяем приглашение…</p>
+  <form id="form" hidden>
+    <fieldset id="registration" hidden disabled>
+      <legend>Данные новой учётной записи</legend>
+      <label>Логин<input id="login" autocomplete="username" minlength="2" maxlength="40"></label>
+      <label>Код активации<input id="activation" autocomplete="one-time-code" maxlength="32"></label>
+      <label>IP телефона в Tailscale <span class="hint">(необязательно)</span><input id="phone" maxlength="64" spellcheck="false"></label>
+      <div class="profile">
+        <label>Пол<select id="gender"><option value="">Выберите</option><option value="female">Женский</option><option value="male">Мужской</option><option value="other">Другой</option><option value="undisclosed">Предпочитаю не указывать</option></select></label>
+        <label>Возраст<input id="age" type="number" min="1" max="120"></label>
+      </div>
+    </fieldset>
+    <label>Пароль<input id="pw" type="password" autocomplete="new-password" required></label>
+    <label>Пароль ещё раз<input id="pw2" type="password" autocomplete="new-password" required></label>
+    <p class="hint" id="hint"></p>
+    <button id="go" type="submit">Задать пароль</button>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+  <p id="done" hidden><a href="/">Перейти ко входу</a></p>
+</main>
+<script src="invite.js?v=2"></script>
+</body>
+</html>

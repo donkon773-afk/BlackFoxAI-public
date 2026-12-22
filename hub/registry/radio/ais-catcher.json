@@ -1,0 +1,40 @@
+{
+  "id": "ais-catcher",
+  "title": "Суда — AIS-catcher",
+  "about": "Приём AIS с выводом NMEA и JSON; позиции на локальной карте",
+  "license": "GPL-3.0-or-later",
+  "license_url": "https://github.com/jvde-github/AIS-catcher",
+  "repository": "jvde-github/AIS-catcher",
+  "kind": "program",
+  "where": "host",
+  "locations": [
+    "host",
+    "vm:workshop",
+    "node"
+  ],
+  "role": "super_admin",
+  "risk": "change",
+  "tab": "radio",
+  "ram_mb": 256,
+  "model": {
+    "kind": "cli",
+    "program": "radio"
+  },
+  "argv": [
+    "AIS-catcher",
+    "-d",
+    "{serial}",
+    "-o",
+    "5"
+  ],
+  "receiver": "exclusive",
+  "debian_package": "ais-catcher",
+  "license_verification": "По плану Э5; точный LICENSE релиза сверяет куратор до установки",
+  "release": {
+    "version": "v0.71",
+    "url": "https://github.com/jvde-github/AIS-catcher/releases/download/v0.71/AIS-catcher.x64.zip",
+    "sha256": "204f1902a352e7badbbdb72e7ee4ca331d322dcfe2bacf0ccb20c87db1a88b5b",
+    "executable": "AIS-catcher.exe",
+    "checked": "Сумма SHA256 сверена куратором 01.12.2026 с digest официального релиза GitHub и с загруженным архивом"
+  }
+}

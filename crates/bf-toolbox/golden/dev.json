@@ -1,0 +1,3694 @@
+[
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "print('привет')\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Синтаксис Python верный. Код не запускался. Строк: 1.",
+   "data": {
+    "valid": true,
+    "lines": 1,
+    "executed": false
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": ""
+  },
+  "want": {
+   "ok": true,
+   "text": "Синтаксис Python верный. Код не запускался. Строк: 0.",
+   "data": {
+    "valid": true,
+    "lines": 0,
+    "executed": false
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "def f(:\n  pass"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 7: invalid syntax.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 7,
+    "error": "invalid syntax"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "x = (1,\n     2\ny = 3"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 5: '(' was never closed.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 5,
+    "error": "'(' was never closed"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "if True:\nprint(1)"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 2, позиции 1: expected an indented block after 'if' statement on line 1.",
+   "data": {
+    "valid": false,
+    "line": 2,
+    "offset": 1,
+    "error": "expected an indented block after 'if' statement on line 1"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "s = 'нет конца"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 5: unterminated string literal (detected at line 1).",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 5,
+    "error": "unterminated string literal (detected at line 1)"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "def f():\n    a = 1\n  b = 2\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 3, позиции 8: unindent does not match any outer indentation level.",
+   "data": {
+    "valid": false,
+    "line": 3,
+    "offset": 8,
+    "error": "unindent does not match any outer indentation level"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "имя = 1\nимя += €"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 2, позиции 8: invalid character '€' (U+20AC).",
+   "data": {
+    "valid": false,
+    "line": 2,
+    "offset": 8,
+    "error": "invalid character '€' (U+20AC)"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "x=1\u0000"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 0, позиции 0: source code string cannot contain null bytes.",
+   "data": {
+    "valid": false,
+    "line": 0,
+    "offset": 0,
+    "error": "source code string cannot contain null bytes"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "{'a': 1, 'b' 2}"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 12: ':' expected after dictionary key.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 12,
+    "error": "':' expected after dictionary key"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "f'{lambda x: 1}'"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 4: f-string: lambda expressions are not allowed without parentheses.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 4,
+    "error": "f-string: lambda expressions are not allowed without parentheses"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "print 'a'"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 1: Missing parentheses in call to 'print'. Did you mean print(...)?.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 1,
+    "error": "Missing parentheses in call to 'print'. Did you mean print(...)?"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_check",
+  "args": {
+   "code": "    x = 1"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ошибка синтаксиса в строке 1, позиции 4: unexpected indent.",
+   "data": {
+    "valid": false,
+    "line": 1,
+    "offset": 4,
+    "error": "unexpected indent"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "@dec\nclass A(B, metaclass=M):\n    '''док'''\n    x: int = 1\n    def f(self, a, /, b: int = 1, *args, c='я', **kw) -> str:\n        def inner(): pass\n    async def g(self): await x\nif y:\n    def в_условии(n=[1, 2], m={'k': (1,)}): ...\nelse:\n    class C: pass\ntry:\n    def t1(): pass\nexcept E:\n    def t2(): pass\nelse:\n    def t3(): pass\nfinally:\n    def t4(): pass\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Структура кода (классы и функции):\n    2  class A\n    5    def A.f(self, a, /, b: int=1, *args, c='я', **kw)\n    6      def A.f.inner()\n    7    async def A.g(self)\n    9  def в_условии(n=[1, 2], m={'k': (1,)})\n   11  class C\n   13  def t1()\n   17  def t3()\n   15  def t2()\n   19  def t4()",
+   "data": {
+    "items": [
+     {
+      "name": "A",
+      "kind": "class",
+      "line": 2,
+      "end_line": 7,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "A.f",
+      "kind": "function",
+      "line": 5,
+      "end_line": 6,
+      "signature": "self, a, /, b: int=1, *args, c='я', **kw",
+      "depth": 1
+     },
+     {
+      "name": "A.f.inner",
+      "kind": "function",
+      "line": 6,
+      "end_line": 6,
+      "signature": "",
+      "depth": 2
+     },
+     {
+      "name": "A.g",
+      "kind": "async_function",
+      "line": 7,
+      "end_line": 7,
+      "signature": "self",
+      "depth": 1
+     },
+     {
+      "name": "в_условии",
+      "kind": "function",
+      "line": 9,
+      "end_line": 9,
+      "signature": "n=[1, 2], m={'k': (1,)}",
+      "depth": 0
+     },
+     {
+      "name": "C",
+      "kind": "class",
+      "line": 11,
+      "end_line": 11,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "t1",
+      "kind": "function",
+      "line": 13,
+      "end_line": 13,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "t3",
+      "kind": "function",
+      "line": 17,
+      "end_line": 17,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "t2",
+      "kind": "function",
+      "line": 15,
+      "end_line": 15,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "t4",
+      "kind": "function",
+      "line": 19,
+      "end_line": 19,
+      "signature": "",
+      "depth": 0
+     }
+    ],
+    "count": 10
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Строка",
+     "Тип",
+     "Имя",
+     "Аргументы"
+    ],
+    "rows": [
+     [
+      2,
+      "Класс",
+      "A",
+      ""
+     ],
+     [
+      5,
+      "Функция",
+      "A.f",
+      "self, a, /, b: int=1, *args, c='я', **kw"
+     ],
+     [
+      6,
+      "Функция",
+      "A.f.inner",
+      ""
+     ],
+     [
+      7,
+      "Асинхронная функция",
+      "A.g",
+      "self"
+     ],
+     [
+      9,
+      "Функция",
+      "в_условии",
+      "n=[1, 2], m={'k': (1,)}"
+     ],
+     [
+      11,
+      "Класс",
+      "C",
+      ""
+     ],
+     [
+      13,
+      "Функция",
+      "t1",
+      ""
+     ],
+     [
+      17,
+      "Функция",
+      "t3",
+      ""
+     ],
+     [
+      15,
+      "Функция",
+      "t2",
+      ""
+     ],
+     [
+      19,
+      "Функция",
+      "t4",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "x = 1\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Классы и функции не найдены.",
+   "data": {
+    "items": [],
+    "count": 0
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": ""
+  },
+  "want": {
+   "ok": true,
+   "text": "Классы и функции не найдены.",
+   "data": {
+    "items": [],
+    "count": 0
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "def f(:\n"
+  },
+  "want": {
+   "ok": false,
+   "error": "Код не разобран: ошибка в строке 1: invalid syntax"
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "with a as b:\n  def g(*, k=lambda q: q+1, s=f'{x!r:>{w}}'): pass\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Структура кода (классы и функции):\n    2  def g(*, k=lambda q: q + 1, s=f'{x!r:>{w}}')",
+   "data": {
+    "items": [
+     {
+      "name": "g",
+      "kind": "function",
+      "line": 2,
+      "end_line": 2,
+      "signature": "*, k=lambda q: q + 1, s=f'{x!r:>{w}}'",
+      "depth": 0
+     }
+    ],
+    "count": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Строка",
+     "Тип",
+     "Имя",
+     "Аргументы"
+    ],
+    "rows": [
+     [
+      2,
+      "Функция",
+      "g",
+      "*, k=lambda q: q + 1, s=f'{x!r:>{w}}'"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "for i in x:\n def a(): 0\nelse:\n def b(): 0\nmatch x:\n case 1:\n  def c(): 0\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Структура кода (классы и функции):\n    2  def a()\n    4  def b()",
+   "data": {
+    "items": [
+     {
+      "name": "a",
+      "kind": "function",
+      "line": 2,
+      "end_line": 2,
+      "signature": "",
+      "depth": 0
+     },
+     {
+      "name": "b",
+      "kind": "function",
+      "line": 4,
+      "end_line": 4,
+      "signature": "",
+      "depth": 0
+     }
+    ],
+    "count": 2
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Строка",
+     "Тип",
+     "Имя",
+     "Аргументы"
+    ],
+    "rows": [
+     [
+      2,
+      "Функция",
+      "a",
+      ""
+     ],
+     [
+      4,
+      "Функция",
+      "b",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.python_outline",
+  "args": {
+   "code": "class Очень[T](Base): pass\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Структура кода (классы и функции):\n    1  class Очень",
+   "data": {
+    "items": [
+     {
+      "name": "Очень",
+      "kind": "class",
+      "line": 1,
+      "end_line": 1,
+      "signature": "",
+      "depth": 0
+     }
+    ],
+    "count": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Строка",
+     "Тип",
+     "Имя",
+     "Аргументы"
+    ],
+    "rows": [
+     [
+      1,
+      "Класс",
+      "Очень",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "text": "# ком\nx = 1\n\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Всего строк: 3; код: 2; комментарии: 0; пустые: 1. Текстовых файлов: 2.",
+   "data": {
+    "total": {
+     "lines": 3,
+     "code": 2,
+     "comments": 0,
+     "blank": 1,
+     "files": 2
+    },
+    "languages": {
+     "Другие": {
+      "lines": 3,
+      "code": 2,
+      "comments": 0,
+      "blank": 1,
+      "files": 1
+     }
+    },
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Язык",
+     "Файлов",
+     "Строк",
+     "Код",
+     "Комментарии",
+     "Пустые"
+    ],
+    "rows": [
+     [
+      "Другие",
+      1,
+      3,
+      2,
+      0,
+      1
+     ],
+     [
+      "Всего",
+      2,
+      3,
+      2,
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.py",
+     "text": "# ком\nx = 1\n\n"
+    },
+    {
+     "__file__": "b/c.js",
+     "text": "/* a\n b */ x()\n// y\n\nz\n"
+    },
+    {
+     "__file__": "d.html",
+     "text": "<!-- a --> <p>\n<!-- b -->\n"
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Всего строк: 10; код: 4; комментарии: 4; пустые: 2. Текстовых файлов: 6.",
+   "data": {
+    "total": {
+     "lines": 10,
+     "code": 4,
+     "comments": 4,
+     "blank": 2,
+     "files": 6
+    },
+    "languages": {
+     "Python": {
+      "lines": 3,
+      "code": 1,
+      "comments": 1,
+      "blank": 1,
+      "files": 1
+     },
+     "JavaScript": {
+      "lines": 5,
+      "code": 2,
+      "comments": 2,
+      "blank": 1,
+      "files": 1
+     },
+     "HTML": {
+      "lines": 2,
+      "code": 1,
+      "comments": 1,
+      "blank": 0,
+      "files": 1
+     }
+    },
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Язык",
+     "Файлов",
+     "Строк",
+     "Код",
+     "Комментарии",
+     "Пустые"
+    ],
+    "rows": [
+     [
+      "JavaScript",
+      1,
+      5,
+      2,
+      2,
+      1
+     ],
+     [
+      "Python",
+      1,
+      3,
+      1,
+      1,
+      1
+     ],
+     [
+      "HTML",
+      1,
+      2,
+      1,
+      1,
+      0
+     ],
+     [
+      "Всего",
+      6,
+      10,
+      4,
+      4,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.py",
+     "text": "x\n"
+    },
+    {
+     "__file__": "img.bin",
+     "b64": "AAEC"
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Всего строк: 1; код: 1; комментарии: 0; пустые: 0. Текстовых файлов: 2. Пропущено бинарных файлов: 1.",
+   "data": {
+    "total": {
+     "lines": 1,
+     "code": 1,
+     "comments": 0,
+     "blank": 0,
+     "files": 2
+    },
+    "languages": {
+     "Python": {
+      "lines": 1,
+      "code": 1,
+      "comments": 0,
+      "blank": 0,
+      "files": 1
+     }
+    },
+    "skipped": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Язык",
+     "Файлов",
+     "Строк",
+     "Код",
+     "Комментарии",
+     "Пустые"
+    ],
+    "rows": [
+     [
+      "Python",
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      "Всего",
+      2,
+      1,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.zip",
+     "b64": "UEsDBBQAAAgIAAAAIVym5ADKFQAAABMAAAANAAAAc3JjL9C60L7QtC5yc0vLU8hNzMzT0FSoruXS11e4sIsLAFBLAwQUAAAACAAAACFceOQxlwcAAAAFAAAACAAAAE1ha2VmaWxlS8zJseICAFBLAwQUAAAACAAAACFcje8C0gMAAAABAAAABQAAAHguYmluYwAAUEsBAhQAFAAACAgAAAAhXKbkAMoVAAAAEwAAAA0AAAAAAAAAAAAAAIABAAAAAHNyYy/QutC+0LQucnNQSwECFAAUAAAACAAAACFceOQxlwcAAAAFAAAACAAAAAAAAAAAAAAAgAFAAAAATWFrZWZpbGVQSwECFAAUAAAACAAAACFcje8C0gMAAAABAAAABQAAAAAAAAAAAAAAgAFtAAAAeC5iaW5QSwUGAAAAAAMAAwCkAAAAkwAAAAAA"
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Всего строк: 3; код: 2; комментарии: 1; пустые: 0. Текстовых файлов: 4. Пропущено бинарных файлов: 1.",
+   "data": {
+    "total": {
+     "lines": 3,
+     "code": 2,
+     "comments": 1,
+     "blank": 0,
+     "files": 4
+    },
+    "languages": {
+     "Rust": {
+      "lines": 2,
+      "code": 1,
+      "comments": 1,
+      "blank": 0,
+      "files": 1
+     },
+     "Makefile": {
+      "lines": 1,
+      "code": 1,
+      "comments": 0,
+      "blank": 0,
+      "files": 1
+     }
+    },
+    "skipped": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Язык",
+     "Файлов",
+     "Строк",
+     "Код",
+     "Комментарии",
+     "Пустые"
+    ],
+    "rows": [
+     [
+      "Rust",
+      1,
+      2,
+      1,
+      1,
+      0
+     ],
+     [
+      "Makefile",
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      "Всего",
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.zip",
+     "b64": "UEsDBGJyb2tlbg=="
+    }
+   ]
+  },
+  "want": {
+   "ok": false,
+   "error": "Не удалось открыть ZIP-архив: файл повреждён или имеет другой формат"
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "img.bin",
+     "b64": "AAEC"
+    }
+   ]
+  },
+  "want": {
+   "ok": false,
+   "error": "Не найдено текстовых файлов для обработки"
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {},
+  "want": {
+   "ok": false,
+   "error": "Вставьте текст или приложите файлы, в том числе один ZIP-архив"
+  }
+ },
+ {
+  "tool": "dev.count_lines",
+  "args": {
+   "files": [
+    {
+     "__file__": "w.sql",
+     "b64": "//4tAC0AIABhAAoAcwBlAGwAZQBjAHQAIAAxAAoA"
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Всего строк: 2; код: 1; комментарии: 1; пустые: 0. Текстовых файлов: 2.",
+   "data": {
+    "total": {
+     "lines": 2,
+     "code": 1,
+     "comments": 1,
+     "blank": 0,
+     "files": 2
+    },
+    "languages": {
+     "SQL": {
+      "lines": 2,
+      "code": 1,
+      "comments": 1,
+      "blank": 0,
+      "files": 1
+     }
+    },
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Язык",
+     "Файлов",
+     "Строк",
+     "Код",
+     "Комментарии",
+     "Пустые"
+    ],
+    "rows": [
+     [
+      "SQL",
+      1,
+      2,
+      1,
+      1,
+      0
+     ],
+     [
+      "Всего",
+      2,
+      2,
+      1,
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "text": "x # TODO: сделать\nTODOS нет\n// fixme позже\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено меток: 2.",
+   "data": {
+    "count": 2,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "marker": "TODO",
+      "text": "x # TODO: сделать"
+     },
+     {
+      "file": "Вставленный текст",
+      "line": 3,
+      "marker": "FIXME",
+      "text": "// fixme позже"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Метка",
+     "Текст"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "TODO",
+      "x # TODO: сделать"
+     ],
+     [
+      "Вставленный текст",
+      3,
+      "FIXME",
+      "// fixme позже"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "text": "чисто"
+  },
+  "want": {
+   "ok": true,
+   "text": "Метки TODO, FIXME, XXX, HACK не найдены.",
+   "data": {
+    "count": 0,
+    "items": [],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Метка",
+     "Текст"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "text": "# ЗАДАЧА: раз\n",
+   "markers": "задача, HACK"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено меток: 1.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "marker": "ЗАДАЧА",
+      "text": "# ЗАДАЧА: раз"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Метка",
+     "Текст"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "ЗАДАЧА",
+      "# ЗАДАЧА: раз"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "text": "a",
+   "markers": " , "
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите от 1 до 20 коротких меток через запятую"
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "text": "a.b TODO",
+   "markers": "a.b,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите от 1 до 20 коротких меток через запятую"
+  }
+ },
+ {
+  "tool": "dev.find_todos",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.py",
+     "text": "# TODO яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя\n"
+    },
+    {
+     "__file__": "b",
+     "b64": "AA=="
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено меток: 1. Бинарных файлов пропущено: 1.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "a.py",
+      "line": 1,
+      "marker": "TODO",
+      "text": "# TODO яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"
+     }
+    ],
+    "truncated": false,
+    "skipped": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Метка",
+     "Текст"
+    ],
+    "rows": [
+     [
+      "a.py",
+      1,
+      "TODO",
+      "# TODO яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "key = AKIAIOSFODNN7EXAMPLE"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "AWS",
+      "masked": "AKIA…MPLE"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "AWS",
+      "AKIA…MPLE"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "password = 'секрет123'"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "Ключ, токен или пароль",
+      "masked": "секр…т123"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "Ключ, токен или пароль",
+      "секр…т123"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "пароль: нет"
+  },
+  "want": {
+   "ok": true,
+   "text": "Известные ключи, токены и пароли не найдены. Это не гарантирует отсутствие секретов неизвестного формата.",
+   "data": {
+    "count": 0,
+    "items": [],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa и sk-bbbbbbbbbbbbbbbbbbbb"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 2. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 2,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "GitHub",
+      "masked": "ghp_…aaaa"
+     },
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "OpenAI или похожий ключ",
+      "masked": "sk-b…bbbb"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "GitHub",
+      "ghp_…aaaa"
+     ],
+     [
+      "Вставленный текст",
+      1,
+      "OpenAI или похожий ключ",
+      "sk-b…bbbb"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "-----BEGIN RSA PRIVATE KEY-----"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "Закрытый ключ",
+      "masked": "----…----"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "Закрытый ключ",
+      "----…----"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "Authorization: Bearer abcdefgh12345678"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "Bearer-токен",
+      "masked": "Bear…5678"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "Bearer-токен",
+      "Bear…5678"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "api_key: \"abc\"\npwd=12"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "Ключ, токен или пароль",
+      "masked": "••••"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "Ключ, токен или пароль",
+      "••••"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "xpassword=qwerty\nтокен AIzaccccccccccccccccccccccccccccccccccc"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 2,
+      "type": "Google API",
+      "masked": "AIza…cccc"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      2,
+      "Google API",
+      "AIza…cccc"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "text": "eyJhbGciOi.eyJzdWIi.abc"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "Вставленный текст",
+      "line": 1,
+      "type": "JWT",
+      "masked": "eyJh….abc"
+     }
+    ],
+    "truncated": false,
+    "skipped": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "Вставленный текст",
+      1,
+      "JWT",
+      "eyJh….abc"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.secrets_scan",
+  "args": {
+   "files": [
+    {
+     "__file__": "a.env",
+     "text": "SECRET=значение-длинное\n"
+    },
+    {
+     "__file__": "b",
+     "b64": "AA=="
+    }
+   ]
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено возможных секретов: 1. Значения замаскированы; проверьте файлы и отзовите раскрытые ключи. Бинарных файлов пропущено: 1.",
+   "data": {
+    "count": 1,
+    "items": [
+     {
+      "file": "a.env",
+      "line": 1,
+      "type": "Ключ, токен или пароль",
+      "masked": "знач…нное"
+     }
+    ],
+    "truncated": false,
+    "skipped": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Файл",
+     "Строка",
+     "Тип",
+     "Замаскированное значение"
+    ],
+    "rows": [
+     [
+      "a.env",
+      1,
+      "Ключ, токен или пароль",
+      "знач…нное"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiLQuNC80Y8iLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTkwMDAwMDAwMC41LCJiIjp7InoiOjEsImEiOltdfX0.sig"
+  },
+  "want": {
+   "ok": true,
+   "text": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя.\nАлгоритм: HS256.\nПолезная нагрузка:\n{\n  \"b\": {\n    \"a\": [],\n    \"z\": 1\n  },\n  \"exp\": 1900000000.5,\n  \"iat\": 1700000000,\n  \"sub\": \"имя\"\n}\niat: 2023-11-14T22:13:20Z\nexp: 2030-03-17T17:46:40.500000Z",
+   "data": {
+    "header": {
+     "alg": "HS256",
+     "typ": "JWT"
+    },
+    "payload": {
+     "sub": "имя",
+     "iat": 1700000000,
+     "exp": 1900000000.5,
+     "b": {
+      "z": 1,
+      "a": []
+     }
+    },
+    "dates": {
+     "iat": "2023-11-14T22:13:20Z",
+     "exp": "2030-03-17T17:46:40.500000Z"
+    },
+    "signature_present": true,
+    "signature_verified": false,
+    "warning": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя."
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjFlMjB9."
+  },
+  "want": {
+   "ok": true,
+   "text": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя.\nАлгоритм: HS256.\nПолезная нагрузка:\n{\n  \"exp\": 1e+20\n}\nexp: Некорректная дата",
+   "data": {
+    "header": {
+     "alg": "HS256",
+     "typ": "JWT"
+    },
+    "payload": {
+     "exp": 1e+20
+    },
+    "dates": {
+     "exp": "Некорректная дата"
+    },
+    "signature_present": false,
+    "signature_verified": false,
+    "warning": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя."
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.x"
+  },
+  "want": {
+   "ok": false,
+   "error": "JWT должен состоять из трёх частей, разделённых точками"
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "a.b.c"
+  },
+  "want": {
+   "ok": false,
+   "error": "JWT повреждён: не удалось прочитать заголовок"
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.WzFd.s"
+  },
+  "want": {
+   "ok": false,
+   "error": "JWT повреждён: полезная нагрузка должна быть JSON-объектом"
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "e30.e30.s"
+  },
+  "want": {
+   "ok": true,
+   "text": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя.\nАлгоритм: не указан.\nПолезная нагрузка:\n{}",
+   "data": {
+    "header": {},
+    "payload": {},
+    "dates": {},
+    "signature_present": true,
+    "signature_verified": false,
+    "warning": "Внимание: подпись НЕ проверена. Эти данные мог подделать кто угодно; для входа и прав доступа их использовать нельзя."
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.é.s"
+  },
+  "want": {
+   "ok": false,
+   "error": "JWT повреждён: неверные символы в части «полезная нагрузка»"
+  }
+ },
+ {
+  "tool": "dev.jwt_decode",
+  "args": {
+   "token": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «JWT»"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "https://example.com:8443/путь?a=1&a=2&b=%D1%8F+x#frag"
+  },
+  "want": {
+   "ok": true,
+   "text": "Схема: https\nУзел: example.com\nПорт: 8443\nПуть: /путь\nПараметров запроса: 3",
+   "data": {
+    "scheme": "https",
+    "host": "example.com",
+    "port": 8443,
+    "path": "/путь",
+    "query": {
+     "a": [
+      "1",
+      "2"
+     ],
+     "b": [
+      "я x"
+     ]
+    },
+    "fragment": "frag",
+    "username": null,
+    "has_password": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Часть URL",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "https"
+     ],
+     [
+      "Узел",
+      "example.com"
+     ],
+     [
+      "Порт",
+      8443
+     ],
+     [
+      "Путь",
+      "/путь"
+     ],
+     [
+      "Параметры запроса",
+      "{\"a\": [\"1\", \"2\"], \"b\": [\"я x\"]}"
+     ],
+     [
+      "Фрагмент",
+      "frag"
+     ],
+     [
+      "Пользователь",
+      "—"
+     ],
+     [
+      "Пароль в URL",
+      "нет"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://user:secret@Example.COM/"
+  },
+  "want": {
+   "ok": true,
+   "text": "Схема: http\nУзел: example.com\nПорт: по умолчанию\nПуть: /\nПараметров запроса: 0\nПароль из адреса скрыт.",
+   "data": {
+    "scheme": "http",
+    "host": "example.com",
+    "port": null,
+    "path": "/",
+    "query": {},
+    "fragment": "",
+    "username": "user",
+    "has_password": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Часть URL",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "http"
+     ],
+     [
+      "Узел",
+      "example.com"
+     ],
+     [
+      "Порт",
+      "по умолчанию"
+     ],
+     [
+      "Путь",
+      "/"
+     ],
+     [
+      "Параметры запроса",
+      "{}"
+     ],
+     [
+      "Фрагмент",
+      "—"
+     ],
+     [
+      "Пользователь",
+      "user"
+     ],
+     [
+      "Пароль в URL",
+      "есть (скрыт)"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://[::1]:80/x"
+  },
+  "want": {
+   "ok": true,
+   "text": "Схема: http\nУзел: ::1\nПорт: 80\nПуть: /x\nПараметров запроса: 0",
+   "data": {
+    "scheme": "http",
+    "host": "::1",
+    "port": 80,
+    "path": "/x",
+    "query": {},
+    "fragment": "",
+    "username": null,
+    "has_password": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Часть URL",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "http"
+     ],
+     [
+      "Узел",
+      "::1"
+     ],
+     [
+      "Порт",
+      80
+     ],
+     [
+      "Путь",
+      "/x"
+     ],
+     [
+      "Параметры запроса",
+      "{}"
+     ],
+     [
+      "Фрагмент",
+      "—"
+     ],
+     [
+      "Пользователь",
+      "—"
+     ],
+     [
+      "Пароль в URL",
+      "нет"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "//example.com/a"
+  },
+  "want": {
+   "ok": false,
+   "error": "Нужен абсолютный URL со схемой и именем узла, например https://example.com/path"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "просто текст"
+  },
+  "want": {
+   "ok": false,
+   "error": "Нужен абсолютный URL со схемой и именем узла, например https://example.com/path"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://a:99999/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: Port out of range 0-65535"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://a:b/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: Port could not be cast to integer value as 'b'"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://[1.2.3.4]/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: An IPv4 address cannot be in brackets"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://exa℀mple.com/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: netloc 'exa℀mple.com' contains invalid characters under NFKC normalization"
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "ftp://h?x&y="
+  },
+  "want": {
+   "ok": true,
+   "text": "Схема: ftp\nУзел: h\nПорт: по умолчанию\nПуть: /\nПараметров запроса: 2",
+   "data": {
+    "scheme": "ftp",
+    "host": "h",
+    "port": null,
+    "path": "/",
+    "query": {
+     "x": [
+      ""
+     ],
+     "y": [
+      ""
+     ]
+    },
+    "fragment": "",
+    "username": null,
+    "has_password": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Часть URL",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "ftp"
+     ],
+     [
+      "Узел",
+      "h"
+     ],
+     [
+      "Порт",
+      "по умолчанию"
+     ],
+     [
+      "Путь",
+      "/"
+     ],
+     [
+      "Параметры запроса",
+      "{\"x\": [\"\"], \"y\": [\"\"]}"
+     ],
+     [
+      "Фрагмент",
+      "—"
+     ],
+     [
+      "Пользователь",
+      "—"
+     ],
+     [
+      "Пароль в URL",
+      "нет"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.url_parse",
+  "args": {
+   "url": "http://user@h/;p?q"
+  },
+  "want": {
+   "ok": true,
+   "text": "Схема: http\nУзел: h\nПорт: по умолчанию\nПуть: /;p\nПараметров запроса: 1",
+   "data": {
+    "scheme": "http",
+    "host": "h",
+    "port": null,
+    "path": "/;p",
+    "query": {
+     "q": [
+      ""
+     ]
+    },
+    "fragment": "",
+    "username": "user",
+    "has_password": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Часть URL",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "http"
+     ],
+     [
+      "Узел",
+      "h"
+     ],
+     [
+      "Порт",
+      "по умолчанию"
+     ],
+     [
+      "Путь",
+      "/;p"
+     ],
+     [
+      "Параметры запроса",
+      "{\"q\": [\"\"]}"
+     ],
+     [
+      "Фрагмент",
+      "—"
+     ],
+     [
+      "Пользователь",
+      "user"
+     ],
+     [
+      "Пароль в URL",
+      "нет"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "1700000000"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1700000000 с\nВ миллисекундах: 1700000000000\nДата и время UTC: 2023-11-14T22:13:20Z",
+   "data": {
+    "unix": 1700000000,
+    "milliseconds": 1700000000000,
+    "iso_utc": "2023-11-14T22:13:20Z",
+    "source": "seconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1700000000
+     ],
+     [
+      "Unix, миллисекунды",
+      1700000000000
+     ],
+     [
+      "ISO 8601, UTC",
+      "2023-11-14T22:13:20Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "1700000000123"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1700000000.123 с\nВ миллисекундах: 1700000000123\nДата и время UTC: 2023-11-14T22:13:20.123000Z",
+   "data": {
+    "unix": 1700000000.123,
+    "milliseconds": 1700000000123,
+    "iso_utc": "2023-11-14T22:13:20.123000Z",
+    "source": "milliseconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1700000000.123
+     ],
+     [
+      "Unix, миллисекунды",
+      1700000000123
+     ],
+     [
+      "ISO 8601, UTC",
+      "2023-11-14T22:13:20.123000Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "0",
+   "unit": "seconds"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 0 с\nВ миллисекундах: 0\nДата и время UTC: 1970-01-01T00:00:00Z",
+   "data": {
+    "unix": 0,
+    "milliseconds": 0,
+    "iso_utc": "1970-01-01T00:00:00Z",
+    "source": "seconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      0
+     ],
+     [
+      "Unix, миллисекунды",
+      0
+     ],
+     [
+      "ISO 8601, UTC",
+      "1970-01-01T00:00:00Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "-1.5",
+   "unit": "seconds"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: -1.5 с\nВ миллисекундах: -1500\nДата и время UTC: 1969-12-31T23:59:58.500000Z",
+   "data": {
+    "unix": -1.5,
+    "milliseconds": -1500,
+    "iso_utc": "1969-12-31T23:59:58.500000Z",
+    "source": "seconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      -1.5
+     ],
+     [
+      "Unix, миллисекунды",
+      -1500
+     ],
+     [
+      "ISO 8601, UTC",
+      "1969-12-31T23:59:58.500000Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "1500",
+   "unit": "milliseconds"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1.5 с\nВ миллисекундах: 1500\nДата и время UTC: 1970-01-01T00:00:01.500000Z",
+   "data": {
+    "unix": 1.5,
+    "milliseconds": 1500,
+    "iso_utc": "1970-01-01T00:00:01.500000Z",
+    "source": "milliseconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1.5
+     ],
+     [
+      "Unix, миллисекунды",
+      1500
+     ],
+     [
+      "ISO 8601, UTC",
+      "1970-01-01T00:00:01.500000Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "2026-11-30T12:00:00Z"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1796040000 с\nВ миллисекундах: 1796040000000\nДата и время UTC: 2026-11-30T12:00:00Z",
+   "data": {
+    "unix": 1796040000,
+    "milliseconds": 1796040000000,
+    "iso_utc": "2026-11-30T12:00:00Z",
+    "source": "datetime"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1796040000
+     ],
+     [
+      "Unix, миллисекунды",
+      1796040000000
+     ],
+     [
+      "ISO 8601, UTC",
+      "2026-11-30T12:00:00Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "2026-11-30 12:00:00.123456+03:00"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1796029200.123456 с\nВ миллисекундах: 1796029200123\nДата и время UTC: 2026-11-30T09:00:00.123456Z",
+   "data": {
+    "unix": 1796029200.123456,
+    "milliseconds": 1796029200123,
+    "iso_utc": "2026-11-30T09:00:00.123456Z",
+    "source": "datetime"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1796029200.123456
+     ],
+     [
+      "Unix, миллисекунды",
+      1796029200123
+     ],
+     [
+      "ISO 8601, UTC",
+      "2026-11-30T09:00:00.123456Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "2026-W01-1"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 1766966400 с\nВ миллисекундах: 1766966400000\nДата и время UTC: 2025-12-29T00:00:00Z",
+   "data": {
+    "unix": 1766966400,
+    "milliseconds": 1766966400000,
+    "iso_utc": "2025-12-29T00:00:00Z",
+    "source": "datetime"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      1766966400
+     ],
+     [
+      "Unix, миллисекунды",
+      1766966400000
+     ],
+     [
+      "ISO 8601, UTC",
+      "2025-12-29T00:00:00Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "20260102"
+  },
+  "want": {
+   "ok": true,
+   "text": "Unix-время: 20260102 с\nВ миллисекундах: 20260102000\nДата и время UTC: 1970-08-23T11:48:22Z",
+   "data": {
+    "unix": 20260102,
+    "milliseconds": 20260102000,
+    "iso_utc": "1970-08-23T11:48:22Z",
+    "source": "seconds"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Формат",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Unix, секунды",
+      20260102
+     ],
+     [
+      "Unix, миллисекунды",
+      20260102000
+     ],
+     [
+      "ISO 8601, UTC",
+      "1970-08-23T11:48:22Z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "вчера"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите Unix-время в секундах или дату в формате ISO, например 2026-11-30T12:00:00Z"
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "99999999999999",
+   "unit": "seconds"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите Unix-время в секундах или дату в формате ISO, например 2026-11-30T12:00:00Z"
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": "2026-13-01"
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите Unix-время в секундах или дату в формате ISO, например 2026-11-30T12:00:00Z"
+  }
+ },
+ {
+  "tool": "dev.timestamp",
+  "args": {
+   "value": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Время или дата ISO»"
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.2.3",
+   "second": "1.2.10"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.2.3» меньше версии «1.2.10».",
+   "data": {
+    "first": "1.2.3",
+    "second": "1.2.10",
+    "comparison": -1,
+    "relation": "меньше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.0",
+   "second": "1.0.0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.0» равна версии «1.0.0».",
+   "data": {
+    "first": "1.0",
+    "second": "1.0.0",
+    "comparison": 0,
+    "relation": "равна"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "2.0-rc1",
+   "second": "2.0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «2.0-rc1» меньше версии «2.0».",
+   "data": {
+    "first": "2.0-rc1",
+    "second": "2.0",
+    "comparison": -1,
+    "relation": "меньше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "v1.0.post1",
+   "second": "1.0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «v1.0.post1» больше версии «1.0».",
+   "data": {
+    "first": "v1.0.post1",
+    "second": "1.0",
+    "comparison": 1,
+    "relation": "больше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.0a1",
+   "second": "1.0b1"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.0a1» меньше версии «1.0b1».",
+   "data": {
+    "first": "1.0a1",
+    "second": "1.0b1",
+    "comparison": -1,
+    "relation": "меньше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.0+x",
+   "second": "1.0+y"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.0+x» равна версии «1.0+y».",
+   "data": {
+    "first": "1.0+x",
+    "second": "1.0+y",
+    "comparison": 0,
+    "relation": "равна"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.0-dev",
+   "second": "1.0-alpha"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.0-dev» меньше версии «1.0-alpha».",
+   "data": {
+    "first": "1.0-dev",
+    "second": "1.0-alpha",
+    "comparison": -1,
+    "relation": "меньше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "версия",
+   "second": "1"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверная версия «версия»: нужна форма вроде 1.2.3 или 2.0-rc1"
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1 2",
+   "second": "1"
+  },
+  "want": {
+   "ok": false,
+   "error": "Версия должна быть одной непустой строкой без пробелов"
+  }
+ },
+ {
+  "tool": "dev.version_compare",
+  "args": {
+   "first": "1.0-foo.2",
+   "second": "1.0-foo.10"
+  },
+  "want": {
+   "ok": true,
+   "text": "Версия «1.0-foo.2» меньше версии «1.0-foo.10».",
+   "data": {
+    "first": "1.0-foo.2",
+    "second": "1.0-foo.10",
+    "comparison": -1,
+    "relation": "меньше"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "#ff0000",
+   "background": "#fff"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #FF0000; RGB(255, 0, 0); HSL(0.00°, 100.00%, 50.00%).\nКонтраст с #FFFFFF: 4.00:1. Обычный текст: недостаточно; крупный текст: достаточно.",
+   "data": {
+    "hex": "#FF0000",
+    "rgb": [
+     255,
+     0,
+     0
+    ],
+    "alpha": 1.0,
+    "hsl": [
+     0.0,
+     100.0,
+     50.0
+    ],
+    "background": {
+     "hex": "#FFFFFF",
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "alpha": 1.0,
+     "hsl": [
+      0.0,
+      0.0,
+      100.0
+     ]
+    },
+    "contrast": 4.0,
+    "normal_text": false,
+    "large_text": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#FF0000"
+     ],
+     [
+      "RGB",
+      [
+       255,
+       0,
+       0
+      ]
+     ],
+     [
+      "HSL",
+      [
+       0.0,
+       100.0,
+       50.0
+      ]
+     ],
+     [
+      "Контраст",
+      "4.00:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "#abc",
+   "background": "#000000"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #AABBCC; RGB(170, 187, 204); HSL(210.00°, 25.00%, 73.33%).\nКонтраст с #000000: 10.69:1. Обычный текст: достаточно; крупный текст: достаточно.",
+   "data": {
+    "hex": "#AABBCC",
+    "rgb": [
+     170,
+     187,
+     204
+    ],
+    "alpha": 1.0,
+    "hsl": [
+     210.0,
+     25.0,
+     73.33
+    ],
+    "background": {
+     "hex": "#000000",
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0,
+     "hsl": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "contrast": 10.69,
+    "normal_text": true,
+    "large_text": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#AABBCC"
+     ],
+     [
+      "RGB",
+      [
+       170,
+       187,
+       204
+      ]
+     ],
+     [
+      "HSL",
+      [
+       210.0,
+       25.0,
+       73.33
+      ]
+     ],
+     [
+      "Контраст",
+      "10.69:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "rgb(0, 128, 255)",
+   "background": "white"
+  },
+  "want": {
+   "ok": false,
+   "error": "Цвет должен быть в формате #RRGGBB, rgb(255, 0, 0) или hsl(0, 100%, 50%)"
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "hsl(210, 50%, 40%)",
+   "background": "#ffffff"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #336699; RGB(51, 102, 153); HSL(210.00°, 50.00%, 40.00%).\nКонтраст с #FFFFFF: 6.00:1. Обычный текст: достаточно; крупный текст: достаточно.",
+   "data": {
+    "hex": "#336699",
+    "rgb": [
+     51,
+     102,
+     153
+    ],
+    "alpha": 1.0,
+    "hsl": [
+     210.0,
+     50.0,
+     40.0
+    ],
+    "background": {
+     "hex": "#FFFFFF",
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "alpha": 1.0,
+     "hsl": [
+      0.0,
+      0.0,
+      100.0
+     ]
+    },
+    "contrast": 6.0,
+    "normal_text": true,
+    "large_text": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#336699"
+     ],
+     [
+      "RGB",
+      [
+       51,
+       102,
+       153
+      ]
+     ],
+     [
+      "HSL",
+      [
+       210.0,
+       50.0,
+       40.0
+      ]
+     ],
+     [
+      "Контраст",
+      "6.00:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "rgba(10,20,30,0.5)",
+   "background": "#fff"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #0A141E80; RGB(10, 20, 30); HSL(210.00°, 50.00%, 7.84%).\nКонтраст с #FFFFFF: 3.50:1. Обычный текст: недостаточно; крупный текст: достаточно.",
+   "data": {
+    "hex": "#0A141E80",
+    "rgb": [
+     10,
+     20,
+     30
+    ],
+    "alpha": 0.5,
+    "hsl": [
+     210.0,
+     50.0,
+     7.84
+    ],
+    "background": {
+     "hex": "#FFFFFF",
+     "rgb": [
+      255,
+      255,
+      255
+     ],
+     "alpha": 1.0,
+     "hsl": [
+      0.0,
+      0.0,
+      100.0
+     ]
+    },
+    "contrast": 3.5,
+    "normal_text": false,
+    "large_text": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#0A141E80"
+     ],
+     [
+      "RGB",
+      [
+       10,
+       20,
+       30
+      ]
+     ],
+     [
+      "HSL",
+      [
+       210.0,
+       50.0,
+       7.84
+      ]
+     ],
+     [
+      "Контраст",
+      "3.50:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "#11223344",
+   "background": "rgb(1 2 3 / 50%)"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #11223344; RGB(17, 34, 51); HSL(210.00°, 50.00%, 13.33%).\nКонтраст с #01020380: 1.45:1. Обычный текст: недостаточно; крупный текст: недостаточно.",
+   "data": {
+    "hex": "#11223344",
+    "rgb": [
+     17,
+     34,
+     51
+    ],
+    "alpha": 0.26666666666666666,
+    "hsl": [
+     210.0,
+     50.0,
+     13.33
+    ],
+    "background": {
+     "hex": "#01020380",
+     "rgb": [
+      1,
+      2,
+      3
+     ],
+     "alpha": 0.5,
+     "hsl": [
+      210.0,
+      50.0,
+      0.78
+     ]
+    },
+    "contrast": 1.45,
+    "normal_text": false,
+    "large_text": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#11223344"
+     ],
+     [
+      "RGB",
+      [
+       17,
+       34,
+       51
+      ]
+     ],
+     [
+      "HSL",
+      [
+       210.0,
+       50.0,
+       13.33
+      ]
+     ],
+     [
+      "Контраст",
+      "1.45:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "rgb(300,0,0)",
+   "background": "#fff"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверные числа в цвете: RGB — от 0 до 255, HSL — H в градусах, S и L от 0% до 100%"
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "красный",
+   "background": "#fff"
+  },
+  "want": {
+   "ok": false,
+   "error": "Цвет должен быть в формате #RRGGBB, rgb(255, 0, 0) или hsl(0, 100%, 50%)"
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "#12345",
+   "background": "#fff"
+  },
+  "want": {
+   "ok": false,
+   "error": "HEX-цвет должен содержать 3, 4, 6 или 8 цифр"
+  }
+ },
+ {
+  "tool": "dev.color",
+  "args": {
+   "color": "hsl(-30deg, 100%, 50%)",
+   "background": "#808080"
+  },
+  "want": {
+   "ok": true,
+   "text": "Цвет: #FF0080; RGB(255, 0, 128); HSL(329.88°, 100.00%, 50.00%).\nКонтраст с #808080: 1.05:1. Обычный текст: недостаточно; крупный текст: недостаточно.",
+   "data": {
+    "hex": "#FF0080",
+    "rgb": [
+     255,
+     0,
+     128
+    ],
+    "alpha": 1.0,
+    "hsl": [
+     329.88,
+     100.0,
+     50.0
+    ],
+    "background": {
+     "hex": "#808080",
+     "rgb": [
+      128,
+      128,
+      128
+     ],
+     "alpha": 1.0,
+     "hsl": [
+      0.0,
+      0.0,
+      50.2
+     ]
+    },
+    "contrast": 1.05,
+    "normal_text": false,
+    "large_text": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "HEX",
+      "#FF0080"
+     ],
+     [
+      "RGB",
+      [
+       255,
+       0,
+       128
+      ]
+     ],
+     [
+      "HSL",
+      [
+       329.88,
+       100.0,
+       50.0
+      ]
+     ],
+     [
+      "Контраст",
+      "1.05:1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "192.168.1.17/24"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 192.168.1.0/24\nМаска: 255.255.255.0\nДиапазон: 192.168.1.1 — 192.168.1.254\nВсего адресов: 256; доступно узлам: 254",
+   "data": {
+    "network": "192.168.1.0",
+    "prefix": 24,
+    "cidr": "192.168.1.0/24",
+    "version": 4,
+    "netmask": "255.255.255.0",
+    "wildcard": "0.0.0.255",
+    "broadcast": "192.168.1.255",
+    "first_host": "192.168.1.1",
+    "last_host": "192.168.1.254",
+    "total_addresses": 256,
+    "usable_hosts": 254
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "192.168.1.0/24"
+     ],
+     [
+      "Маска",
+      "255.255.255.0"
+     ],
+     [
+      "Первый адрес",
+      "192.168.1.1"
+     ],
+     [
+      "Последний адрес",
+      "192.168.1.254"
+     ],
+     [
+      "Всего адресов",
+      256
+     ],
+     [
+      "Доступно узлам",
+      254
+     ],
+     [
+      "Обратная маска",
+      "0.0.0.255"
+     ],
+     [
+      "Широковещательный",
+      "192.168.1.255"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "10.0.0.0/31"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 10.0.0.0/31\nМаска: 255.255.255.254\nДиапазон: 10.0.0.0 — 10.0.0.1\nВсего адресов: 2; доступно узлам: 2",
+   "data": {
+    "network": "10.0.0.0",
+    "prefix": 31,
+    "cidr": "10.0.0.0/31",
+    "version": 4,
+    "netmask": "255.255.255.254",
+    "wildcard": "0.0.0.1",
+    "broadcast": "10.0.0.1",
+    "first_host": "10.0.0.0",
+    "last_host": "10.0.0.1",
+    "total_addresses": 2,
+    "usable_hosts": 2
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "10.0.0.0/31"
+     ],
+     [
+      "Маска",
+      "255.255.255.254"
+     ],
+     [
+      "Первый адрес",
+      "10.0.0.0"
+     ],
+     [
+      "Последний адрес",
+      "10.0.0.1"
+     ],
+     [
+      "Всего адресов",
+      2
+     ],
+     [
+      "Доступно узлам",
+      2
+     ],
+     [
+      "Обратная маска",
+      "0.0.0.1"
+     ],
+     [
+      "Широковещательный",
+      "10.0.0.1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "10.0.0.1"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 10.0.0.1/32\nМаска: 255.255.255.255\nДиапазон: 10.0.0.1 — 10.0.0.1\nВсего адресов: 1; доступно узлам: 1",
+   "data": {
+    "network": "10.0.0.1",
+    "prefix": 32,
+    "cidr": "10.0.0.1/32",
+    "version": 4,
+    "netmask": "255.255.255.255",
+    "wildcard": "0.0.0.0",
+    "broadcast": "10.0.0.1",
+    "first_host": "10.0.0.1",
+    "last_host": "10.0.0.1",
+    "total_addresses": 1,
+    "usable_hosts": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "10.0.0.1/32"
+     ],
+     [
+      "Маска",
+      "255.255.255.255"
+     ],
+     [
+      "Первый адрес",
+      "10.0.0.1"
+     ],
+     [
+      "Последний адрес",
+      "10.0.0.1"
+     ],
+     [
+      "Всего адресов",
+      1
+     ],
+     [
+      "Доступно узлам",
+      1
+     ],
+     [
+      "Обратная маска",
+      "0.0.0.0"
+     ],
+     [
+      "Широковещательный",
+      "10.0.0.1"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "0.0.0.0/0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 0.0.0.0/0\nМаска: 0.0.0.0\nДиапазон: 0.0.0.1 — 255.255.255.254\nВсего адресов: 4294967296; доступно узлам: 4294967294",
+   "data": {
+    "network": "0.0.0.0",
+    "prefix": 0,
+    "cidr": "0.0.0.0/0",
+    "version": 4,
+    "netmask": "0.0.0.0",
+    "wildcard": "255.255.255.255",
+    "broadcast": "255.255.255.255",
+    "first_host": "0.0.0.1",
+    "last_host": "255.255.255.254",
+    "total_addresses": 4294967296,
+    "usable_hosts": 4294967294
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "0.0.0.0/0"
+     ],
+     [
+      "Маска",
+      "0.0.0.0"
+     ],
+     [
+      "Первый адрес",
+      "0.0.0.1"
+     ],
+     [
+      "Последний адрес",
+      "255.255.255.254"
+     ],
+     [
+      "Всего адресов",
+      4294967296
+     ],
+     [
+      "Доступно узлам",
+      4294967294
+     ],
+     [
+      "Обратная маска",
+      "255.255.255.255"
+     ],
+     [
+      "Широковещательный",
+      "255.255.255.255"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "2001:db8::1/64"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 2001:db8::/64\nМаска: ffff:ffff:ffff:ffff::\nДиапазон: 2001:db8:: — 2001:db8::ffff:ffff:ffff:ffff\nВсего адресов: 18446744073709551616; доступно узлам: 18446744073709551616",
+   "data": {
+    "network": "2001:db8::",
+    "prefix": 64,
+    "cidr": "2001:db8::/64",
+    "version": 6,
+    "netmask": "ffff:ffff:ffff:ffff::",
+    "wildcard": null,
+    "broadcast": null,
+    "first_host": "2001:db8::",
+    "last_host": "2001:db8::ffff:ffff:ffff:ffff",
+    "total_addresses": 18446744073709551616,
+    "usable_hosts": 18446744073709551616
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "2001:db8::/64"
+     ],
+     [
+      "Маска",
+      "ffff:ffff:ffff:ffff::"
+     ],
+     [
+      "Первый адрес",
+      "2001:db8::"
+     ],
+     [
+      "Последний адрес",
+      "2001:db8::ffff:ffff:ffff:ffff"
+     ],
+     [
+      "Всего адресов",
+      18446744073709551616
+     ],
+     [
+      "Доступно узлам",
+      18446744073709551616
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "::/0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: ::/0\nМаска: ::\nДиапазон: :: — ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff\nВсего адресов: 340282366920938463463374607431768211456; доступно узлам: 340282366920938463463374607431768211456",
+   "data": {
+    "network": "::",
+    "prefix": 0,
+    "cidr": "::/0",
+    "version": 6,
+    "netmask": "::",
+    "wildcard": null,
+    "broadcast": null,
+    "first_host": "::",
+    "last_host": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+    "total_addresses": 340282366920938463463374607431768211456,
+    "usable_hosts": 340282366920938463463374607431768211456
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "::/0"
+     ],
+     [
+      "Маска",
+      "::"
+     ],
+     [
+      "Первый адрес",
+      "::"
+     ],
+     [
+      "Последний адрес",
+      "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff"
+     ],
+     [
+      "Всего адресов",
+      340282366920938463463374607431768211456
+     ],
+     [
+      "Доступно узлам",
+      340282366920938463463374607431768211456
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "10.0.0.0/255.255.0.0"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 10.0.0.0/16\nМаска: 255.255.0.0\nДиапазон: 10.0.0.1 — 10.0.255.254\nВсего адресов: 65536; доступно узлам: 65534",
+   "data": {
+    "network": "10.0.0.0",
+    "prefix": 16,
+    "cidr": "10.0.0.0/16",
+    "version": 4,
+    "netmask": "255.255.0.0",
+    "wildcard": "0.0.255.255",
+    "broadcast": "10.0.255.255",
+    "first_host": "10.0.0.1",
+    "last_host": "10.0.255.254",
+    "total_addresses": 65536,
+    "usable_hosts": 65534
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "10.0.0.0/16"
+     ],
+     [
+      "Маска",
+      "255.255.0.0"
+     ],
+     [
+      "Первый адрес",
+      "10.0.0.1"
+     ],
+     [
+      "Последний адрес",
+      "10.0.255.254"
+     ],
+     [
+      "Всего адресов",
+      65536
+     ],
+     [
+      "Доступно узлам",
+      65534
+     ],
+     [
+      "Обратная маска",
+      "0.0.255.255"
+     ],
+     [
+      "Широковещательный",
+      "10.0.255.255"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "10.0.0.0/0.0.0.255"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: 10.0.0.0/24\nМаска: 255.255.255.0\nДиапазон: 10.0.0.1 — 10.0.0.254\nВсего адресов: 256; доступно узлам: 254",
+   "data": {
+    "network": "10.0.0.0",
+    "prefix": 24,
+    "cidr": "10.0.0.0/24",
+    "version": 4,
+    "netmask": "255.255.255.0",
+    "wildcard": "0.0.0.255",
+    "broadcast": "10.0.0.255",
+    "first_host": "10.0.0.1",
+    "last_host": "10.0.0.254",
+    "total_addresses": 256,
+    "usable_hosts": 254
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "10.0.0.0/24"
+     ],
+     [
+      "Маска",
+      "255.255.255.0"
+     ],
+     [
+      "Первый адрес",
+      "10.0.0.1"
+     ],
+     [
+      "Последний адрес",
+      "10.0.0.254"
+     ],
+     [
+      "Всего адресов",
+      256
+     ],
+     [
+      "Доступно узлам",
+      254
+     ],
+     [
+      "Обратная маска",
+      "0.0.0.255"
+     ],
+     [
+      "Широковещательный",
+      "10.0.0.255"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "300.1.1.1/24"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверная подсеть: '300.1.1.1/24' does not appear to be an IPv4 or IPv6 network"
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "сеть"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверная подсеть: 'сеть' does not appear to be an IPv4 or IPv6 network"
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "10.0.0.0/33"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверная подсеть: '10.0.0.0/33' does not appear to be an IPv4 or IPv6 network"
+  }
+ },
+ {
+  "tool": "dev.subnet",
+  "args": {
+   "network": "fe80::1%eth0/64"
+  },
+  "want": {
+   "ok": true,
+   "text": "Сеть: fe80::/64\nМаска: ffff:ffff:ffff:ffff::\nДиапазон: fe80:: — fe80::ffff:ffff:ffff:ffff\nВсего адресов: 18446744073709551616; доступно узлам: 18446744073709551616",
+   "data": {
+    "network": "fe80::",
+    "prefix": 64,
+    "cidr": "fe80::/64",
+    "version": 6,
+    "netmask": "ffff:ffff:ffff:ffff::",
+    "wildcard": null,
+    "broadcast": null,
+    "first_host": "fe80::",
+    "last_host": "fe80::ffff:ffff:ffff:ffff",
+    "total_addresses": 18446744073709551616,
+    "usable_hosts": 18446744073709551616
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Сеть",
+      "fe80::/64"
+     ],
+     [
+      "Маска",
+      "ffff:ffff:ffff:ffff::"
+     ],
+     [
+      "Первый адрес",
+      "fe80::"
+     ],
+     [
+      "Последний адрес",
+      "fe80::ffff:ffff:ffff:ffff"
+     ],
+     [
+      "Всего адресов",
+      18446744073709551616
+     ],
+     [
+      "Доступно узлам",
+      18446744073709551616
+     ]
+    ]
+   }
+  }
+ }
+]

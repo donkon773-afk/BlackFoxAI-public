@@ -1,0 +1,18 @@
+{
+  "id": "openwebrx",
+  "title": "OpenWebRX+ — веб-приёмник",
+  "about": "Водопад и звук из Мастерской через вход хаба. Только приём.",
+  "license": "AGPL-3.0-only",
+  "license_url": "https://github.com/luarvique/openwebrx",
+  "argv": [
+    "/usr/bin/openwebrx"
+  ],
+  "port": 14501,
+  "prefix": true,
+  "ready_path": "/",
+  "ram_mb": 512,
+  "model": {
+    "kind": "http",
+    "program": "radio"
+  }
+}

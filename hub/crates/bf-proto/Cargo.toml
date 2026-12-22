@@ -1,0 +1,21 @@
+[package]
+name = "bf-proto"
+description = "Контракты хаба BlackFox, совпадающие с Python байт в байт: пароли, токены, подписи узлов, журнал безопасности"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[dependencies]
+base64.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+hmac.workspace = true
+pbkdf2.workspace = true
+rsa.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true

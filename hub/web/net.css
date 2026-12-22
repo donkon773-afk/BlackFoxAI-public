@@ -1,0 +1,13 @@
+.net-page{max-width:1100px;margin:auto;padding:20px;line-height:1.6}
+.net-page section{padding:18px;margin:18px 0;border:1px solid var(--border,#39414d);border-radius:12px;background:var(--panel,#182029)}
+.net-page label{display:block;margin:12px 0}
+.net-page input,.net-page select{display:block;box-sizing:border-box;max-width:100%;width:100%;min-height:46px;padding:10px;font:inherit;color:inherit;background:var(--bg,#111821);border:1px solid var(--border,#546071);border-radius:6px}
+.net-page button{min-height:46px;padding:10px 18px;margin:6px 8px 6px 0;cursor:pointer;font:inherit;border:1px solid var(--border,#526174);border-radius:8px;color:inherit;background:var(--panel,#243243)}
+.net-page button:focus-visible,.net-page input:focus-visible,.net-page select:focus-visible{outline:3px solid #83cced;outline-offset:3px}
+.net-page button:disabled{opacity:.55;cursor:wait}
+.net-page .net-status{padding:12px;border-left:4px solid #83cced;white-space:pre-wrap;overflow-wrap:anywhere}
+.net-page small{display:block;opacity:.8}
+.net-page .net-scroll{overflow-x:auto}
+.net-page table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.net-page th,.net-page td{padding:10px;border-bottom:1px solid var(--border,#39414d);overflow-wrap:anywhere}
+@media(max-width:600px){.net-page{padding:10px}.net-page section{padding:12px}.net-page button{width:100%;margin:6px 0}.net-page th,.net-page td{padding:7px}}

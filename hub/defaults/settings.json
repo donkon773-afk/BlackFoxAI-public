@@ -1,0 +1,510 @@
+{
+ "_": "Сгенерировано tools/rust_defaults.py из hub_server. Руками не править.",
+ "value": {
+  "hub_context": {
+   "enabled": true,
+   "name": "BlackFox AI Workstation",
+   "description": "Локальная платформа управления кластером LLM и среда разработки.",
+   "instructions": ""
+  },
+  "memory": {
+   "enabled": true,
+   "capture_short": true,
+   "short_hours": 24,
+   "short_limit": 100,
+   "long_limit": 500,
+   "context_chars": 4000,
+   "share_with_cloud": false,
+   "auto_compact": true,
+   "compression_mode": "read",
+   "memory_tokens": 768,
+   "strict_tokens": false,
+   "long_quota": 10000,
+   "promote_hits": 3,
+   "cold_days": 60
+  },
+  "memory_control": {
+   "enabled": false,
+   "quiesce_timeout_s": 120,
+   "switch_wait_s": 30,
+   "offline_lease_s": 900,
+   "default_compression": "quality_first",
+   "research_enabled": false
+  },
+  "runtime": {
+   "profiles": {}
+  },
+  "llm": {
+   "max_tokens": 2048,
+   "temperature": 0.3,
+   "top_p": 0.95,
+   "reasoning_effort": "none",
+   "timeout_s": 180,
+   "stream": true,
+   "history_turns": 8,
+   "pipeline_context_chars": 1500,
+   "force_language": true
+  },
+  "telemetry": {
+   "interval_s": 1.5,
+   "agent_port": 8766,
+   "agent_token": "",
+   "llm_ping_interval_s": 10,
+   "speedtest_interval_s": 30,
+   "speedtest_bytes": 2000000,
+   "history_len": 60,
+   "agent_auto_update": true,
+   "agent_auto_update_interval_s": 120
+  },
+  "connection": {
+   "tunnel_host": "localhost",
+   "port": 8765
+  },
+  "admin": {
+   "enabled": true,
+   "extra_ips": [],
+   "command_node": ""
+  },
+  "security": {
+   "enabled": false,
+   "restrict_network": true,
+   "allow_cidrs": [],
+   "bind": "0.0.0.0",
+   "session_hours": 72,
+   "lockout_fails": 8,
+   "lockout_minutes": 15,
+   "web": {
+    "session_idle_h": 12,
+    "session_max_h": 168,
+    "login_enforce_at": null,
+    "allowed_hosts": "auto",
+    "csp_extra_connect": [],
+    "frame_ancestors": [],
+    "csp_script_enforce": false
+   },
+   "network": {
+    "peer_filter": "enforce",
+    "allow_lan": false,
+    "bind_wait_s": 120
+   },
+   "sign_agents": true,
+   "node_auth": {
+    "mode": "dual",
+    "rotate_days": 90
+   },
+   "accounts": {
+    "legacy_login": true
+   },
+   "tls": {
+    "enabled": false,
+    "cert": "",
+    "key": ""
+   },
+   "shield": {
+    "enabled": false,
+    "port": 8767,
+    "node_port": 8768,
+    "strict": false
+   },
+   "killswitch": {
+    "active": false
+   },
+   "audit": {
+    "chat_text": false
+   },
+   "notify": {
+    "danger_toast": false
+   }
+  },
+  "council": {
+   "rounds": 1,
+   "draft_chars": 3500,
+   "critique_chars": 1500,
+   "critique_max_tokens": 700,
+   "moderator": ""
+  },
+  "cognitive": {
+   "enabled": false,
+   "executors": {},
+   "profiles": [],
+   "jit_nodes": [],
+   "sync_s": 20,
+   "budget_calls": 20,
+   "llm_tokens": 8000,
+   "require_measured_checkers": false,
+   "max_false_accept": 0.1,
+   "max_false_reject": 0.34
+  },
+  "mcp": {
+   "enabled": false,
+   "allowed_origins": [],
+   "rate_per_min": 120,
+   "disabled_tools": []
+  },
+  "chat_limits": {
+   "chats_per_owner": 2000,
+   "chats_total": 20000,
+   "chat_mb": 64,
+   "owner_mb": 512,
+   "total_mb": 4096,
+   "chats_per_min": 120,
+   "messages_per_min": 600,
+   "list_size": 1000
+  },
+  "files": {
+   "max_mb": 100,
+   "per_file_chars": 40000,
+   "total_chars": 120000,
+   "history_chars": 6000
+  },
+  "tools": {
+   "approve": "confirm",
+   "gui_approve": "auto",
+   "max_steps": 8,
+   "max_fail_streak": 2,
+   "timeout_s": 120,
+   "max_output_chars": 12000,
+   "history_chars": 3000,
+   "tor": {
+    "enabled": false,
+    "proxy": "127.0.0.1:9150"
+   }
+  },
+  "pipeline": [
+   {
+    "node": "macbook",
+    "label": "Шаг 1: Системная архитектура & Спецификация",
+    "prompt": "Спроектируй архитектуру решения, определи компоненты, структуры данных, интерфейсы и модель безопасности для следующей задачи:"
+   },
+   {
+    "node": "pc_primary",
+    "label": "Шаг 2: Реализация продакшен-кода",
+    "prompt": "На основе архитектурных требований напиши полный, безопасный и оптимизированный продакшен-код с обработкой ошибок:"
+   },
+   {
+    "node": "laptop_3070",
+    "label": "Шаг 3: Red Team анализ векторов атак",
+    "prompt": "Проанализируй предложенное решение на уязвимости (BOLA, OWASP, race conditions, обходы), опиши векторы атак и предложи PoC-проверку:"
+   },
+   {
+    "node": "gtx_1060",
+    "label": "Шаг 4: SecOps аудит и финальная верификация",
+    "prompt": "Проведи финальный аудит безопасности, проверь код на соответствие CWE/OWASP и дай итоговый вердикт по релизу:"
+   }
+  ],
+  "skills": [
+   {
+    "id": "default",
+    "icon": "💬",
+    "name": "Обычный",
+    "desc": "Параметры по умолчанию, роль узла как есть.",
+    "builtin": true,
+    "params": {},
+    "addendum": "",
+    "web": false
+   },
+   {
+    "id": "fast",
+    "icon": "⚡",
+    "name": "Быстрый ответ",
+    "desc": "Короткий ответ по делу, минимум токенов, без рассуждений.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.2,
+     "max_tokens": 700,
+     "reasoning_effort": "none"
+    },
+    "addendum": "Отвечай кратко и по существу, без вступлений и повторов вопроса. Не более нескольких абзацев или короткого списка.",
+    "web": false
+   },
+   {
+    "id": "deep",
+    "icon": "🧠",
+    "name": "Глубокое рассуждение",
+    "desc": "Пошаговый разбор, проверка альтернатив, самопроверка. Дольше и дороже.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.5,
+     "max_tokens": 6000,
+     "reasoning_effort": "high"
+    },
+    "addendum": "Рассуждай пошагово: сначала кратко переформулируй задачу и перечисли допущения, рассмотри 2–3 альтернативных подхода, выбери лучший и обоснуй. В конце дай итоговый ответ и отдельно проверь его на ошибки и упущения.",
+    "web": false
+   },
+   {
+    "id": "web",
+    "icon": "🌐",
+    "name": "Поиск в интернете",
+    "desc": "Хаб ищет в интернете, узел отвечает по найденным источникам со ссылками.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.3
+    },
+    "web": true,
+    "web_results": 5,
+    "web_pages": 3,
+    "addendum": "Тебе переданы результаты поиска в интернете. Опирайся на них, ссылайся на источники в тексте в формате [номер]. Если источники противоречат друг другу или данных недостаточно — прямо скажи об этом. Не выдумывай ссылки."
+   },
+   {
+    "id": "verify",
+    "icon": "✅",
+    "name": "Сверка фактов",
+    "desc": "Проверить утверждения запроса по интернет-источникам.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.2
+    },
+    "web": true,
+    "web_results": 6,
+    "web_pages": 4,
+    "addendum": "Проверь каждое утверждение из сообщения пользователя по переданным источникам. Для каждого укажи: подтверждается / опровергается / не удалось проверить, с цитатой и ссылкой [номер]. В конце — краткий итог."
+   },
+   {
+    "id": "code",
+    "icon": "💻",
+    "name": "Код",
+    "desc": "Максимум кода, минимум слов; низкая температура.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.1,
+     "max_tokens": 4096
+    },
+    "addendum": "Отвечай преимущественно кодом: полным, запускаемым, с комментариями в коде. Пояснения — только необходимые, после кода.",
+    "web": false
+   },
+   {
+    "id": "critic",
+    "icon": "🧐",
+    "name": "Критик",
+    "desc": "Искать ошибки, слабые места и риски; не хвалить.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.3
+    },
+    "addendum": "Твоя задача — критика. Найди ошибки, слабые места, риски, недостающие проверки и спорные решения. Не хвали и не пересказывай; каждое замечание — конкретно, с тем, как исправить.",
+    "web": false
+   },
+   {
+    "id": "brief",
+    "icon": "📝",
+    "name": "Резюме",
+    "desc": "Сжать до ключевых тезисов.",
+    "builtin": true,
+    "params": {
+     "temperature": 0.2,
+     "max_tokens": 800
+    },
+    "addendum": "Сожми ответ до ключевых тезисов в виде короткого списка. Без воды.",
+    "web": false
+   }
+  ],
+  "sky": {
+   "enabled": false,
+   "who": "admin",
+   "app_users": false,
+   "user_daily_calls": 50,
+   "trigger": "toggle",
+   "approve": "auto",
+   "max_calls": 4,
+   "max_context_chars": 16000,
+   "max_answer_chars": 12000,
+   "redact": true,
+   "redact_ips": false,
+   "fallback": true,
+   "max_subtasks": 5,
+   "plan_mode": "fast",
+   "synth": "local",
+   "triage": "off",
+   "triage_model": "jev-1.14.0",
+   "triage_url": "https://api.typesafe.ai",
+   "triage_timeout_s": 5,
+   "agents": [
+    {
+     "id": "claude_api",
+     "name": "Claude (API)",
+     "avatar": "🟠",
+     "color": "#d97757",
+     "provider": "anthropic",
+     "enabled": false,
+     "model": "claude-opus-5",
+     "effort": "high",
+     "fallbacks": true,
+     "kinds": [
+      "solve",
+      "research",
+      "review",
+      "recall"
+     ],
+     "priority": 1,
+     "description": "Сильнейший в коде, архитектуре, длинных рассуждениях и проверке."
+    },
+    {
+     "id": "gpt_api",
+     "name": "GPT (API)",
+     "avatar": "🟢",
+     "color": "#10a37f",
+     "provider": "openai",
+     "enabled": false,
+     "model": "gpt-5",
+     "kinds": [
+      "solve",
+      "research",
+      "review"
+     ],
+     "priority": 2,
+     "description": "Широкие общие знания, математика, быстрые ответы."
+    },
+    {
+     "id": "gemini_api",
+     "name": "Gemini (API)",
+     "avatar": "🔷",
+     "color": "#4285f4",
+     "provider": "gemini",
+     "enabled": false,
+     "model": "gemini-2.5-pro",
+     "kinds": [
+      "research",
+      "solve",
+      "review"
+     ],
+     "priority": 3,
+     "description": "Длинный контекст, свежие знания, разбор больших документов."
+    },
+    {
+     "id": "gemini_vertex",
+     "name": "Gemini (Vertex AI)",
+     "avatar": "☁️",
+     "color": "#34a853",
+     "provider": "vertex",
+     "enabled": false,
+     "model": "gemini-4-carbon",
+     "kinds": [
+      "research",
+      "solve",
+      "review"
+     ],
+     "priority": 3,
+     "description": "Те же модели Gemini через Google Cloud: оплата из кредитов Cloud. Вход — gcloud на машине хаба или ключ."
+    },
+    {
+     "id": "claude_code",
+     "name": "Claude Code (CLI)",
+     "avatar": "✳️",
+     "color": "#d97757",
+     "provider": "cli",
+     "enabled": false,
+     "cli": {
+      "argv": [
+       "claude",
+       "-p",
+       "--output-format",
+       "text"
+      ],
+      "cwd": ""
+     },
+     "kinds": [
+      "solve",
+      "recall",
+      "review"
+     ],
+     "priority": 4,
+     "timeout_s": 900,
+     "description": "Клиент Claude по подписке. С рабочей папкой проекта видит его CLAUDE.md и память."
+    },
+    {
+     "id": "codex_cli",
+     "name": "Codex (CLI)",
+     "avatar": "⬛",
+     "color": "#94a3b8",
+     "provider": "cli",
+     "enabled": false,
+     "cli": {
+      "argv": [
+       "codex",
+       "exec",
+       "--skip-git-repo-check",
+       "--sandbox",
+       "read-only",
+       "-"
+      ],
+      "cwd": ""
+     },
+     "kinds": [
+      "solve",
+      "review"
+     ],
+     "priority": 5,
+     "timeout_s": 900,
+     "description": "Клиент OpenAI Codex по подписке, песочница только на чтение."
+    },
+    {
+     "id": "antigravity",
+     "name": "Antigravity (IDE)",
+     "avatar": "🪐",
+     "color": "#a78bfa",
+     "provider": "desk",
+     "enabled": false,
+     "kinds": [
+      "solve",
+      "research",
+      "recall",
+      "review"
+     ],
+     "priority": 6,
+     "desk": {
+      "wait_min": 30
+     },
+     "description": "IDE-агент: забирает задачи из почтового ящика хаба и отвечает файлом, как на доске агентов."
+    },
+    {
+     "id": "web_relay",
+     "name": "Веб-чат вручную",
+     "avatar": "🌐",
+     "color": "#f59e0b",
+     "provider": "desk",
+     "enabled": false,
+     "kinds": [
+      "research",
+      "recall"
+     ],
+     "priority": 9,
+     "desk": {
+      "wait_min": 60
+     },
+     "description": "Человек копирует задачу в ChatGPT / claude.ai / Gemini и вставляет ответ на вкладке ☁ Sky."
+    },
+    {
+     "id": "neurolab",
+     "name": "Агент NeuroLaB (доска)",
+     "avatar": "🔬",
+     "color": "#4f46e5",
+     "provider": "neurolab",
+     "enabled": false,
+     "kinds": [
+      "solve",
+      "research",
+      "recall",
+      "review"
+     ],
+     "priority": 7,
+     "neurolab": {
+      "agent": "claude",
+      "branch": "branch-blackfox",
+      "wait_min": 60
+     },
+     "description": "Задача на доске площадки: агент работает со своими правилами, памятью и учётом расхода. Нужна включённая «Лаборатория»."
+    }
+   ]
+  },
+  "synapse": {
+   "enabled": false,
+   "upstream": "http://127.0.0.1:5800",
+   "key_file": ""
+  },
+  "budget": {
+   "mode": "work",
+   "virtual_min_gb": 6,
+   "idle_s": 900
+  }
+ }
+}

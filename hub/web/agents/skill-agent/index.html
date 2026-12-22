@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Агент хаба</title>
+  <link rel="stylesheet" href="/agent_art.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <div class="art ag-art" id="art" aria-hidden="true"></div>
+    <div class="ttl">
+      <h1 id="title">Агент</h1>
+      <div class="sub" id="about">Загрузка…</div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </header>
+  <div class="bar">
+    <button id="side" class="btn ghost" type="button" aria-label="Чаты агента" title="Чаты агента">☰</button>
+    <label class="fld">модель <select id="model" aria-label="Модель агента"></select></label>
+    <label id="modeLabel" class="fld">режим <select id="mode" aria-label="Режим чата"></select></label>
+    <span class="grow"></span>
+    <span id="status" class="muted small" aria-live="polite"></span>
+    <button id="new" class="btn" type="button" title="Новый чат с этим агентом">＋ Новый чат</button>
+  </div>
+  <div id="banner" class="banner" hidden></div>
+  <div class="body">
+    <aside class="chats" id="chats" aria-label="Чаты агента"></aside>
+    <main id="log" class="log" aria-live="polite"></main>
+  </div>
+  <form id="composer" class="composer">
+    <details id="workspace" class="workspace" hidden>
+      <summary>Рабочая область файлов</summary>
+      <div class="workspace-fields">
+        <label>Путь агента<input id="workspacePath" type="text" maxlength="780" spellcheck="false"></label>
+        <button id="workspaceSave" class="btn" type="button">Сохранить область</button>
+        <label>Другой путь на текущее задание<input id="workspaceOnce" type="text" maxlength="780" spellcheck="false"></label>
+        <p class="small muted">В этой области модель читает, создаёт и правит файлы. История переписки модели недоступна.</p>
+      </div>
+    </details>
+    <textarea id="text" rows="2" maxlength="500000" placeholder="Задача агенту. Enter — отправить, Shift+Enter — новая строка" aria-label="Сообщение агенту"></textarea>
+    <div class="acts">
+      <button id="stop" class="btn danger" type="button" hidden>■ Стоп</button>
+      <button id="send" class="btn primary" type="submit">Отправить</button>
+    </div>
+  </form>
+  <script src="/agent_art.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

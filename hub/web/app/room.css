@@ -1,0 +1,23 @@
+.in-room .cl-pick, .in-room #clMode, .in-room #clEffort, .in-room #clOrch, .in-room #clKit { display: none; }
+#roomPanel { border-block: 1px solid var(--line); padding: 8px 14px; background: var(--bg-2); }
+.room-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.room-toolbar select { min-width: 0; max-width: min(50vw, 320px); }
+#roomMap { overflow-x: auto; }
+#roomMap svg { display: block; width: 100%; height: clamp(74px, 17vh, 140px); }
+#roomMap text { fill: var(--text); font: 12px system-ui; text-anchor: middle; }
+#roomMap [data-member] { cursor: pointer; }
+#roomMap [data-edge], .room-den { fill: none; stroke: var(--line-2); stroke-width: 2; }
+#roomMap [data-edge].signal { stroke: var(--accent); stroke-dasharray: 6 10; animation: room-signal .8s linear infinite; }
+.room-hit { fill: transparent; }
+.room-body { fill: var(--bg-2); stroke: var(--accent); stroke-width: 2; }
+.room-core { fill: var(--accent); }
+#roomMap .room-minus { fill: var(--text-2); font-size: 18px; }
+#roomMap g:focus .room-body, #roomMap g:hover .room-body { stroke: var(--text); }
+#roomMap .speaking .room-body { fill: var(--accent); animation: room-pulse .8s ease-in-out infinite alternate; }
+#roomMap .speaking .room-core { fill: var(--bg); }
+.arriving { animation: room-in .22s ease-out; }
+.departing { pointer-events: none; animation: room-in .22s reverse forwards; }
+@keyframes room-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes room-signal { to { stroke-dashoffset: -32; } }
+@keyframes room-pulse { to { filter: drop-shadow(0 0 7px var(--accent)); } }
+@media (prefers-reduced-motion: reduce) { #roomMap * { animation: none !important; } }

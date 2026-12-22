@@ -1,0 +1,650 @@
+{
+ "models": [
+  {
+   "engine": "node:pc",
+   "model": "",
+   "name": "PC",
+   "label": "qwen3.5-9b",
+   "side": "local",
+   "ready": true,
+   "efforts": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  {
+   "engine": "cli:claude",
+   "model": "fable",
+   "name": "Fable",
+   "label": "",
+   "side": "cli",
+   "ready": true,
+   "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+   ]
+  },
+  {
+   "engine": "cli:claude",
+   "model": "sonnet",
+   "name": "Sonnet",
+   "label": "",
+   "side": "cli",
+   "ready": true,
+   "efforts": [
+    "low",
+    "medium",
+    "high",
+    "xhigh"
+   ]
+  },
+  {
+   "engine": "cli:codex",
+   "model": "gpt-6.1-terra",
+   "name": "Terra",
+   "label": "",
+   "side": "cli",
+   "ready": true,
+   "efforts": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  {
+   "engine": "sky:ds",
+   "model": "",
+   "name": "DS",
+   "label": "deepseek-v4.1-flash",
+   "side": "cloud",
+   "ready": true,
+   "efforts": []
+  },
+  {
+   "engine": "sky:mm",
+   "model": "",
+   "name": "MM",
+   "label": "minimax-m3.1",
+   "side": "cloud",
+   "ready": true,
+   "efforts": []
+  },
+  {
+   "engine": "own:x",
+   "model": "",
+   "name": "Unknown",
+   "label": "mystery",
+   "side": "own",
+   "ready": true,
+   "efforts": []
+  }
+ ],
+ "resolve": {
+  "local-first": [
+   [
+    {
+     "id": "t1",
+     "engine": "node:pc",
+     "model": "",
+     "name": "Узел кластера · PC",
+     "effort": "medium",
+     "role": "Отвечай коротко и по делу.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Облако · Fable",
+     "effort": "high",
+     "role": "",
+     "duty": "heavy",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "solo",
+    "audit": false,
+    "revise": false,
+    "parts": 4
+   },
+   []
+  ],
+  "code-review": [
+   [
+    {
+     "id": "t1",
+     "engine": "cli:claude",
+     "model": "sonnet",
+     "name": "Разработчик · Sonnet",
+     "effort": "high",
+     "role": "Пиши рабочий, проверенный код. Объясняй только неочевидное.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Архитектор · Fable",
+     "effort": "xhigh",
+     "role": "Ты берёшь трудные инженерные задачи: продумай устройство, затем дай полный код.",
+     "duty": "heavy",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Ревьюер · Terra",
+     "effort": "high",
+     "role": "Ищи ошибки логики, граничные случаи, уязвимости и несоответствие требованиям.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   []
+  ],
+  "big-build": [
+   [
+    {
+     "id": "t1",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Координатор · DS",
+     "effort": "",
+     "role": "Дели работу на независимые части с понятными границами и интерфейсами.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "cli:claude",
+     "model": "sonnet",
+     "name": "Кодер 1 · Sonnet",
+     "effort": "medium",
+     "role": "",
+     "duty": "worker",
+     "x": 0.325,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "sky:mm",
+     "model": "",
+     "name": "Кодер 2 · MM",
+     "effort": "",
+     "role": "",
+     "duty": "worker",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t4",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Ведущий инженер · Fable",
+     "effort": "xhigh",
+     "role": "",
+     "duty": "heavy",
+     "x": 0.675,
+     "y": 0.5
+    },
+    {
+     "id": "t5",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Ревьюер · Terra",
+     "effort": "high",
+     "role": "Проверь, что части стыкуются, а код целиком решает задачу.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "coop",
+    "audit": true,
+    "revise": true,
+    "parts": 5
+   },
+   []
+  ],
+  "research": [
+   [
+    {
+     "id": "t1",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Руководитель исследования · DS",
+     "effort": "",
+     "role": "Указывай источники. Отделяй факты от предположений.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Исследователь 1 · DS",
+     "effort": "",
+     "role": "Открывай первоисточники встроенным браузером и приводи ссылки.",
+     "duty": "worker",
+     "x": 0.325,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "sky:mm",
+     "model": "",
+     "name": "Исследователь 2 · MM",
+     "effort": "",
+     "role": "Открывай первоисточники встроенным браузером и приводи ссылки.",
+     "duty": "worker",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t4",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Аналитик · Fable",
+     "effort": "high",
+     "role": "",
+     "duty": "heavy",
+     "x": 0.675,
+     "y": 0.5
+    },
+    {
+     "id": "t5",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Проверка фактов · Terra",
+     "effort": "high",
+     "role": "Проверь каждое утверждение: есть ли источник, нет ли противоречий и устаревших данных.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "coop",
+    "audit": true,
+    "revise": false,
+    "parts": 4
+   },
+   []
+  ],
+  "math": [
+   [
+    {
+     "id": "t1",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Решатель · DS",
+     "effort": "",
+     "role": "Решай по шагам, проверяй каждый переход, в конце дай ответ отдельной строкой.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Математик · Fable",
+     "effort": "xhigh",
+     "role": "Дай строгое решение; где возможно — проверь подстановкой или вторым способом.",
+     "duty": "heavy",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Проверка · Terra",
+     "effort": "high",
+     "role": "Пересчитай ключевые шаги независимо. Ищи арифметические и логические ошибки.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   []
+  ],
+  "long-docs": [
+   [
+    {
+     "id": "t1",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Координатор · DS",
+     "effort": "",
+     "role": "Ссылайся на конкретные места документа.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "sky:mm",
+     "model": "",
+     "name": "Чтец 1 · MM",
+     "effort": "",
+     "role": "",
+     "duty": "worker",
+     "x": 0.325,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "cli:claude",
+     "model": "sonnet",
+     "name": "Чтец 2 · Sonnet",
+     "effort": "medium",
+     "role": "",
+     "duty": "worker",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t4",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Аналитик · Fable",
+     "effort": "high",
+     "role": "",
+     "duty": "heavy",
+     "x": 0.675,
+     "y": 0.5
+    },
+    {
+     "id": "t5",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Проверка · Terra",
+     "effort": "medium",
+     "role": "Сверь выводы с текстом документа: нет ли пропусков и искажений.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "coop",
+    "audit": true,
+    "revise": false,
+    "parts": 4
+   },
+   []
+  ],
+  "writing": [
+   [
+    {
+     "id": "t1",
+     "engine": "sky:ds",
+     "model": "",
+     "name": "Автор · DS",
+     "effort": "",
+     "role": "Пиши живо и ясно, без канцелярита. Соблюдай заданный объём и тон.",
+     "duty": "lead",
+     "x": 0.15,
+     "y": 0.5
+    },
+    {
+     "id": "t2",
+     "engine": "cli:claude",
+     "model": "fable",
+     "name": "Старший автор · Fable",
+     "effort": "high",
+     "role": "",
+     "duty": "heavy",
+     "x": 0.5,
+     "y": 0.5
+    },
+    {
+     "id": "t3",
+     "engine": "cli:codex",
+     "model": "gpt-6.1-terra",
+     "name": "Редактор · Terra",
+     "effort": "medium",
+     "role": "Проверь факты, логику, стиль, грамотность и соответствие заданию.",
+     "duty": "auditor",
+     "x": 0.85,
+     "y": 0.5
+    }
+   ],
+   {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   []
+  ]
+ },
+ "recommend": {
+  "by_need": [
+   {
+    "need": "code",
+    "title": "Код",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 10,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 10,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     },
+     {
+      "engine": "cli:codex",
+      "model": "gpt-6.1-terra",
+      "name": "Terra",
+      "score": 7,
+      "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5)."
+     }
+    ]
+   },
+   {
+    "need": "reason",
+    "title": "Рассуждения",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 10,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 8,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     },
+     {
+      "engine": "cli:codex",
+      "model": "gpt-6.1-terra",
+      "name": "Terra",
+      "score": 7,
+      "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5)."
+     }
+    ]
+   },
+   {
+    "need": "review",
+    "title": "Проверка и аудит",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 10,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "cli:codex",
+      "model": "gpt-6.1-terra",
+      "name": "Terra",
+      "score": 9,
+      "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5)."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 8,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     }
+    ]
+   },
+   {
+    "need": "research",
+    "title": "Поиск и исследование",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 9,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "sky:ds",
+      "model": "",
+      "name": "DS",
+      "score": 8,
+      "summary": "DeepSeek V4.1 Flash — лучшее соотношение цены и качества: ~242 т/с, $0,30/$1,20, DeepSWE 74,2, GPQA 90,9. Алиас deepseek-chat у DeepSeek объявлен устаревшим — рабочее имя deepseek-flash."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 7,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     }
+    ]
+   },
+   {
+    "need": "write",
+    "title": "Тексты",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 9,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 8,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     },
+     {
+      "engine": "cli:codex",
+      "model": "gpt-6.1-terra",
+      "name": "Terra",
+      "score": 7,
+      "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5)."
+     }
+    ]
+   },
+   {
+    "need": "fast",
+    "title": "Скорость и цена",
+    "models": [
+     {
+      "engine": "sky:ds",
+      "model": "",
+      "name": "DS",
+      "score": 10,
+      "summary": "DeepSeek V4.1 Flash — лучшее соотношение цены и качества: ~242 т/с, $0,30/$1,20, DeepSWE 74,2, GPQA 90,9. Алиас deepseek-chat у DeepSeek объявлен устаревшим — рабочее имя deepseek-flash."
+     },
+     {
+      "engine": "sky:mm",
+      "model": "",
+      "name": "MM",
+      "score": 9,
+      "summary": "MiniMax M3.1 Flash — автоматизация (AutomationBench 62,8), быстрая и дешёвая, но много галлюцинаций: не ставить проверяющей."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 7,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     }
+    ]
+   },
+   {
+    "need": "longctx",
+    "title": "Длинный контекст",
+    "models": [
+     {
+      "engine": "cli:claude",
+      "model": "fable",
+      "name": "Fable",
+      "score": 8,
+      "summary": "Claude Fable 5.2 — №1 индекса Artificial Analysis (65), лидер FrontierCode 2.0 и FrontierSWE v2, HLE с инструментами 74,2. Дорогая ($8/$40)."
+     },
+     {
+      "engine": "cli:claude",
+      "model": "sonnet",
+      "name": "Sonnet",
+      "score": 8,
+      "summary": "Claude Sonnet 5.5 — лучший Terminal-Bench 4.0 среди официальных цифр (70,6) вдвое дешевле Opus, ~147 токенов/с."
+     },
+     {
+      "engine": "cli:codex",
+      "model": "gpt-6.1-terra",
+      "name": "Terra",
+      "score": 7,
+      "summary": "GPT-6.1 Terra — самая низкая доля галлюцинаций в семействе GPT-6 (34,5%), MMMU-Pro 85,5, недорогая ($1/$5)."
+     }
+    ]
+   }
+  ],
+  "warnings": [
+   "MM: много галлюцинаций по данным Artificial Analysis — не ставьте её аудитором."
+  ],
+  "unknown": [
+   "Unknown"
+  ]
+ }
+}

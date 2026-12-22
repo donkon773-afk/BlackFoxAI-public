@@ -1,0 +1,110 @@
+{
+  "id": "radiopulse",
+  "title": "РадиоПульс — окно ПК",
+  "about": "Станция РадиоПульс на ПК: принимает кадры телефонов (Wi-Fi, Bluetooth, соты, спутники), считает места источников, аномалии, глушение и метки-трекеры. Данные в папке RadioPulsePC профиля.",
+  "process": "radiopulse-pc.exe",
+  "exe": "{data}/app/radiopulse-pc.exe",
+  "data": "{datadir}",
+  "launch": ["explorer.exe", "{exe_native}"],
+  "start_wait": 12,
+  "stop_wait": 12,
+  "ports": [9470],
+  "settings_file": "{data}/settings.json",
+  "vars": {
+    "datadir": {"env": "RADIOPULSE_DATA", "default": "~/RadioPulsePC"},
+    "repo": {"env": "RADIOPULSE_REPO", "default": "~/radiopulse"},
+    "cargo": {"env": "RADIOPULSE_CARGO", "default": "~/.cargo/bin/cargo.exe"}
+  },
+  "areas": {
+    "reports": {"path": "{data}/reports", "glob": "*.txt", "about": "отчёты разборов: audit-* (весь архив), trip-* (поездки), compare-* (сравнение поездок)"},
+    "trips": {"path": "{data}/trips", "glob": "*.json", "list_only": true, "about": "слои поездок для карты окна (с координатами — содержимое не отдаётся)"},
+    "captures": {"path": "{data}/captures", "glob": "*", "list_only": true, "about": "записи вкладки «Сеть» (pcapng)"},
+    "config": {"path": "{data}", "glob": "*.json", "about": "settings.json, device_ips.json, bridges.json"},
+    "lists": {"path": "{data}", "glob": "*.txt", "about": "own_devices.txt (свои устройства), trip_known.txt (опознанные в поездках)"}
+  },
+  "logs": ["reports"],
+  "deny": ["*.dpapi", "archive.db*", "*.db", "*.bin", "keyring*", "vault*", "*.pbf", "*.gz", "bridges.json"],
+  "redact": [
+    {"pattern": "(?<![\\d.])-?\\d{1,3}\\.\\d{4,}(?![\\d.])", "replace": "[коорд.]"}
+  ],
+  "event_names": ["radiopulse"],
+  "notes": [
+    "Архив archive.db зашифрован ключом этого ПК (DPAPI): коннектор его не читает, разбирают его действия (инструменты pc-app/examples) по копии-снимку.",
+    "Действия собираются cargo в {state}/radiopulse-target: первый запуск каждого — несколько минут, дальше секунды.",
+    "Координаты в выводе заменены на [коорд.]: инструменты разбора и так дают места расстоянием от «дома» телефона.",
+    "vault.dpapi, keyring.dpapi и archive.db — ключ и архив этого ПК: не удалять, не переносить."
+  ],
+  "actions": {
+    "node_health": {
+      "about": "Ровность передачи телефонов: разрывы между кадрами, доля кадров с координатами, число источников за N минут.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "node_health", "--", "{minutes}", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"minutes": {"type": "integer", "min": 1, "max": 43200, "default": 120}, "tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "compare_nodes": {
+      "about": "Сравнение телефонов: кто сколько источников слышит и с каким уровнем за N минут.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "compare_nodes", "--", "{minutes}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"minutes": {"type": "integer", "min": 1, "max": 43200, "default": 60}}
+    },
+    "calibrate_nodes": {
+      "about": "Калибровка телефонов друг по другу: поправка уровня по общим источникам (медиана разниц).",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "calibrate_nodes", "--", "{minutes}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"minutes": {"type": "integer", "min": 5, "max": 43200, "default": 120}}
+    },
+    "session_audit": {
+      "about": "Разбор всего архива: обычные, подозрительные и крайне подозрительные сценарии, странные сигналы. Пишет отчёт reports/audit-*.txt.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 2400,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "session_audit", "--", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "spoof_profile": {
+      "about": "Почерк подмены спутниковой навигации: куда уводят телефоны, в какие часы, совпадает ли на разных телефонах.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "spoof_profile", "--", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "jam_map": {
+      "about": "Карта помехи навигации вокруг дома: клетки 500 м со счётом «спутники работали» и «помеха», смещения в км.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "jam_map", "--", "{days}", "{radius_km}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"days": {"type": "integer", "min": 1, "max": 60, "default": 4}, "radius_km": {"type": "number", "min": 1, "max": 100, "default": 8}}
+    },
+    "source_timeline": {
+      "about": "Поминутная хронология одного источника (Wi-Fi или Bluetooth) по окончанию адреса: уровень, какой телефон слышит, как далеко от дома.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "source_timeline", "--", "{address_tail}", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"address_tail": {"type": "string", "pattern": "[0-9A-Fa-f:]{2,17}", "required": true}, "tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "co_presence": {
+      "about": "Что появлялось и исчезало вместе с выбранным источником (соседи по времени, допуск ±2 мин).",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "co_presence", "--", "{address_tail}", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"address_tail": {"type": "string", "pattern": "[0-9A-Fa-f:]{2,17}", "required": true}, "tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "jam_locate": {
+      "about": "Где была помеха навигации в отрезке времени (начало и конец ЧЧ:ММ).",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "jam_locate", "--", "{start}", "{end}", "{tz}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"start": {"type": "string", "pattern": "([01]\\d|2[0-3]):[0-5]\\d", "required": true}, "end": {"type": "string", "pattern": "([01]\\d|2[0-3]):[0-5]\\d", "required": true},
+                 "tz": {"type": "integer", "min": -12, "max": 14, "default": 2}}
+    },
+    "trip_compare": {
+      "about": "Сравнение двух поездок (имена слоёв из app_files trips без .json): повторившиеся сигналы, переезды, глушение в тех же местах. Пишет reports/compare-*.txt.",
+      "cwd": "{repo}/pc-app", "slow": true, "timeout": 1500,
+      "command": ["{cargo}", "run", "--release", "--quiet", "--example", "trip_compare", "--", "{older}", "{newer}"],
+      "env": {"CARGO_TARGET_DIR": "{state}/radiopulse-target", "RADIOPULSE_DATA": "{data}"},
+      "params": {"older": {"type": "string", "pattern": "\\d{4}-\\d{2}-\\d{2}_\\d{4}", "required": true}, "newer": {"type": "string", "pattern": "\\d{4}-\\d{2}-\\d{2}_\\d{4}", "required": true}}
+    }
+  }
+}

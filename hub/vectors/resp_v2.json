@@ -1,0 +1,40 @@
+{
+ "_": "Сгенерировано tools/rust_vectors.py из функций Python-хаба. Руками не править.",
+ "cases": [
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "nonce": "AAAAAAAAAAAAAAAAAAAAAA",
+   "status": 200,
+   "body_b64": "eyJvayI6IHRydWV9",
+   "signature": "682792d73795d6dd9aec000daebb5a582cdcb6cc19cb49e00c0711888863f3ea"
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "nonce": "Zm9vYmFyYmF6cXV4MDEyMw",
+   "status": 200,
+   "body_b64": "",
+   "signature": "a631faaac17c7f2009baf7ca547c287a643a0d1194b958c61ae90720346304ef"
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "nonce": "Zm9vYmFyYmF6cXV4MDEyMw",
+   "status": 200,
+   "body_b64": null,
+   "signature": "340f2ee161febdbe9fdca6889feda77dea61c13990494e91e346b72652e7fa4a"
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "nonce": "-_-_-_-_-_-_-_-_-_-_-_",
+   "status": 403,
+   "body_b64": "eyJlcnJvciI6ICLQvtGC0LrQsNC3In0=",
+   "signature": "78148758b074ae9bafd5c903c79189ee55368a77ce113109d67ccaeb91df850f"
+  },
+  {
+   "k_node_hex": "1aea9d13be41167636d6a880764a7ab97e0954872d481bdea8bfa7144ad3c538",
+   "nonce": "0123456789abcdefghijkl",
+   "status": 500,
+   "body_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+   "signature": "9acaeabaf177a4be0ca6a1574968bd43b2d61932ab77ed3f221d7c4558dc6df2"
+  }
+ ]
+}

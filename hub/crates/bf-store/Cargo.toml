@@ -1,0 +1,18 @@
+[package]
+name = "bf-store"
+description = "JSON-хранилища хаба BlackFox, совместимые с файлами Python-хаба"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[dependencies]
+bf-proto = { path = "../bf-proto" }
+getrandom.workspace = true
+hex.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

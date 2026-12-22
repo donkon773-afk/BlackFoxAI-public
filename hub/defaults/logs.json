@@ -1,0 +1,313 @@
+{
+ "_": "Сгенерировано tools/rust_defaults.py из hub_server. Руками не править.",
+ "value": {
+  "labels": {
+   "neurolab_autostart": [
+    "Хаб запустил площадку NeuroLaB",
+    "ok"
+   ],
+   "neurolab_autostart_failed": [
+    "Хаб не смог запустить площадку NeuroLaB",
+    "err"
+   ],
+   "hub_start": [
+    "Запуск хаба",
+    "ok"
+   ],
+   "login_ok": [
+    "Вход в хаб",
+    "ok"
+   ],
+   "login_failed": [
+    "Неудачный вход",
+    "warn"
+   ],
+   "login_banned": [
+    "Вход заблокированного отклонён",
+    "warn"
+   ],
+   "logout": [
+    "Выход",
+    ""
+   ],
+   "setup_complete": [
+    "Защита хаба включена",
+    "ok"
+   ],
+   "setup_denied": [
+    "Попытка настройки извне",
+    "err"
+   ],
+   "password_changed": [
+    "Смена пароля",
+    "ok"
+   ],
+   "auth_reset_cli": [
+    "Сброс паролей из консоли",
+    "warn"
+   ],
+   "session_revoked": [
+    "Сессия отозвана",
+    ""
+   ],
+   "sessions_revoked_all": [
+    "Все сессии отозваны",
+    "warn"
+   ],
+   "security_settings": [
+    "Изменены настройки безопасности",
+    ""
+   ],
+   "agent_secret_rotated": [
+    "Сменён секрет кластера",
+    "warn"
+   ],
+   "tls_cert_issued": [
+    "Выпущен TLS-сертификат",
+    "ok"
+   ],
+   "tls_settings": [
+    "Изменены настройки TLS",
+    ""
+   ],
+   "denied_admin_route": [
+    "Отказ: нужен администратор",
+    "warn"
+   ],
+   "denied_super_admin_route": [
+    "Отказ: нужен супер-админ",
+    "warn"
+   ],
+   "blocked_network": [
+    "Запрос из запрещённой сети отклонён",
+    "warn"
+   ],
+   "host_denied": [
+    "Запрос с чужим именем хаба (Host) отклонён",
+    "warn"
+   ],
+   "peer_filter_would_block": [
+    "Фильтр пиров отклонил бы адрес (наблюдение)",
+    "warn"
+   ],
+   "peer_filter_enforced": [
+    "Фильтр пиров включён",
+    "ok"
+   ],
+   "bind_fallback_loopback": [
+    "Нет адреса Tailscale: хаб слушает только эту машину",
+    "err"
+   ],
+   "bind_tailscale_late": [
+    "Tailscale готов: хаб слушает его адрес",
+    "ok"
+   ],
+   "tunnel_host_auto": [
+    "Имя хаба взято из Tailscale",
+    ""
+   ],
+   "http_500": [
+    "Внутренняя ошибка хаба",
+    "err"
+   ],
+   "banned_request": [
+    "Запрос от заблокированного",
+    "warn"
+   ],
+   "user_banned": [
+    "Участник заблокирован",
+    "warn"
+   ],
+   "user_unbanned": [
+    "Блокировка снята",
+    "ok"
+   ],
+   "thread_supervised": [
+    "Супер-админ открыл чужой личный чат",
+    "warn"
+   ],
+   "task_start": [
+    "Запущена задача",
+    ""
+   ],
+   "task_done": [
+    "Задача завершена",
+    "ok"
+   ],
+   "task_failed": [
+    "Задача завершилась ошибкой",
+    "err"
+   ],
+   "task_steer": [
+    "Вмешательство пользователя в задачу",
+    "warn"
+   ],
+   "msg_user": [
+    "Запрос пользователя",
+    ""
+   ],
+   "msg_assistant": [
+    "Ответ модели",
+    "ok"
+   ],
+   "tool_exec": [
+    "Выполнена команда на узле",
+    ""
+   ],
+   "tool_denied": [
+    "Команда отклонена администратором",
+    "warn"
+   ],
+   "tool_blocked": [
+    "Команда заблокирована правилом безопасности",
+    "err"
+   ],
+   "dev_gui_action": [
+    "Выполнено действие Dev Mode",
+    ""
+   ],
+   "dev_gui_denied": [
+    "Отказано в действии Dev Mode",
+    "warn"
+   ],
+   "file_upload": [
+    "Загружен файл в чат",
+    ""
+   ],
+   "sky_call": [
+    "Обращение к облачному агенту",
+    ""
+   ],
+   "sky_denied": [
+    "Облачный вызов отклонён",
+    "warn"
+   ],
+   "node_paired": [
+    "Подключён новый узел",
+    "ok"
+   ],
+   "agent_update": [
+    "Обновление агентов узлов",
+    ""
+   ],
+   "agent_autoupdate": [
+    "Авто-обновление агента узла",
+    ""
+   ],
+   "agent_autoupdate_failed": [
+    "Сбой авто-обновления агента",
+    "err"
+   ],
+   "install_token_issued": [
+    "Выдан ключ установки агента",
+    ""
+   ],
+   "install_token_used": [
+    "Ключ установки использован",
+    ""
+   ],
+   "installer_served": [
+    "Выдан установщик агента",
+    ""
+   ],
+   "installer_denied": [
+    "Отказ в установщике агента",
+    "warn"
+   ],
+   "installer_self_blocked": [
+    "Запрет установки агента на хаб",
+    "warn"
+   ],
+   "pair_code_issued": [
+    "Выдан код спаривания",
+    ""
+   ],
+   "shield_enabled": [
+    "Внутренний контур включён",
+    "ok"
+   ],
+   "shield_disabled": [
+    "Внутренний контур выключен",
+    "warn"
+   ],
+   "shield_start": [
+    "Внутренний контур запущен",
+    ""
+   ],
+   "shield_strict": [
+    "Строгий режим контура",
+    ""
+   ],
+   "shield_issued": [
+    "Выдан сертификат контура",
+    "ok"
+   ],
+   "shield_issue_failed": [
+    "Сбой выпуска сертификата контура",
+    "err"
+   ],
+   "shield_revoked": [
+    "Сертификат контура отозван",
+    "warn"
+   ],
+   "shield_ca_reset": [
+    "Удостоверяющий центр контура перевыпущен",
+    "warn"
+   ],
+   "shield_strict_block": [
+    "Строгий режим: отказ по открытому порту",
+    "warn"
+   ],
+   "sky_desk_token_issued": [
+    "Выдан токен облачного стола",
+    ""
+   ],
+   "audit_read": [
+    "Журнал безопасности прочитан",
+    ""
+   ],
+   "audit_verify": [
+    "Проверена цепочка журнала безопасности",
+    ""
+   ],
+   "console_ask": [
+    "Вопрос из консоли терминала",
+    ""
+   ],
+   "mcp_rate": [
+    "Изменён лимит запросов MCP",
+    ""
+   ],
+   "mcp_tools": [
+    "Изменён набор инструментов MCP",
+    ""
+   ],
+   "test_message": [
+    "Тест: обычное сообщение — проверка ленты",
+    "ok"
+   ],
+   "test_system": [
+    "Тест: системное событие — проверка ленты",
+    "warn"
+   ]
+  },
+  "msg_events": [
+   "console_ask",
+   "dev_gui_action",
+   "dev_gui_denied",
+   "file_upload",
+   "msg_assistant",
+   "msg_user",
+   "sky_call",
+   "sky_denied",
+   "task_done",
+   "task_failed",
+   "task_start",
+   "task_steer",
+   "test_message",
+   "tool_blocked",
+   "tool_denied",
+   "tool_exec"
+  ]
+ }
+}

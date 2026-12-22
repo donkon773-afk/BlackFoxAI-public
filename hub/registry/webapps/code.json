@@ -1,0 +1,14 @@
+{
+  "id": "code",
+  "title": "Редактор в Мастерской",
+  "about": "code-server: редактор файлов Linux в браузере. Устанавливается отдельной кнопкой во вкладке «Код».",
+  "license": "MIT",
+  "license_url": "https://github.com/coder/code-server/blob/main/LICENSE",
+  "argv": ["workshop-code"],
+  "port": 8080,
+  "prefix": true,
+  "ready_path": "/healthz",
+  "ram_mb": 1,
+  "model": {"kind": "http"},
+  "tab": "code"
+}

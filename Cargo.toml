@@ -1,0 +1,50 @@
+# BlackFox — единый workspace экосистемы (docs/ECOSYSTEM.md).
+# У каждого продукта своя версия: она записана в его крейтах, а не в workspace.package.
+[workspace]
+resolver = "2"
+members = ["crates/*", "link/crates/*", "hub/crates/*"]
+
+[workspace.dependencies]
+# общие
+serde = { version = "1", features = ["derive"] }
+# preserve_order — для хаба: ответы и файлы сохраняют порядок ключей как в Python-версии
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+tempfile = "3"
+base64 = "0.22"
+sha2 = { version = "0.10", features = ["oid"] }
+# link: сеть, TLS берётся у Windows (SChannel), C-компилятор не нужен
+ureq = { version = "3", default-features = false, features = ["native-tls"] }
+# hub
+getrandom = "0.4"
+hex = "0.4"
+hmac = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+rsa = { version = "0.9", default-features = false, features = ["std", "u64_digit"] }
+subtle = "2"
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+flate2 = "1"
+http-body-util = "0.1"
+httpdate = "1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+percent-encoding = "2"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-pemfile = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "macros", "signal", "time", "sync", "fs"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+# контур Shield хаба: сертификаты ЦС кластера и ключи узлов — чистый Rust на ring
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem", "x509-parser"] }
+pkcs8 = { version = "0.10", features = ["encryption", "pem", "std"] }
+time = { version = "0.3", default-features = false, features = ["std"] }
+x509-parser = { version = "0.18", default-features = false }
+
+[profile.release]
+strip = true
+opt-level = 3
+
+# Зависимости всегда с -O3: PBKDF2 хаба (240 000 итераций) и сжатие OnePC без оптимизации
+# считаются секундами.
+[profile.dev.package."*"]
+opt-level = 3

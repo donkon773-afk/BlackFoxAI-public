@@ -1,0 +1,370 @@
+{
+ "_": "Снято из studio_templates_builtin.py (готовые шаблоны оркестратора). При правке Python-файла обновить.",
+ "value": [
+  {
+   "id": "local-first",
+   "icon": "🏠",
+   "name": "Локально, облако по необходимости",
+   "task": "Повседневные вопросы, приватные данные, экономия: отвечает узел кластера, облако — только когда он не справится",
+   "about": "Ведущей становится модель вашего кластера: запрос не уходит из сети. Если задача ей не по силам, она сама передаёт её облачной модели с сильными рассуждениями (лучше всего Claude Fable 5.2 или Opus 5.5, дешевле — DeepSeek V4.1 Flash).",
+   "orch": {
+    "mode": "solo",
+    "audit": false,
+    "revise": false,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Узел кластера",
+     "need": "fast",
+     "effort": "medium",
+     "role": "Отвечай коротко и по делу.",
+     "engine": "",
+     "model": "",
+     "prefer": "local"
+    },
+    {
+     "duty": "heavy",
+     "title": "Облако",
+     "need": "reason",
+     "effort": "high",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": "cloud"
+    }
+   ]
+  },
+  {
+   "id": "code-review",
+   "icon": "⌨",
+   "name": "Код с ревью",
+   "task": "Написать или исправить код и получить проверенный результат",
+   "about": "Код пишет модель с лучшим агентным кодом за свою цену (Claude Sonnet 5.5: Terminal-Bench 4.0 70,6). Трудное она передаёт сильнейшей в коде (Claude Fable 5.2: лидер FrontierCode 2.0). Готовый ответ проверяет аудитор другой компании с низкой долей галлюцинаций (GPT-6.1 Terra или Gemini 4 Carbon), при ошибках автор исправляет код.",
+   "orch": {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Разработчик",
+     "need": "code",
+     "effort": "high",
+     "role": "Пиши рабочий, проверенный код. Объясняй только неочевидное.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Архитектор",
+     "need": "code",
+     "effort": "xhigh",
+     "role": "Ты берёшь трудные инженерные задачи: продумай устройство, затем дай полный код.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Ревьюер",
+     "need": "review",
+     "effort": "high",
+     "role": "Ищи ошибки логики, граничные случаи, уязвимости и несоответствие требованиям.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  },
+  {
+   "id": "big-build",
+   "icon": "🏗",
+   "name": "Большая разработка (кооперация)",
+   "task": "Крупная задача из нескольких частей: модуль, сервис, набор функций",
+   "about": "Координатор с сильным суждением (Claude Opus 5.5) делит задачу на части. Простые части параллельно пишут быстрые недорогие кодеры (DeepSeek V4.1 Flash: DeepSWE 74,2 за $0,30; MiMo-V2.6-Pro, MiniMax M3.1 Flash), трудные — Claude Fable 5.2. Координатор собирает результат, аудитор проверяет, автор исправляет.",
+   "orch": {
+    "mode": "coop",
+    "audit": true,
+    "revise": true,
+    "parts": 5
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Координатор",
+     "need": "reason",
+     "effort": "high",
+     "role": "Дели работу на независимые части с понятными границами и интерфейсами.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Кодер 1",
+     "need": "code",
+     "effort": "medium",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Кодер 2",
+     "need": "code",
+     "effort": "medium",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Ведущий инженер",
+     "need": "code",
+     "effort": "xhigh",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Ревьюер",
+     "need": "review",
+     "effort": "high",
+     "role": "Проверь, что части стыкуются, а код целиком решает задачу.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "icon": "🔎",
+   "name": "Исследование и поиск",
+   "task": "Разобраться в теме, сравнить варианты, собрать факты из интернета",
+   "about": "Координатор — сильнейший в поиске (Kimi K3: BrowseComp 91,2, DeepSearchQA 95; GPT-6 Astra: BrowseComp 91,5). Он делит вопрос на направления, их параллельно изучают поисковые модели (DeepSeek V4 Pro, Mistral Large 4, GPT-5.6 Sol) со встроенным браузером. Аудитор (Claude Opus 5.5 или GPT-6.1 Terra) отделяет проверенное от предположений.",
+   "orch": {
+    "mode": "coop",
+    "audit": true,
+    "revise": false,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Руководитель исследования",
+     "need": "research",
+     "effort": "high",
+     "role": "Указывай источники. Отделяй факты от предположений.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Исследователь 1",
+     "need": "research",
+     "effort": "medium",
+     "role": "Открывай первоисточники встроенным браузером и приводи ссылки.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Исследователь 2",
+     "need": "research",
+     "effort": "medium",
+     "role": "Открывай первоисточники встроенным браузером и приводи ссылки.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Аналитик",
+     "need": "reason",
+     "effort": "high",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Проверка фактов",
+     "need": "review",
+     "effort": "high",
+     "role": "Проверь каждое утверждение: есть ли источник, нет ли противоречий и устаревших данных.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "icon": "∑",
+   "name": "Математика и точные расчёты",
+   "task": "Задачи, где важен точный ответ: расчёты, доказательства, алгоритмы",
+   "about": "Начинает быстрая модель с сильной математикой (DeepSeek V4.1 Flash: GPQA 90,9, Codeforces 3471). Трудное уходит GPT-6 Astra (FrontierMath Tier 4 97,6, GPQA 96,0). Аудитор (Claude Fable 5.2 или Gemini 4 Carbon) перепроверяет решение, автор исправляет.",
+   "orch": {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Решатель",
+     "need": "reason",
+     "effort": "high",
+     "role": "Решай по шагам, проверяй каждый переход, в конце дай ответ отдельной строкой.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Математик",
+     "need": "reason",
+     "effort": "xhigh",
+     "role": "Дай строгое решение; где возможно — проверь подстановкой или вторым способом.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Проверка",
+     "need": "review",
+     "effort": "high",
+     "role": "Пересчитай ключевые шаги независимо. Ищи арифметические и логические ошибки.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  },
+  {
+   "id": "long-docs",
+   "icon": "📚",
+   "name": "Большие документы и кодовые базы",
+   "task": "Анализ длинных текстов, договоров, отчётов, большого кода",
+   "about": "Координатор — лидер длинного контекста (Gemini 4 Carbon: GraphWalks 1M 96,2). Разделы параллельно разбирают быстрые модели с окном 1M (Gemini 4 Hydrogen ~175 т/с, Qwen3.8 Max: MRCR 92,9), трудные выводы — Claude Fable 5.2, итог проверяет аудитор.",
+   "orch": {
+    "mode": "coop",
+    "audit": true,
+    "revise": false,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Координатор",
+     "need": "longctx",
+     "effort": "high",
+     "role": "Ссылайся на конкретные места документа.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Чтец 1",
+     "need": "longctx",
+     "effort": "medium",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "worker",
+     "title": "Чтец 2",
+     "need": "longctx",
+     "effort": "medium",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Аналитик",
+     "need": "reason",
+     "effort": "high",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Проверка",
+     "need": "review",
+     "effort": "medium",
+     "role": "Сверь выводы с текстом документа: нет ли пропусков и искажений.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "icon": "✍",
+   "name": "Тексты и перевод",
+   "task": "Статьи, письма, документы, перевод, редактура",
+   "about": "Пишет модель с сильным стилем и следованием инструкциям (LongCat-2.0: WritingBench 83,8, IFEval 90; или Claude Opus 5.5). Сложные тексты передаются Claude Opus 5.5 или Fable 5.2. Редактор-аудитор проверяет факты, стиль и требования, автор правит.",
+   "orch": {
+    "mode": "solo",
+    "audit": true,
+    "revise": true,
+    "parts": 4
+   },
+   "slots": [
+    {
+     "duty": "lead",
+     "title": "Автор",
+     "need": "write",
+     "effort": "medium",
+     "role": "Пиши живо и ясно, без канцелярита. Соблюдай заданный объём и тон.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "heavy",
+     "title": "Старший автор",
+     "need": "write",
+     "effort": "high",
+     "role": "",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    },
+    {
+     "duty": "auditor",
+     "title": "Редактор",
+     "need": "review",
+     "effort": "medium",
+     "role": "Проверь факты, логику, стиль, грамотность и соответствие заданию.",
+     "engine": "",
+     "model": "",
+     "prefer": ""
+    }
+   ]
+  }
+ ]
+}

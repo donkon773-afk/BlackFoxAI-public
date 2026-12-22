@@ -1,0 +1,18 @@
+Шрифты Noto Sans Regular / Medium / Italic извлечены из локального
+basemaps-assets/main.zip. Условия: fonts/LICENSE-Noto-OFL.txt (SIL OFL 1.1).
+Диапазоны: Basic Latin, Latin-1, Latin Extended A/B, диакритика,
+кириллица и дополнения, Latin Extended Additional, пунктуация и символы валют.
+
+README архива указывает для значков sprites производную от tangrams/icons
+под MIT. Отдельной лицензии sprites в этом архиве нет. Значки не используются
+и не копируются: POI отображаются текстом своим стилем BlackFox.
+
+style.js — собственный стиль BlackFox для схемы OpenMapTiles.
+Данные: © OpenMapTiles © участники OpenStreetMap.
+Выгрузки OSM и производный индекс населённых пунктов: ODbL 1.0,
+https://opendatacommons.org/licenses/odbl/1-0/
+Карта должна всегда сохранять видимую подпись источников.
+
+MapLibre 6.20.0: vendor/LICENSE-MapLibre.txt. Npm-пакет содержит ESM,
+поэтому dist/maplibre-gl.mjs сохранён как maplibre-gl.js без изменения кода;
+его module worker также размещён локально.

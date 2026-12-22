@@ -1,0 +1,43 @@
+{
+  "id": "rtl_power",
+  "title": "Обзор диапазона",
+  "about": "Мощность сигнала по частотам, спектр и водопад",
+  "license": "GPL-2.0-or-later",
+  "license_url": "https://github.com/rtlsdrblog/rtl-sdr-blog",
+  "repository": "rtlsdrblog/rtl-sdr-blog",
+  "kind": "program",
+  "where": "host",
+  "locations": [
+    "host",
+    "vm:workshop",
+    "node"
+  ],
+  "role": "super_admin",
+  "risk": "change",
+  "tab": "radio",
+  "ram_mb": 256,
+  "model": {
+    "kind": "cli",
+    "program": "radio"
+  },
+  "argv": [
+    "rtl_power",
+    "-d",
+    "{serial}",
+    "-f",
+    "{start_hz}:{stop_hz}:{step_hz}",
+    "-e",
+    "{seconds}s",
+    "-"
+  ],
+  "receiver": "exclusive",
+  "debian_package": "rtl-sdr",
+  "license_verification": "GPL-2.0-or-later: сборка Windows из форка RTL-SDR Blog (у osmocom/rtl-sdr нет релизов GitHub)",
+  "release": {
+    "version": "V1.4.0",
+    "url": "https://github.com/rtlsdrblog/rtl-sdr-blog/releases/download/V1.4.0/Release.zip",
+    "sha256": "7ef33f1304647f65e5e0fde43637a73d54f076e91e651a3cecc4f55a17fd9815",
+    "executable": "x64/rtl_power.exe",
+    "checked": "Сумма SHA256 сверена куратором 01.12.2026 с digest официального релиза GitHub и с загруженным архивом"
+  }
+}

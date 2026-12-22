@@ -1,0 +1,43 @@
+{
+  "id": "readsb",
+  "title": "Самолёты — readsb",
+  "about": "Позиции самолётов из ADS-B в локальном aircraft.json",
+  "license": "GPL-3.0-or-later",
+  "license_url": "https://github.com/wiedehopf/readsb",
+  "repository": "wiedehopf/readsb",
+  "kind": "program",
+  "where": "host",
+  "locations": [
+    "host",
+    "vm:workshop",
+    "node"
+  ],
+  "role": "super_admin",
+  "risk": "change",
+  "tab": "radio",
+  "ram_mb": 256,
+  "model": {
+    "kind": "cli",
+    "program": "radio"
+  },
+  "argv": [
+    "readsb",
+    "--device-type",
+    "rtlsdr",
+    "--device",
+    "{serial}",
+    "--write-json",
+    "{workspace}",
+    "--write-json-every",
+    "2"
+  ],
+  "receiver": "exclusive",
+  "debian_package": "readsb",
+  "license_verification": "По плану Э5; точный LICENSE релиза сверяет куратор до установки",
+  "release": {
+    "version": "",
+    "url": "",
+    "sha256": "",
+    "executable": ""
+  }
+}

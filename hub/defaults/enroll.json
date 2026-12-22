@@ -1,0 +1,252 @@
+{
+ "_": "Сгенерировано tools/rust_defaults.py из hub_server. Руками не править.",
+ "value": {
+  "install_ps1": "# BlackFox node agent — установка на узел (Windows)\n# Запуск:  irm %HUB%/install-agent.ps1 | iex\n# Всё тело — в блоке & { }: под iex `exit` закрывал окно PowerShell вместе с текстом\n# ошибки, и установка «молча не выходила». `return` из блока оставляет окно открытым.\n& {\n$Hub = \"%HUB%\"; $Port = %PORT%; $Token = \"%TOKEN%\"; $Secret = \"%SECRET%\"; $Pin = \"%PIN%\"; $Pair = \"%PAIR%\"\n[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12\n# Скачиваем встроенным curl.exe: при самоподписанном сертификате он проверяет открытый\n# ключ по закреплённому отпечатку (--pinnedpubkey). Это надёжнее колбэка проверки\n# сертификата в PowerShell, который в фоновом потоке TLS срабатывает не всегда.\nfunction Get-HubFile($Url, $OutFile) {\n  $curl = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source\n  if ($curl -and $Pin) {\n    & $curl -sS -k --pinnedpubkey \"sha256//$Pin\" -o $OutFile $Url\n    if ($LASTEXITCODE -ne 0) { throw \"curl не смог скачать $Url (код $LASTEXITCODE); 60/90 = сертификат хаба не совпал с ожидаемым\" }\n  } elseif ($curl) {\n    & $curl -sS -o $OutFile $Url\n    if ($LASTEXITCODE -ne 0) { throw \"curl не смог скачать $Url (код $LASTEXITCODE)\" }\n  } else {\n    Invoke-WebRequest -UseBasicParsing $Url -OutFile $OutFile\n  }\n}\nfunction Send-HubJson($Url, $Obj) {\n  $tmp = Join-Path $env:TEMP \"bf-pair.json\"\n  [IO.File]::WriteAllText($tmp, ($Obj | ConvertTo-Json -Depth 6 -Compress), (New-Object Text.UTF8Encoding $false))\n  try {\n    $curl = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source\n    if ($curl) {\n      $a = @('-sS', '-H', 'Content-Type: application/json', '--data-binary', \"@$tmp\", $Url)\n      if ($Pin) { $a = @('-k', '--pinnedpubkey', \"sha256//$Pin\") + $a }\n      $out = & $curl @a\n      if ($LASTEXITCODE -ne 0) { throw \"curl: код $LASTEXITCODE\" }\n      return ($out -join \"`n\" | ConvertFrom-Json)\n    }\n    return Invoke-RestMethod -Method Post -Uri $Url -InFile $tmp -ContentType 'application/json; charset=utf-8' -TimeoutSec 15\n  } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }\n}\n# Заглушка Microsoft Store (…\\WindowsApps\\python.exe) есть на любой чистой Windows: она\n# открывает магазин вместо запуска Python, и агент молча не стартовал. Её пропускаем.\nfunction Find-Python {\n  foreach ($n in 'pythonw.exe', 'python.exe') {\n    foreach ($c in @(Get-Command $n -All -ErrorAction SilentlyContinue)) {\n      if ($c.Source -and $c.Source -notlike '*\\WindowsApps\\*') {\n        $w = Join-Path (Split-Path $c.Source) 'pythonw.exe'\n        if (Test-Path $w) { return $w } else { return $c.Source }\n      }\n    }\n  }\n  $launcher = (Get-Command py.exe -ErrorAction SilentlyContinue).Source\n  if ($launcher) {\n    $exe = (& $launcher -3 -c \"import sys; print(sys.executable)\" 2>$null | Select-Object -First 1)\n    if ($exe -and (Test-Path $exe)) { $w = Join-Path (Split-Path $exe) 'pythonw.exe'; if (Test-Path $w) { return $w } else { return $exe } }\n  }\n  $found = Get-ChildItem \"$env:LOCALAPPDATA\\Programs\\Python\\Python3*\\pythonw.exe\", \"$env:ProgramFiles\\Python3*\\pythonw.exe\" -ErrorAction SilentlyContinue |\n           Sort-Object FullName -Descending | Select-Object -First 1\n  if ($found) { return $found.FullName }\n  return $null\n}\n$Dir = Join-Path $env:LOCALAPPDATA \"BlackFoxAgent\"\nWrite-Host \"[1/6] Каталог $Dir\"\nNew-Item -ItemType Directory -Force -Path $Dir | Out-Null\n\nWrite-Host \"[2/6] Загрузка агента с $Hub\"\ntry { Get-HubFile \"$Hub/node_agent.py%AGENTQ%\" (Join-Path $Dir \"node_agent.py\") }\ncatch { Write-Host \"Не удалось скачать агент: $_\" -ForegroundColor Red; Write-Host \"Проверьте, что хаб доступен: $Hub\"; return }\n\nWrite-Host \"[3/6] Поиск Python\"\n$py = Find-Python\nif (-not $py) {\n  $winget = (Get-Command winget.exe -ErrorAction SilentlyContinue).Source\n  if ($winget) {\n    Write-Host \"    Python не найден — устанавливаю Python 3.12 через winget (для текущего пользователя)\" -ForegroundColor Yellow\n    & $winget install -e --id Python.Python.3.12 --scope user\n    $env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine')\n    $py = Find-Python\n  }\n}\nif (-not $py) {\n  Write-Host \"Python не найден. Установите: winget install -e --id Python.Python.3.12\" -ForegroundColor Red\n  Write-Host \"или с https://www.python.org/downloads/ и повторите установку (нужен новый ключ).\"; return\n}\nWrite-Host \"    $py\"\n\nWrite-Host \"[4/6] Автозапуск при входе в систему\"\n$agentArgs = \"`\"$Dir\\node_agent.py`\" $Port\"\nif ($Secret) { $agentArgs += \" --secret $Secret\" }   # подписанные команды от хаба\nelseif ($Token) { $agentArgs += \" --token $Token\" }\n$vbsCmd = \"`\"$py`\" $agentArgs\".Replace('\"', '\"\"')\n$vbs = Join-Path $Dir \"start-agent.vbs\"\n# UTF-16 (Unicode): в ASCII кириллица в пути профиля превращалась в «????», и автозапуск не работал\n\"Set s = CreateObject(\"\"WScript.Shell\"\")`r`ns.Run \"\"$vbsCmd\"\", 0, False\" | Out-File -Encoding Unicode $vbs\n$startup = [Environment]::GetFolderPath('Startup')\nCopy-Item $vbs (Join-Path $startup \"BlackFoxAgent.vbs\") -Force\n$rule = \"BlackFox node agent $Port\"\nif (Get-NetFirewallRule -DisplayName $rule -ErrorAction SilentlyContinue) { Write-Host \"    правило брандмауэра уже есть\" }\nelse {\n  try { New-NetFirewallRule -DisplayName $rule -Direction Inbound -LocalPort $Port -Protocol TCP -Action Allow -ErrorAction Stop | Out-Null; Write-Host \"    правило брандмауэра добавлено\" }\n  catch {\n    # без прав администратора хаб не достучится до агента — просим повышение только для этой команды\n    Write-Host \"    для правила брандмауэра нужны права администратора — подтвердите запрос Windows (UAC)\" -ForegroundColor Yellow\n    try {\n      Start-Process powershell.exe -Verb RunAs -Wait -WindowStyle Hidden -ErrorAction Stop -ArgumentList (\n        \"-NoProfile -Command New-NetFirewallRule -DisplayName '$rule' -Direction Inbound -LocalPort $Port -Protocol TCP -Action Allow\")\n    } catch { }\n    if (Get-NetFirewallRule -DisplayName $rule -ErrorAction SilentlyContinue) { Write-Host \"    правило брандмауэра добавлено\" }\n    else { Write-Host \"    правило брандмауэра не добавлено — хаб не увидит агента, пока порт $Port закрыт\" -ForegroundColor Yellow }\n  }\n}\n\nWrite-Host \"[5/6] Запуск\"\nGet-CimInstance Win32_Process -Filter \"Name like '%python%'\" | Where-Object { $_.CommandLine -like \"*node_agent.py*\" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }\nStart-Process wscript.exe -ArgumentList \"`\"$vbs`\"\"\n$r = $null\nforeach ($i in 1..10) {\n  Start-Sleep 1\n  try { $r = Invoke-RestMethod -UseBasicParsing \"http://127.0.0.1:$Port/telemetry\" -TimeoutSec 2; break } catch { }\n}\nif (-not $r) {\n  # pythonw не показывает ошибок — повторяем запуск через python.exe с записью stderr в файл\n  Write-Host \"    агент не ответил, повторный запуск с журналом ошибок\" -ForegroundColor Yellow\n  $pyc = Join-Path (Split-Path $py) 'python.exe'\n  if (-not (Test-Path $pyc)) { $pyc = $py }\n  $errLog = Join-Path $Dir \"agent-start.err.log\"\n  Start-Process $pyc -ArgumentList $agentArgs -WindowStyle Hidden -RedirectStandardError $errLog -RedirectStandardOutput (Join-Path $Dir \"agent-start.out.log\")\n  foreach ($i in 1..8) {\n    Start-Sleep 1\n    try { $r = Invoke-RestMethod -UseBasicParsing \"http://127.0.0.1:$Port/telemetry\" -TimeoutSec 2; break } catch { }\n  }\n}\nif (-not $r) {\n  Write-Host \"Агент не запустился на 127.0.0.1:$Port. Ошибки:\" -ForegroundColor Red\n  if (Test-Path $errLog) { Get-Content $errLog -Tail 20 }\n  # секрет кластера/токен в консоль не печатаем: окно установщика видят и копируют в чаты поддержки\n  Write-Host (\"Команда агента: `\"$py`\" \" + ($agentArgs -replace '(--secret|--token) \\S+', '$1 ***')); return\n}\nWrite-Host \"\"\nWrite-Host \"Агент работает: $($r.hostname) / $($r.platform)\" -ForegroundColor Green\nWrite-Host \"GPU: $((($r.gpus | ForEach-Object { $_.name }) -join ', '))\"\n\nWrite-Host \"[6/6] Регистрация узла в хабе\"\nif (-not $Pair) {\n  Write-Host \"    установщик получен без ключа — добавьте узел вручную: Настройки → Узлы\" -ForegroundColor Yellow\n} else {\n  try {\n    $p = Send-HubJson \"$Hub/api/node/pair\" @{ code = $Pair; hostname = $r.hostname; agent_port = $Port;\n                                             gpus = @($r.gpus); ram = $r.ram; cpu = $r.cpu; platform = $r.platform }\n    if ($p.status -eq 'ok') {\n      $how = if ($p.existing) { \"обновлён\" } else { \"добавлен (выключен — укажите модель и включите в Настройки → Узлы)\" }\n      Write-Host \"    узел $($p.key) $how\" -ForegroundColor Green\n    } else { Write-Host \"    хаб отказал: $($p.error)\" -ForegroundColor Red }\n  } catch { Write-Host \"    не удалось зарегистрировать узел: $_ — добавьте вручную в Настройки → Узлы\" -ForegroundColor Yellow }\n}\nWrite-Host \"\"\nWrite-Host \"ГОТОВО.\" -ForegroundColor Green\n}\n",
+  "install_sh": "#!/bin/sh\n# BlackFox node agent — установка на узел (macOS / Linux)\n# Запуск:  curl -fsSL %HUB%/install-agent.sh | sh\nHUB=\"%HUB%\"; PORT=%PORT%; TOKEN=\"%TOKEN%\"; SECRET=\"%SECRET%\"; PIN=\"%PIN%\"\nCURL=\"curl -fsSL\"\n[ -n \"$PIN\" ] && CURL=\"curl -fsSL -k --pinnedpubkey sha256//$PIN\"   # самоподписанный сертификат: проверяем по ключу\nDIR=\"$HOME/.blackfox-agent\"\necho \"[1/5] Каталог $DIR\"\nmkdir -p \"$DIR\" || exit 1\n\n# An app-paired node stores its cluster certificate under <data>/shield.\n# Reusing that directory keeps the legacy script installer on the same mTLS\n# route without sending a private key through this installer.\nSHIELD_DATA=\"${BLACKFOX_SHIELD_DATA:-$DIR}\"\nSHIELD_PORT=\"${BLACKFOX_SHIELD_PORT:-8768}\"\nSHIELD_READY=0\nif [ -f \"$SHIELD_DATA/shield/ca.crt\" ] && [ -f \"$SHIELD_DATA/shield/node.crt\" ] && [ -f \"$SHIELD_DATA/shield/node.key\" ]; then\n  SHIELD_READY=1\nelif [ -n \"${BLACKFOX_SHIELD_DATA:-}\" ]; then\n  echo \"Контур: в $SHIELD_DATA/shield нет полного комплекта сертификатов; установка отменена\" >&2\n  exit 1\nfi\n\necho \"[2/5] Загрузка агента с $HUB\"\n$CURL \"$HUB/node_agent.py%AGENTQ%\" -o \"$DIR/node_agent.py\" || { echo \"Не удалось скачать агент. Проверьте доступность $HUB\"; exit 1; }\n\necho \"[3/5] Поиск Python\"\nPY=$(command -v python3 || command -v python) || { echo \"Python 3 не найден. macOS: xcode-select --install  |  Linux: sudo apt install python3\"; exit 1; }\necho \"    $PY\"\n\nARGS=\"$DIR/node_agent.py $PORT\"\nif [ -n \"$SECRET\" ]; then ARGS=\"$ARGS --secret $SECRET\"\nelif [ -n \"$TOKEN\" ]; then ARGS=\"$ARGS --token $TOKEN\"; fi\nif [ \"$SHIELD_READY\" = 1 ]; then ARGS=\"$ARGS --shield $SHIELD_DATA --shield-port $SHIELD_PORT\"; fi\n\nif [ \"$(uname)\" = \"Darwin\" ]; then\n  echo \"[4/5] Автозапуск через launchd\"\n  PLIST=\"$HOME/Library/LaunchAgents/com.blackfox.agent.plist\"\n  mkdir -p \"$HOME/Library/LaunchAgents\"\n  ARGV=\"<string>$PY</string><string>$DIR/node_agent.py</string><string>$PORT</string>\"\n  if [ -n \"$SECRET\" ]; then ARGV=\"$ARGV<string>--secret</string><string>$SECRET</string>\"\n  elif [ -n \"$TOKEN\" ]; then ARGV=\"$ARGV<string>--token</string><string>$TOKEN</string>\"; fi\n  if [ \"$SHIELD_READY\" = 1 ]; then ARGV=\"$ARGV<string>--shield</string><string>$SHIELD_DATA</string><string>--shield-port</string><string>$SHIELD_PORT</string>\"; fi\n  cat > \"$PLIST\" <<PLISTEOF\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\"><dict>\n  <key>Label</key><string>com.blackfox.agent</string>\n  <key>ProgramArguments</key><array>$ARGV</array>\n  <key>RunAtLoad</key><true/>\n  <key>KeepAlive</key><true/>\n  <key>StandardOutPath</key><string>$DIR/agent.log</string>\n  <key>StandardErrorPath</key><string>$DIR/agent.log</string>\n</dict></plist>\nPLISTEOF\n  pkill -f node_agent.py 2>/dev/null\n  launchctl unload -w \"$PLIST\" 2>/dev/null\n  launchctl load -w \"$PLIST\" 2>/dev/null || { echo \"launchctl не смог загрузить сервис, запускаю вручную\"; nohup $PY $ARGS >\"$DIR/agent.log\" 2>&1 & }\nelse\n  echo \"[4/5] Автозапуск через systemd --user\"\n  pkill -f node_agent.py 2>/dev/null\n  mkdir -p \"$HOME/.config/systemd/user\"\n  cat > \"$HOME/.config/systemd/user/blackfox-agent.service\" <<UNITEOF\n[Unit]\nDescription=BlackFox node agent\n[Service]\nExecStart=$PY $ARGS\nRestart=always\n[Install]\nWantedBy=default.target\nUNITEOF\n  systemctl --user daemon-reload 2>/dev/null\n  systemctl --user enable --now blackfox-agent 2>/dev/null || { echo \"systemd недоступен, запускаю вручную\"; nohup $PY $ARGS >\"$DIR/agent.log\" 2>&1 & }\nfi\n\necho \"[5/5] Запуск\"\nsleep 2\nif ! curl -fsS \"http://127.0.0.1:$PORT/telemetry\" >/dev/null 2>&1; then\n  nohup $PY $ARGS >\"$DIR/agent.log\" 2>&1 &\n  sleep 2\nfi\nif curl -fsS \"http://127.0.0.1:$PORT/telemetry\" >/dev/null 2>&1; then\n  echo \"\"\n  echo \"ГОТОВО. Агент работает на порту $PORT.\"\n  [ \"$SHIELD_READY\" = 1 ] && echo \"Контур: порт $SHIELD_PORT, сертификат из $SHIELD_DATA/shield\"\n  curl -fsS \"http://127.0.0.1:$PORT/telemetry\" | head -c 400; echo\n  TS=$(command -v tailscale || echo /Applications/Tailscale.app/Contents/MacOS/Tailscale)\n  IP=$(\"$TS\" ip -4 2>/dev/null | head -1)\n  [ -n \"$IP\" ] && echo \"Адрес для хаба: http://$IP:$PORT\"\nelse\n  echo \"Агент не ответил на 127.0.0.1:$PORT — последние строки $DIR/agent.log:\"\n  tail -n 15 \"$DIR/agent.log\" 2>/dev/null\nfi\n",
+  "self_install_msg": "Установщик агента запущен на машине самого хаба. Агент на хабе уже встроен (узел этой машины), второй займёт тот же порт и зарегистрируется дубликатом. Команду установки нужно выполнить на машине нового узла, например в PowerShell на ноутбуке. Ключ установки НЕ израсходован.",
+  "retired_msg": "Этот способ подключения узла выведен: у каждого узла теперь свой ключ. Новый узел — «Админ → Подключение к платформе → Добавить узел» (одна команда с кодом установки).",
+  "gpu_bandwidth": [
+   [
+    "5090",
+    1792
+   ],
+   [
+    "5080",
+    960
+   ],
+   [
+    "5070 ti",
+    896
+   ],
+   [
+    "5070",
+    672
+   ],
+   [
+    "5060 ti",
+    448
+   ],
+   [
+    "5060",
+    448
+   ],
+   [
+    "4090",
+    1008
+   ],
+   [
+    "4080 super",
+    736
+   ],
+   [
+    "4080",
+    717
+   ],
+   [
+    "4070 ti super",
+    672
+   ],
+   [
+    "4070 ti",
+    504
+   ],
+   [
+    "4070 super",
+    504
+   ],
+   [
+    "4070",
+    504
+   ],
+   [
+    "4060 ti",
+    288
+   ],
+   [
+    "4060",
+    272
+   ],
+   [
+    "3090",
+    936
+   ],
+   [
+    "3080 ti",
+    912
+   ],
+   [
+    "3080",
+    760
+   ],
+   [
+    "3070 ti",
+    608
+   ],
+   [
+    "3070",
+    448
+   ],
+   [
+    "3060 ti",
+    448
+   ],
+   [
+    "3060",
+    360
+   ],
+   [
+    "3050",
+    224
+   ],
+   [
+    "2080 ti",
+    616
+   ],
+   [
+    "2080",
+    448
+   ],
+   [
+    "2070",
+    448
+   ],
+   [
+    "2060",
+    336
+   ],
+   [
+    "1080 ti",
+    484
+   ],
+   [
+    "1080",
+    320
+   ],
+   [
+    "1070",
+    256
+   ],
+   [
+    "1060",
+    192
+   ],
+   [
+    "1660",
+    192
+   ],
+   [
+    "1650",
+    128
+   ],
+   [
+    "a100",
+    1555
+   ],
+   [
+    "h100",
+    3350
+   ],
+   [
+    "a6000",
+    768
+   ],
+   [
+    "a4000",
+    448
+   ],
+   [
+    "l40",
+    864
+   ],
+   [
+    "m4 max",
+    546
+   ],
+   [
+    "m4 pro",
+    273
+   ],
+   [
+    "m4",
+    120
+   ],
+   [
+    "m3 ultra",
+    800
+   ],
+   [
+    "m3 max",
+    400
+   ],
+   [
+    "m3 pro",
+    150
+   ],
+   [
+    "m3",
+    100
+   ],
+   [
+    "m2 ultra",
+    800
+   ],
+   [
+    "m2 max",
+    400
+   ],
+   [
+    "m2 pro",
+    200
+   ],
+   [
+    "m2",
+    100
+   ],
+   [
+    "m1 ultra",
+    800
+   ],
+   [
+    "m1 max",
+    400
+   ],
+   [
+    "m1 pro",
+    200
+   ],
+   [
+    "m1",
+    68
+   ],
+   [
+    "apple",
+    150
+   ],
+   [
+    "radeon rx 7900",
+    800
+   ],
+   [
+    "rx 7800",
+    624
+   ],
+   [
+    "rx 7600",
+    288
+   ],
+   [
+    "rx 6800",
+    512
+   ],
+   [
+    "rx 6700",
+    384
+   ],
+   [
+    "rx 6600",
+    256
+   ]
+  ],
+  "agent_version": "2.4"
+ }
+}

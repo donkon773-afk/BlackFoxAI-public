@@ -1,0 +1,31 @@
+{
+  "id": "workshop",
+  "title": "Мастерская",
+  "about": "Окна Linux-программ: GIMP, Inkscape, QGIS и Wireshark. Машина запускается по требованию и сохраняется после 30 минут простоя.",
+  "license": "GPL-2.0-or-later AND MPL-2.0",
+  "license_url": "https://github.com/Xpra-org/xpra/blob/master/COPYING",
+  "kind": "webapp",
+  "where": "vm:workshop",
+  "role": "super_admin",
+  "risk": "change",
+  "model": {"kind": "computer", "program": "workshop"},
+  "port": 14500,
+  "mcp_port": 14501,
+  "vrde_port": 14502,
+  "prefix": false,
+  "ready_path": "/",
+  "ram_mb": 6144,
+  "cpus": 2,
+  "disk_gb": 40,
+  "idle_s": 1800,
+  "username": "workshop",
+  "ostype": "Debian_64",
+  "iso": "~\\.blackfox\\downloads\\debian\\debian-13.8.0-amd64-netinst.iso",
+  "postinstall": "postinstall.sh",
+  "programs": [
+    {"id": "gimp", "title": "GIMP — фотографии и рисунки"},
+    {"id": "inkscape", "title": "Inkscape — векторная графика"},
+    {"id": "qgis", "title": "QGIS — карты и слои"},
+    {"id": "wireshark", "title": "Wireshark — просмотр сетевых пакетов"}
+  ]
+}

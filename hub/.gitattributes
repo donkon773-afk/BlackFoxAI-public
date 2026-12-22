@@ -1,0 +1,2 @@
+# Векторы сверяются побайтно (tools/rust_vectors.py --check): git не трогает концы строк.
+vectors/*.json -text

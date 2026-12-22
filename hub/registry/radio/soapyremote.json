@@ -1,0 +1,36 @@
+{
+  "id": "soapyremote",
+  "title": "SoapyRemote",
+  "about": "Сетевой доступ к SDR. Сервер не ограничивает передачу HackRF: запуск такого сервера из хаба запрещён",
+  "license": "BSL-1.0",
+  "license_url": "https://github.com/pothosware/SoapyRemote",
+  "repository": "pothosware/SoapyRemote",
+  "kind": "program",
+  "where": "host",
+  "locations": [
+    "host",
+    "vm:workshop",
+    "node"
+  ],
+  "role": "super_admin",
+  "risk": "change",
+  "tab": "radio",
+  "ram_mb": 256,
+  "model": {
+    "kind": "cli",
+    "program": "radio"
+  },
+  "argv": [
+    "SoapySDRServer",
+    "--bind=127.0.0.1:55132"
+  ],
+  "receiver": "exclusive",
+  "debian_package": "soapyremote-server",
+  "license_verification": "По плану Э5; точный LICENSE релиза сверяет куратор до установки",
+  "release": {
+    "version": "",
+    "url": "",
+    "sha256": "",
+    "executable": ""
+  }
+}

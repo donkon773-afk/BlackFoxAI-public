@@ -1,3 +1,0 @@
-BlackFox Хаб — Включить|launch_hub.ps1|7|Запустить хаб кластера BlackFox и открыть интерфейс
-BlackFox Хаб — Перезапуск|restart_hub.ps1|1|Перезапустить хаб кластера BlackFox (с записью в лог)
-BlackFox Хаб — Выключить|stop_hub.ps1|1|Остановить хаб кластера BlackFox на порту 8765

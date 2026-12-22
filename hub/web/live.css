@@ -1,0 +1,647 @@
+/* Живые окна программ ПК хаба (web/live.js): вкладка хаба «🖥 Программы и приложения»
+   и вкладка «Программа» в правой панели «Чата ИИ».
+   Цвета — через токены тем хаба из /style.css (тёмная, светлая и цветные темы).
+   Вёрстка адаптирована вплоть до ширины телефона 380px без горизонтальной прокрутки:
+   само живое окно пропорционально масштабируется под ширину контейнера. */
+
+.lv-page {
+  padding: 16px 20px 28px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.lv-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.lv-wrap *,
+.lv-wrap *::before,
+.lv-wrap *::after {
+  box-sizing: border-box;
+}
+
+/* Плашка простыми словами: что это, где работает программа и как подключить нейросеть */
+.lv-banner {
+  background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--signal) 7%, var(--bg-1)));
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:root[data-theme="light"] .lv-banner {
+  background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--signal) 6%, var(--bg-1)));
+}
+
+.lv-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lv-banner-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.lv-banner-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.lv-in-chat .lv-banner {
+  padding: 9px 11px;
+  gap: 5px;
+}
+
+.lv-in-chat .lv-banner-points {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.lv-point b {
+  color: var(--text);
+}
+
+/* Основная сетка: слева список программ, справа открытые окна */
+.lv-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-in-chat .lv-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lv-side,
+.lv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-panel {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Поиск и фильтр слева */
+.lv-search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-search {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-2);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* Список программ */
+.lv-app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-app-card {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color .14s, background .14s;
+}
+
+.lv-app-card:hover {
+  border-color: var(--line-2);
+  background: var(--bg-2);
+}
+
+.lv-app-card.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-1));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.lv-app-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lv-app-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.lv-app-id {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-3);
+}
+
+.lv-app-about {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lv-app-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+/* Значки (бейджи) моста и установки */
+.lv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+
+.lv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-3);
+  color: var(--text-2);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.lv-badge.bridge-yes {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 42%, var(--line));
+  background: color-mix(in srgb, var(--ok) 12%, var(--bg-2));
+}
+
+.lv-badge.bridge-no {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 42%, var(--line));
+  background: color-mix(in srgb, var(--warn) 12%, var(--bg-2));
+}
+
+.lv-badge.ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 42%, var(--line));
+  background: color-mix(in srgb, var(--ok) 12%, var(--bg-2));
+}
+
+.lv-badge.miss {
+  color: var(--text-3);
+  border-color: var(--line);
+  background: var(--bg-2);
+}
+
+/* Кнопки */
+.lv-btn {
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  border-radius: var(--radius-s);
+  padding: 6px 11px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: background .14s, border-color .14s, filter .14s;
+}
+
+.lv-btn:hover:not(:disabled) {
+  background: var(--bg-3);
+  border-color: var(--accent);
+}
+
+.lv-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.lv-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.lv-btn.primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.lv-btn.danger {
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 40%, var(--line));
+  background: color-mix(in srgb, var(--err) 8%, var(--bg-2));
+}
+
+.lv-btn.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--err) 16%, var(--bg-2));
+}
+
+.lv-btn.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.lv-btn.sm {
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: 11.5px;
+}
+
+/* Вкладки открытых программ */
+.lv-open-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-open-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-open-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: var(--radius-s);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.lv-open-tab:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+
+.lv-open-tab.on {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lv-open-size {
+  font-size: 10.5px;
+  font-family: var(--mono);
+  color: var(--text-3);
+}
+
+.lv-open-close {
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  padding: 0 3px;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.lv-open-close:hover {
+  color: var(--err);
+  background: var(--bg-3);
+}
+
+/* Выбор открытой программы в панели «Чата ИИ» */
+.lv-select-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-select {
+  flex: 1;
+  min-width: min(100%, 160px);
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-2);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* Панель инструментов над живым окном */
+.lv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.lv-toolbar-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.lv-toolbar-meta {
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+.lv-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Живое окно (видоискатель): масштабируется под любую ширину до 380px без прокрутки */
+.lv-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 200px;
+  background: var(--bg-input);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.lv-viewport:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.lv-screen-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lv-placeholder {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Строка клавиатуры и ввода текста (особенно удобна с телефона) */
+.lv-kbd-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-kbd-input {
+  flex: 1;
+  min-width: min(100%, 160px);
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line-2);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.lv-kbd-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* Плашка-предложение открыть окно при вызове инструмента коннектора apps */
+.lv-prompt-card {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lv-prompt-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.lv-prompt-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Предупреждения и ошибки */
+.lv-alert {
+  padding: 9px 12px;
+  border-radius: var(--radius-s);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lv-alert.err {
+  color: var(--err);
+  background: color-mix(in srgb, var(--err) 10%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--err) 42%, var(--line));
+}
+
+.lv-alert.warn {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--warn) 42%, var(--line));
+}
+
+.lv-alert.info {
+  color: var(--text-2);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.lv-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Адаптация под узкие экраны и телефон 380px без горизонтальной прокрутки */
+@media (max-width: 920px) {
+  .lv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .lv-page {
+    padding: 10px 10px 24px;
+  }
+  .lv-panel,
+  .lv-app-card,
+  .lv-prompt-card {
+    padding: 10px;
+  }
+  .lv-toolbar-actions {
+    width: 100%;
+  }
+  .lv-toolbar-actions .lv-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .lv-page {
+    padding: 8px 8px 20px;
+  }
+  .lv-banner {
+    padding: 9px 10px;
+  }
+  .lv-btn {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+  .lv-viewport {
+    min-height: 160px;
+  }
+}
+.lv-viewport,.lv-screen-img{touch-action:none;user-select:none;-webkit-user-drag:none}.lv-viewport:focus{box-shadow:0 0 0 3px #63b8dd;outline:none}
+.lv-viewport:fullscreen{display:flex;align-items:center;justify-content:center;background:#000;padding:0}.lv-viewport:fullscreen .lv-screen-img{max-width:100%;max-height:100%;width:auto;height:auto}
+.lv-host-toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);margin:0 0 8px;cursor:pointer}.lv-host-toggle input{accent-color:var(--accent)}

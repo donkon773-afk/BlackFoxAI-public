@@ -1,6 +1,12 @@
+# Концы строк как в репозитории хаба: в git и в рабочей папке — LF, у сценариев Windows — CRLF.
+# Тесты хаба и Link сверяют тексты побайтно.
 * text=auto eol=lf
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.png binary
 *.ico binary
+*.jpg binary
+*.zip binary
+*.gguf binary
+*.jar binary

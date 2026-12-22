@@ -1,0 +1,591 @@
+[
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "localhost"
+  },
+  "want": {
+   "ok": true,
+   "text": "DNS для «localhost»: ::1, 127.0.0.1",
+   "data": {
+    "host": "localhost",
+    "addresses": [
+     {
+      "address": "::1",
+      "family": "IPv6"
+     },
+     {
+      "address": "127.0.0.1",
+      "family": "IPv4"
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Адрес",
+     "Семейство"
+    ],
+    "rows": [
+     [
+      "::1",
+      "IPv6"
+     ],
+     [
+      "127.0.0.1",
+      "IPv4"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "127.0.0.1"
+  },
+  "want": {
+   "ok": true,
+   "text": "DNS для «127.0.0.1»: 127.0.0.1",
+   "data": {
+    "host": "127.0.0.1",
+    "addresses": [
+     {
+      "address": "127.0.0.1",
+      "family": "IPv4"
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Адрес",
+     "Семейство"
+    ],
+    "rows": [
+     [
+      "127.0.0.1",
+      "IPv4"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "::1"
+  },
+  "want": {
+   "ok": true,
+   "text": "DNS для «::1»: ::1",
+   "data": {
+    "host": "::1",
+    "addresses": [
+     {
+      "address": "::1",
+      "family": "IPv6"
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Адрес",
+     "Семейство"
+    ],
+    "rows": [
+     [
+      "::1",
+      "IPv6"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "-x"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "a b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Домен или IP»"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "a..b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла не удалось преобразовать в IDNA"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.local"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла не удалось преобразовать в IDNA"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "a_b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "при вет"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "a/b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.dns",
+  "args": {
+   "host": "fe80::1%nosuch"
+  },
+  "want": {
+   "ok": false,
+   "error": "DNS не смог разрешить «fe80::1%nosuch»: [Errno 11001] getaddrinfo failed"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "-h",
+   "port": 80
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "a b",
+   "port": 80
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "127.0.0.1",
+   "port": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Порт»: допустимо от 1 до 65535"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "127.0.0.1",
+   "port": 70000
+  },
+  "want": {
+   "ok": false,
+   "error": "«Порт»: допустимо от 1 до 65535"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "a_b",
+   "port": 1
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.tcp_check",
+  "args": {
+   "host": "",
+   "port": 1
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Узел»"
+  }
+ },
+ {
+  "tool": "net.tls_certificate",
+  "args": {
+   "host": "-h",
+   "port": 443
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.tls_certificate",
+  "args": {
+   "host": "a b",
+   "port": 443
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.tls_certificate",
+  "args": {
+   "host": "a_b",
+   "port": 443
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.tls_certificate",
+  "args": {
+   "host": "127.0.0.1",
+   "port": 0
+  },
+  "want": {
+   "ok": false,
+   "error": "«Порт»: допустимо от 1 до 65535"
+  }
+ },
+ {
+  "tool": "net.tls_certificate",
+  "args": {
+   "host": "http://127.0.0.1",
+   "port": 443
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "file:///c:/windows/win.ini"
+  },
+  "want": {
+   "ok": false,
+   "error": "Разрешены только абсолютные адреса http:// и https://"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "ftp://127.0.0.1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Разрешены только абсолютные адреса http:// и https://"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "gopher://127.0.0.1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Разрешены только абсолютные адреса http:// и https://"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "//127.0.0.1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Разрешены только абсолютные адреса http:// и https://"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http:///x"
+  },
+  "want": {
+   "ok": false,
+   "error": "Разрешены только абсолютные адреса http:// и https://"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://user:pw@127.0.0.1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Логин и пароль в URL не поддерживаются"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://user@127.0.0.1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Логин и пароль в URL не поддерживаются"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://127.0.0.1:99999/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: Port out of range 0-65535"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://127.0.0.1:x/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: Port could not be cast to integer value as 'x'"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://[::1/"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверный URL: Invalid IPv6 URL"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://127.0.0.1/\u0001"
+  },
+  "want": {
+   "ok": false,
+   "error": "URL содержит служебные символы"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://127.0.0.1:1/путь"
+  },
+  "want": {
+   "ok": false,
+   "error": "HEAD-запрос не выполнен: ordinal not in range(128)"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://пример.localhost/"
+  },
+  "want": {
+   "ok": false,
+   "error": "HEAD-запрос не выполнен: ordinal not in range(256)"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": "http://a..b/"
+  },
+  "want": {
+   "ok": false,
+   "error": "HEAD-запрос не выполнен: label empty or too long"
+  }
+ },
+ {
+  "tool": "net.http_head",
+  "args": {
+   "url": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «HTTP или HTTPS URL»"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "-t"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла не может начинаться с дефиса"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "-n 100"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла не может начинаться с дефиса"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "::1"
+  },
+  "want": {
+   "ok": false,
+   "error": "Для ping укажите доменное имя или IPv4 без дополнительных параметров"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "a b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "127.0.0.1 -t"
+  },
+  "want": {
+   "ok": false,
+   "error": "Имя узла пустое или содержит недопустимые символы"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "a;calc"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "a&calc"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "a_b"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное имя узла: проверьте длину и метки домена"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Домен или IPv4»"
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "127.0.0.1",
+   "count": 1,
+   "timeout": 1
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "Узел «127.0.0.1» отвечает на ping.\nPinging 127.0.0.1 with 32 bytes of data:\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\n\nPing statistics for 127.0.0.1:\n    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms",
+   "data": {
+    "host": "127.0.0.1",
+    "success": true,
+    "returncode": 0,
+    "output": "Pinging 127.0.0.1 with 32 bytes of data:\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\n\nPing statistics for 127.0.0.1:\n    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),\nApproximate round trip times in milli-seconds:\n    Minimum = 0ms, Maximum = 0ms, Average = 0ms",
+    "count": 1
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "net.ping",
+  "args": {
+   "host": "127.0.0.1",
+   "count": 11
+  },
+  "want": {
+   "ok": false,
+   "error": "«Число запросов»: допустимо от 1 до 10"
+  }
+ }
+]

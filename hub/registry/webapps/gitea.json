@@ -1,0 +1,14 @@
+{
+  "id": "gitea",
+  "title": "Gitea — проекты и задачи",
+  "about": "Хранилище кода, задачи и проверка изменений. Вход через учётную запись хаба.",
+  "license": "MIT",
+  "license_url": "https://github.com/go-gitea/gitea/blob/main/LICENSE",
+  "argv": ["{gitea_exe}", "--work-path", "{gitea_home}", "--config", "{gitea_config}", "web"],
+  "port": 8901,
+  "prefix": false,
+  "ready_path": "/api/healthz",
+  "ram_mb": 512,
+  "model": {"kind": "http", "program": "git"},
+  "tab": "code"
+}

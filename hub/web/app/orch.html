@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlackFox — оркестратор</title>
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css?v=20261117a">
+<link rel="stylesheet" href="/app/client.css?v=4">
+</head>
+<body class="cl-body or-page-body">
+<main class="or-page">
+  <header class="or-page-head">
+    <div><h1>◆ Оркестратор моделей</h1>
+      <p class="cl-muted">Одна модель отвечает и при необходимости передаёт задачу более сильной; в кооперации запрос делится на части между моделями, сложные части берёт тяжёлая модель, итог проверяет аудитор. «Применить» откроет «Чат ИИ» с выбранной схемой.</p></div>
+  </header>
+  <div id="orPage" class="or-page-body-in"></div>
+</main>
+<div class="toast-wrap" id="toasts"></div>
+<div class="modal-wrap" id="modal">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" class="scroll" style="max-height:70vh"></div>
+    <div class="row" style="justify-content:flex-end" id="modalFoot"></div>
+  </div>
+</div>
+<script src="/app.js?v=20261115b"></script>
+<script src="/security.js?v=20261114"></script>
+<script>
+"use strict";
+// Вкладка «Оркестратор» хаба: та же панель, что в «Чате ИИ» (orch.js), на всю страницу. Нужное от клиента чата — здесь.
+const CL = {
+  EFFORT: { "": "по умолчанию", low: "низкое", medium: "среднее", high: "высокое", xhigh: "очень высокое", max: "максимум" },
+  act(action, body) { return api("/api/app", { action, ...(body || {}) }); },
+  toast(msg, kind) { UI.toast(esc(msg), kind || ""); },
+  async try(fn) { try { return await fn(); } catch (e) { this.toast(e.message || String(e), "err"); } },
+};
+</script>
+<script src="/app/orch.js?v=2"></script>
+<script>
+window.addEventListener("DOMContentLoaded", async () => {
+  Client.init(); Auth.load();
+  try { const ui = JSON.parse(localStorage.getItem("bf.ui") || "{}"); if (ui.theme) document.documentElement.dataset.theme = ui.theme; } catch (e) {}
+  Poll.tick = () => Orch.open();
+  if (typeof Users === "undefined") window.Users = {};
+  window.Users.renderMe = () => {};
+  const st = await Auth.refreshStatus().catch(() => null);
+  if (st && (st.needs_setup || (st.enabled && !st.authenticated))) { Auth.show(); return; }
+  Orch.open("templates");
+});
+</script>
+</body>
+</html>

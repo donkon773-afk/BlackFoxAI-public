@@ -1,0 +1,2925 @@
+[
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "привет мир",
+   "mode": "upper"
+  },
+  "want": {
+   "ok": true,
+   "text": "ПРИВЕТ МИР",
+   "data": {
+    "text": "ПРИВЕТ МИР",
+    "mode": "upper"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "Привет Мир ẞ İ",
+   "mode": "lower"
+  },
+  "want": {
+   "ok": true,
+   "text": "привет мир ß i̇",
+   "data": {
+    "text": "привет мир ß i̇",
+    "mode": "lower"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "привет мир's o'neil 3d",
+   "mode": "title"
+  },
+  "want": {
+   "ok": true,
+   "text": "Привет Мир'S O'Neil 3D",
+   "data": {
+    "text": "Привет Мир'S O'Neil 3D",
+    "mode": "title"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "hello world test",
+   "mode": "camel"
+  },
+  "want": {
+   "ok": true,
+   "text": "helloWorldTest",
+   "data": {
+    "text": "helloWorldTest",
+    "mode": "camel"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "  привет, Мир-труд_май 42",
+   "mode": "camel"
+  },
+  "want": {
+   "ok": true,
+   "text": "приветМирТрудМай",
+   "data": {
+    "text": "приветМирТрудМай",
+    "mode": "camel"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "helloWorld test HTTPServer",
+   "mode": "snake"
+  },
+  "want": {
+   "ok": true,
+   "text": "hello_world_test_httpserver",
+   "data": {
+    "text": "hello_world_test_httpserver",
+    "mode": "snake"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "Hello World Ёлка",
+   "mode": "kebab"
+  },
+  "want": {
+   "ok": true,
+   "text": "hello-world-ёлка",
+   "data": {
+    "text": "hello-world-ёлка",
+    "mode": "kebab"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "!!!",
+   "mode": "snake"
+  },
+  "want": {
+   "ok": false,
+   "error": "В тексте нет слов из букв — не к чему применять регистр"
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "straße ŉ ﬁ",
+   "mode": "upper"
+  },
+  "want": {
+   "ok": true,
+   "text": "STRASSE ʼN FI",
+   "data": {
+    "text": "STRASSE ʼN FI",
+    "mode": "upper"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.case",
+  "args": {
+   "text": "",
+   "mode": "upper"
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Текст»"
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": "Привет мир\nВторая строка 7"
+  },
+  "want": {
+   "ok": true,
+   "text": "Символов всего: 26\nСимволов без пробелов: 22\nБукв: 21\nЦифр: 1\nСлов: 5\nСтрок: 2\nАбзацев: 1",
+   "data": {
+    "chars": 26,
+    "chars_no_spaces": 22,
+    "letters": 21,
+    "digits": 1,
+    "words": 5,
+    "lines": 2,
+    "paragraphs": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Символов всего",
+      26
+     ],
+     [
+      "Символов без пробелов",
+      22
+     ],
+     [
+      "Букв",
+      21
+     ],
+     [
+      "Цифр",
+      1
+     ],
+     [
+      "Слов",
+      5
+     ],
+     [
+      "Строк",
+      2
+     ],
+     [
+      "Абзацев",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Текст»"
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": "   \n\n "
+  },
+  "want": {
+   "ok": true,
+   "text": "Символов всего: 6\nСимволов без пробелов: 0\nБукв: 0\nЦифр: 0\nСлов: 0\nСтрок: 3\nАбзацев: 0",
+   "data": {
+    "chars": 6,
+    "chars_no_spaces": 0,
+    "letters": 0,
+    "digits": 0,
+    "words": 0,
+    "lines": 3,
+    "paragraphs": 0
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Символов всего",
+      6
+     ],
+     [
+      "Символов без пробелов",
+      0
+     ],
+     [
+      "Букв",
+      0
+     ],
+     [
+      "Цифр",
+      0
+     ],
+     [
+      "Слов",
+      0
+     ],
+     [
+      "Строк",
+      3
+     ],
+     [
+      "Абзацев",
+      0
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": "a\r\nb\rc d\n\n\nабзац 2"
+  },
+  "want": {
+   "ok": true,
+   "text": "Символов всего: 18\nСимволов без пробелов: 10\nБукв: 9\nЦифр: 1\nСлов: 6\nСтрок: 7\nАбзацев: 2",
+   "data": {
+    "chars": 18,
+    "chars_no_spaces": 10,
+    "letters": 9,
+    "digits": 1,
+    "words": 6,
+    "lines": 7,
+    "paragraphs": 2
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Символов всего",
+      18
+     ],
+     [
+      "Символов без пробелов",
+      10
+     ],
+     [
+      "Букв",
+      9
+     ],
+     [
+      "Цифр",
+      1
+     ],
+     [
+      "Слов",
+      6
+     ],
+     [
+      "Строк",
+      7
+     ],
+     [
+      "Абзацев",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": "٣ ½ x² 漢字 👨‍👩‍👧 é"
+  },
+  "want": {
+   "ok": true,
+   "text": "Символов всего: 17\nСимволов без пробелов: 12\nБукв: 4\nЦифр: 2\nСлов: 6\nСтрок: 1\nАбзацев: 1",
+   "data": {
+    "chars": 17,
+    "chars_no_spaces": 12,
+    "letters": 4,
+    "digits": 2,
+    "words": 6,
+    "lines": 1,
+    "paragraphs": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Символов всего",
+      17
+     ],
+     [
+      "Символов без пробелов",
+      12
+     ],
+     [
+      "Букв",
+      4
+     ],
+     [
+      "Цифр",
+      2
+     ],
+     [
+      "Слов",
+      6
+     ],
+     [
+      "Строк",
+      1
+     ],
+     [
+      "Абзацев",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.stats",
+  "args": {
+   "text": "don't stop-now _x_"
+  },
+  "want": {
+   "ok": true,
+   "text": "Символов всего: 18\nСимволов без пробелов: 16\nБукв: 12\nЦифр: 0\nСлов: 3\nСтрок: 1\nАбзацев: 1",
+   "data": {
+    "chars": 18,
+    "chars_no_spaces": 16,
+    "letters": 12,
+    "digits": 0,
+    "words": 3,
+    "lines": 1,
+    "paragraphs": 1
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Символов всего",
+      18
+     ],
+     [
+      "Символов без пробелов",
+      16
+     ],
+     [
+      "Букв",
+      12
+     ],
+     [
+      "Цифр",
+      0
+     ],
+     [
+      "Слов",
+      3
+     ],
+     [
+      "Строк",
+      1
+     ],
+     [
+      "Абзацев",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "a\nb\nc",
+   "new_text": "a\nx\nc"
+  },
+  "want": {
+   "ok": true,
+   "text": "Добавлено строк: 1, удалено: 1, без изменений: 2.\n\n--- было\n+++ стало\n@@ -1,3 +1,3 @@\n a\n-b\n+x\n c",
+   "data": {
+    "added": 1,
+    "removed": 1,
+    "unchanged": 2,
+    "equal": false,
+    "diff": "--- было\n+++ стало\n@@ -1,3 +1,3 @@\n a\n-b\n+x\n c"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Добавлено строк",
+      1
+     ],
+     [
+      "Удалено строк",
+      1
+     ],
+     [
+      "Строк без изменений",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "одинаково\nтекст",
+   "new_text": "одинаково\nтекст"
+  },
+  "want": {
+   "ok": true,
+   "text": "Тексты одинаковые: 2 строк без изменений.",
+   "data": {
+    "added": 0,
+    "removed": 0,
+    "unchanged": 2,
+    "equal": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Добавлено строк",
+      0
+     ],
+     [
+      "Удалено строк",
+      0
+     ],
+     [
+      "Строк без изменений",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "",
+   "new_text": "новая"
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Было (первый текст)»"
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "старая\n",
+   "new_text": ""
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Стало (второй текст)»"
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29",
+   "new_text": "0\n1\n2\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n21\n22\n23\n24\n25\n26\n27\n28\n29\nконец"
+  },
+  "want": {
+   "ok": true,
+   "text": "Добавлено строк: 1, удалено: 2, без изменений: 28.\n\n--- было\n+++ стало\n@@ -1,7 +1,6 @@\n 0\n 1\n 2\n-3\n 4\n 5\n 6\n@@ -18,7 +17,6 @@\n 17\n 18\n 19\n-20\n 21\n 22\n 23\n@@ -28,3 +26,4 @@\n 27\n 28\n 29\n+конец",
+   "data": {
+    "added": 1,
+    "removed": 2,
+    "unchanged": 28,
+    "equal": false,
+    "diff": "--- было\n+++ стало\n@@ -1,7 +1,6 @@\n 0\n 1\n 2\n-3\n 4\n 5\n 6\n@@ -18,7 +17,6 @@\n 17\n 18\n 19\n-20\n 21\n 22\n 23\n@@ -28,3 +26,4 @@\n 27\n 28\n 29\n+конец"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Добавлено строк",
+      1
+     ],
+     [
+      "Удалено строк",
+      2
+     ],
+     [
+      "Строк без изменений",
+      28
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "а\r\nб",
+   "new_text": "а\nб"
+  },
+  "want": {
+   "ok": true,
+   "text": "Тексты одинаковые: 2 строк без изменений.",
+   "data": {
+    "added": 0,
+    "removed": 0,
+    "unchanged": 2,
+    "equal": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Добавлено строк",
+      0
+     ],
+     [
+      "Удалено строк",
+      0
+     ],
+     [
+      "Строк без изменений",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.diff",
+  "args": {
+   "old_text": "x\ny\nx\ny",
+   "new_text": "y\nx\ny\nx"
+  },
+  "want": {
+   "ok": true,
+   "text": "Добавлено строк: 1, удалено: 1, без изменений: 3.\n\n--- было\n+++ стало\n@@ -1,4 +1,4 @@\n+y\n x\n y\n x\n-y",
+   "data": {
+    "added": 1,
+    "removed": 1,
+    "unchanged": 3,
+    "equal": false,
+    "diff": "--- было\n+++ стало\n@@ -1,4 +1,4 @@\n+y\n x\n y\n x\n-y"
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Показатель",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Добавлено строк",
+      1
+     ],
+     [
+      "Удалено строк",
+      1
+     ],
+     [
+      "Строк без изменений",
+      3
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "кот, КОТ и кот",
+   "pattern": "кот"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено совпадений: 2.\n1. кот\n2. кот",
+   "data": {
+    "mode": "find",
+    "count": 2,
+    "matches": [
+     "кот",
+     "кот"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": [
+     [
+      1,
+      "кот",
+      ""
+     ],
+     [
+      2,
+      "кот",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "кот, КОТ и кот",
+   "pattern": "кот",
+   "ignore_case": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено совпадений: 3.\n1. кот\n2. КОТ\n3. кот",
+   "data": {
+    "mode": "find",
+    "count": 3,
+    "matches": [
+     "кот",
+     "КОТ",
+     "кот"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": [
+     [
+      1,
+      "кот",
+      ""
+     ],
+     [
+      2,
+      "КОТ",
+      ""
+     ],
+     [
+      3,
+      "кот",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "кот и кот",
+   "pattern": "кот",
+   "mode": "replace",
+   "replacement": "пёс"
+  },
+  "want": {
+   "ok": true,
+   "text": "Заменено совпадений: 2.\n\nНовый текст:\nпёс и пёс",
+   "data": {
+    "mode": "replace",
+    "count": 2,
+    "text": "пёс и пёс"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "aaaa",
+   "pattern": "a",
+   "limit": 2
+  },
+  "want": {
+   "ok": false,
+   "error": "Совпадений больше 2 — уточните выражение или поднимите предел"
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "abc",
+   "pattern": "("
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное регулярное выражение: missing ), unterminated subpattern at position 0"
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "Иван Петров, Анна Ли",
+   "pattern": "(?P<имя>\\w+) (?P<фам>\\w+)"
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено совпадений: 2.\n1. Иван Петров\n2. Анна Ли",
+   "data": {
+    "mode": "find",
+    "count": 2,
+    "matches": [
+     "Иван Петров",
+     "Анна Ли"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": [
+     [
+      1,
+      "Иван Петров",
+      "Иван, Петров"
+     ],
+     [
+      2,
+      "Анна Ли",
+      "Анна, Ли"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "2026-12-22",
+   "pattern": "(\\d+)-(\\d+)-(\\d+)",
+   "mode": "replace",
+   "replacement": "\\3.\\2.\\g<1>"
+  },
+  "want": {
+   "ok": true,
+   "text": "Заменено совпадений: 1.\n\nНовый текст:\n22.12.2026",
+   "data": {
+    "mode": "replace",
+    "count": 1,
+    "text": "22.12.2026"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "a1\nb2",
+   "pattern": "^\\w\\d$",
+   "multiline": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено совпадений: 2.\n1. a1\n2. b2",
+   "data": {
+    "mode": "find",
+    "count": 2,
+    "matches": [
+     "a1",
+     "b2"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": [
+     [
+      1,
+      "a1",
+      ""
+     ],
+     [
+      2,
+      "b2",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "<b>\n</b>",
+   "pattern": "<b>.*?</b>",
+   "dotall": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Найдено совпадений: 1.\n1. <b>\n</b>",
+   "data": {
+    "mode": "find",
+    "count": 1,
+    "matches": [
+     "<b>\n</b>"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": [
+     [
+      1,
+      "<b>\n</b>",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "abab cc",
+   "pattern": "(?<=a)b|(\\w)\\1"
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": false,
+   "error": "Не удалось обработать: TypeError: sequence item 0: expected str instance, NoneType found"
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "нет",
+   "pattern": "\\d+"
+  },
+  "want": {
+   "ok": true,
+   "text": "Совпадений не найдено.",
+   "data": {
+    "mode": "find",
+    "count": 0,
+    "matches": []
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "№",
+     "Совпадение",
+     "Группы"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "abc",
+   "pattern": "x*",
+   "mode": "replace",
+   "replacement": "-"
+  },
+  "want": {
+   "ok": true,
+   "text": "Заменено совпадений: 4.\n\nНовый текст:\n-a-b-c-",
+   "data": {
+    "mode": "replace",
+    "count": 4,
+    "text": "-a-b-c-"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "abc",
+   "pattern": "b",
+   "mode": "replace",
+   "replacement": "\\9"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверная строка замены: invalid group reference 9 at position 1"
+  }
+ },
+ {
+  "tool": "text.regex",
+  "args": {
+   "text": "abc",
+   "pattern": "a{3,1}"
+  },
+  "want": {
+   "ok": false,
+   "error": "Неверное регулярное выражение: min repeat greater than max repeat at position 2"
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "b\na\nb\n a \n",
+   "trim": true,
+   "sort": true,
+   "unique": true,
+   "number": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Строк после обработки: 2\n1. a\n2. b",
+   "data": {
+    "lines": [
+     "1. a",
+     "2. b"
+    ],
+    "count": 2,
+    "duplicates": {}
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "x\nx\ny",
+   "counts": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Повторяющиеся строки: «x» — 2 раз\nСтрок после обработки: 3\nx\nx\ny",
+   "data": {
+    "lines": [
+     "x",
+     "x",
+     "y"
+    ],
+    "count": 3,
+    "duplicates": {
+     "x": 2
+    }
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Строка",
+     "Раз"
+    ],
+    "rows": [
+     [
+      "x",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "1\n2\n3",
+   "reverse": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Строк после обработки: 3\n3\n2\n1",
+   "data": {
+    "lines": [
+     "3",
+     "2",
+     "1"
+    ],
+    "count": 3,
+    "duplicates": {}
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "a\nb"
+  },
+  "want": {
+   "ok": false,
+   "error": "Выберите хотя бы одно действие со строками"
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "Яблоко\nёж\nарбуз\nБанан\n10\n9",
+   "sort": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Строк после обработки: 6\n10\n9\nБанан\nЯблоко\nарбуз\nёж",
+   "data": {
+    "lines": [
+     "10",
+     "9",
+     "Банан",
+     "Яблоко",
+     "арбуз",
+     "ёж"
+    ],
+    "count": 6,
+    "duplicates": {}
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "",
+   "number": true
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Текст (по значению на строку)»"
+  }
+ },
+ {
+  "tool": "text.lines",
+  "args": {
+   "text": "a\n\n\nb\n",
+   "unique": true,
+   "number": true
+  },
+  "want": {
+   "ok": true,
+   "text": "Строк после обработки: 3\n1. a\n2. \n3. b",
+   "data": {
+    "lines": [
+     "1. a",
+     "2. ",
+     "3. b"
+    ],
+    "count": 3,
+    "duplicates": {}
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Привет, мир!",
+   "direction": "ru2lat",
+   "lang": "ru"
+  },
+  "want": {
+   "ok": true,
+   "text": "Privet, mir!",
+   "data": {
+    "text": "Privet, mir!",
+    "direction": "ru2lat",
+    "lang": "ru"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Privet mir",
+   "direction": "lat2ru",
+   "lang": "ru"
+  },
+  "want": {
+   "ok": true,
+   "text": "Привет мир",
+   "data": {
+    "text": "Привет мир",
+    "direction": "lat2ru",
+    "lang": "ru"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Україна, Їжак і Ґанок, Згурський",
+   "direction": "ru2lat",
+   "lang": "uk"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ukrayina, Yizhak i Ganok, Zgurskiy",
+   "data": {
+    "text": "Ukrayina, Yizhak i Ganok, Zgurskiy",
+    "direction": "ru2lat",
+    "lang": "uk"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Щука, объезд, ЁЖ, Чаща",
+   "direction": "ru2lat",
+   "lang": "ru"
+  },
+  "want": {
+   "ok": true,
+   "text": "Shchuka, obezd, YoZh, Chashcha",
+   "data": {
+    "text": "Shchuka, obezd, YoZh, Chashcha",
+    "direction": "ru2lat",
+    "lang": "ru"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Shchuka chashcha YOZH zhuk",
+   "direction": "lat2ru",
+   "lang": "ru"
+  },
+  "want": {
+   "ok": true,
+   "text": "Щука чаща ЁЖ жук",
+   "data": {
+    "text": "Щука чаща ЁЖ жук",
+    "direction": "lat2ru",
+    "lang": "ru"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "Ukrayina yizhak",
+   "direction": "lat2ru",
+   "lang": "uk"
+  },
+  "want": {
+   "ok": true,
+   "text": "Україна їжак",
+   "data": {
+    "text": "Україна їжак",
+    "direction": "lat2ru",
+    "lang": "uk"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.translit",
+  "args": {
+   "text": "",
+   "direction": "ru2lat",
+   "lang": "ru"
+  },
+  "want": {
+   "ok": false,
+   "error": "Заполните поле «Текст»"
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "Привет, мир!",
+   "codec": "base64",
+   "direction": "encode"
+  },
+  "want": {
+   "ok": true,
+   "text": "0J/RgNC40LLQtdGCLCDQvNC40YAh",
+   "data": {
+    "text": "0J/RgNC40LLQtdGCLCDQvNC40YAh",
+    "codec": "base64",
+    "direction": "encode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "0J/RgNC40LLQtdGCLCDQvNC40YAh",
+   "codec": "base64",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": true,
+   "text": "Привет, мир!",
+   "data": {
+    "text": "Привет, мир!",
+    "codec": "base64",
+    "direction": "decode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "AB",
+   "codec": "hex",
+   "direction": "encode"
+  },
+  "want": {
+   "ok": true,
+   "text": "4142",
+   "data": {
+    "text": "4142",
+    "codec": "hex",
+    "direction": "encode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "41 42",
+   "codec": "hex",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": true,
+   "text": "AB",
+   "data": {
+    "text": "AB",
+    "codec": "hex",
+    "direction": "decode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "zz",
+   "codec": "hex",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": false,
+   "error": "Не удалось раскодировать (hex): non-hexadecimal number found in fromhex() arg at position 0"
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "не base64!",
+   "codec": "base64",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": false,
+   "error": "Не удалось раскодировать (base64): string argument should contain only ASCII characters"
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "/w==",
+   "codec": "base64",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": false,
+   "error": "Не удалось раскодировать (base64): 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "a b?c=1&я~",
+   "codec": "url",
+   "direction": "encode"
+  },
+  "want": {
+   "ok": true,
+   "text": "a%20b%3Fc%3D1%26%D1%8F~",
+   "data": {
+    "text": "a%20b%3Fc%3D1%26%D1%8F~",
+    "codec": "url",
+    "direction": "encode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "a%20b%3Fc+%D1%8F%zz",
+   "codec": "url",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": true,
+   "text": "a b?c+я%zz",
+   "data": {
+    "text": "a b?c+я%zz",
+    "codec": "url",
+    "direction": "decode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "<b>и</b> \"'&",
+   "codec": "html",
+   "direction": "encode"
+  },
+  "want": {
+   "ok": true,
+   "text": "&lt;b&gt;и&lt;/b&gt; &quot;&#x27;&amp;",
+   "data": {
+    "text": "&lt;b&gt;и&lt;/b&gt; &quot;&#x27;&amp;",
+    "codec": "html",
+    "direction": "encode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "&lt;b&gt; &copy &#1103; &#x44F; &nbsp;&notit; &#0;",
+   "codec": "html",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": true,
+   "text": "<b> © я я  ¬it; �",
+   "data": {
+    "text": "<b> © я я  ¬it; �",
+    "codec": "html",
+    "direction": "decode"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.encode",
+  "args": {
+   "text": "abc",
+   "codec": "base64",
+   "direction": "decode"
+  },
+  "want": {
+   "ok": false,
+   "error": "Не удалось раскодировать (base64): Incorrect padding"
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "sha256",
+   "text": "abc"
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (sha256): ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+   "data": {
+    "algorithm": "sha256",
+    "hexdigest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "match": null
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "sha256"
+     ],
+     [
+      "Источник",
+      "переданный текст"
+     ],
+     [
+      "Хеш",
+      "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "md5",
+   "file": {
+    "__file__": "f.txt",
+    "text": "abc"
+   },
+   "expected": "900150983CD24FB0D6963F7D28E17F72"
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (md5): 900150983cd24fb0d6963f7d28e17f72\nСверка с ожидаемым: совпадает — данные не менялись.",
+   "data": {
+    "algorithm": "md5",
+    "hexdigest": "900150983cd24fb0d6963f7d28e17f72",
+    "match": true
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "md5"
+     ],
+     [
+      "Источник",
+      "файл «f.txt»"
+     ],
+     [
+      "Хеш",
+      "900150983cd24fb0d6963f7d28e17f72"
+     ],
+     [
+      "Сверка с ожидаемым хешем",
+      "совпадает"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "md5",
+   "text": "abc",
+   "expected": "00000000000000000000000000000000"
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (md5): 900150983cd24fb0d6963f7d28e17f72\nСверка с ожидаемым: НЕ совпадает — содержимое другое.",
+   "data": {
+    "algorithm": "md5",
+    "hexdigest": "900150983cd24fb0d6963f7d28e17f72",
+    "match": false
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "md5"
+     ],
+     [
+      "Источник",
+      "переданный текст"
+     ],
+     [
+      "Хеш",
+      "900150983cd24fb0d6963f7d28e17f72"
+     ],
+     [
+      "Сверка с ожидаемым хешем",
+      "НЕ совпадает"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "sha256"
+  },
+  "want": {
+   "ok": false,
+   "error": "Нужен текст или файл, чтобы посчитать хеш"
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "sha256",
+   "text": "abc",
+   "file": {
+    "__file__": "f.txt",
+    "text": "abc"
+   }
+  },
+  "want": {
+   "ok": false,
+   "error": "Укажите что-то одно: текст или файл"
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "blake2b",
+   "text": "Привет"
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (blake2b): 2cf9fe29eacea5eaae8c1a48da722d469b94481ac2863629c81403b32084d03e",
+   "data": {
+    "algorithm": "blake2b",
+    "hexdigest": "2cf9fe29eacea5eaae8c1a48da722d469b94481ac2863629c81403b32084d03e",
+    "match": null
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "blake2b"
+     ],
+     [
+      "Источник",
+      "переданный текст"
+     ],
+     [
+      "Хеш",
+      "2cf9fe29eacea5eaae8c1a48da722d469b94481ac2863629c81403b32084d03e"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "sha512",
+   "text": "Привет"
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (sha512): 0f9f88ee4fa40d2135f98b839f601f227b4710f00c8bc48fde78ff3333bd17e41d80af9fe6fd68515a5f5f91e83e87de3c33f899661066b638db505c9cc0153d",
+   "data": {
+    "algorithm": "sha512",
+    "hexdigest": "0f9f88ee4fa40d2135f98b839f601f227b4710f00c8bc48fde78ff3333bd17e41d80af9fe6fd68515a5f5f91e83e87de3c33f899661066b638db505c9cc0153d",
+    "match": null
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "sha512"
+     ],
+     [
+      "Источник",
+      "переданный текст"
+     ],
+     [
+      "Хеш",
+      "0f9f88ee4fa40d2135f98b839f601f227b4710f00c8bc48fde78ff3333bd17e41d80af9fe6fd68515a5f5f91e83e87de3c33f899661066b638db505c9cc0153d"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.hash",
+  "args": {
+   "algorithm": "sha1",
+   "file": {
+    "__file__": "пусто.bin",
+    "text": ""
+   }
+  },
+  "want": {
+   "ok": true,
+   "text": "Хеш (sha1): da39a3ee5e6b4b0d3255bfef95601890afd80709",
+   "data": {
+    "algorithm": "sha1",
+    "hexdigest": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "match": null
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Поле",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Алгоритм",
+      "sha1"
+     ],
+     [
+      "Источник",
+      "файл «пусто.bin»"
+     ],
+     [
+      "Хеш",
+      "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.password",
+  "args": {},
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "Новый пароль (16 символов): B{B#6.hP2qi+Gq$7\nВ нём есть заглавные и строчные буквы, цифры и знаки.",
+   "data": {
+    "password": "B{B#6.hP2qi+Gq$7",
+    "mode": "password"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.password",
+  "args": {
+   "length": 8
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "Новый пароль (8 символов): @kLU15b_\nВ нём есть заглавные и строчные буквы, цифры и знаки.",
+   "data": {
+    "password": "@kLU15b_",
+    "mode": "password"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.password",
+  "args": {
+   "length": 128
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "Новый пароль (128 символов): bjsI:R#VOIyEkYAofn7k40h-zRmeF^tw*(^ZGT^NWqhN+dJXDAA82eZ%Z_5!voWY!ggtb)$$Yz^pQEDk{aJ$M2a6j%%2%DWV4+Cm[DPbTJ=-Q7a[IVKl[uQTc,4?oOI!\nВ нём есть заглавные и строчные буквы, цифры и знаки.",
+   "data": {
+    "password": "bjsI:R#VOIyEkYAofn7k40h-zRmeF^tw*(^ZGT^NWqhN+dJXDAA82eZ%Z_5!voWY!ggtb)$$Yz^pQEDk{aJ$M2a6j%%2%DWV4+Cm[DPbTJ=-Q7a[IVKl[uQTc,4?oOI!",
+    "mode": "password"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.password",
+  "args": {
+   "mode": "passphrase",
+   "words": 3
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "Парольная фраза из 3 слов: город-собака-страница\nЗапишите её — восстановить нельзя.",
+   "data": {
+    "password": "город-собака-страница",
+    "mode": "passphrase"
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.password",
+  "args": {
+   "length": 7
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": false,
+   "error": "«Длина пароля, символов»: допустимо от 8 до 128"
+  }
+ },
+ {
+  "tool": "text.uuid",
+  "args": {},
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "bd5f4453-62b3-4978-bb2c-480c5316c08b",
+   "data": {
+    "uuids": [
+     "bd5f4453-62b3-4978-bb2c-480c5316c08b"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "UUID"
+    ],
+    "rows": [
+     [
+      "bd5f4453-62b3-4978-bb2c-480c5316c08b"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.uuid",
+  "args": {
+   "count": 100
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "202291e7-b63f-40cf-96fe-3f5b94fb5c3b\n4f01e629-48a1-49aa-b840-bc0955dad8f6\n91631246-8979-4757-ae30-c956f37b37fe\n27a3527b-13f0-4238-9056-bd52266f87c6\nab9bd383-e352-4bee-a514-f9610db8ac1a\nbec4735a-d39a-4e1b-89eb-f3ae30f078c4\nde5e3ce0-7a8a-48cc-9cb2-a62130ef49bc\nd15db940-b990-45bf-a9cb-9747ab664d27\n05b28988-5271-4cd6-a4ac-9677c30ab952\n2298bd92-b063-4bde-91a7-79eee7cef0fa\n2d0f2769-05de-4c9e-b556-f739cfe1e336\n035a173a-9540-4f11-a9c0-541433d36c09\n9089b992-219a-45e2-ada2-704051d86de8\na338ff86-6518-4a6c-be29-c4912d0e2fa0\n3d98ee66-ce40-45a6-9816-e26b5dfe8f9a\nd2325070-4f11-4c7a-a87e-c24f381aa934\n7883ffaa-19bc-4946-9bf6-afbf1f51d47a\n35e81a80-07bc-43b1-a96e-5c80897aef5d\n62034412-c801-46e0-86a8-9cb0b9c0dfef\n420fbc5c-77e9-46fe-8926-1007fb5414c1\n5e37579b-dd9a-48d9-9b63-3726350cf9d0\n5c76bda2-0fea-40d3-9f4d-87f603cea71f\nbaee1ab1-6900-4905-8d72-d65fd7eff56a\nca74a978-84dc-4299-a7ff-03da17cf6f1e\n6bd9b28c-80f6-4b15-8de8-dbb1201659f4\n12751791-2784-4197-a17f-66b79c4cf7c6\n787d7ba3-7f3d-48d1-8218-c3d5b005f88c\ne0373193-689d-4f74-8b1f-53e18490d89a\ne89aec88-0846-4509-b620-634934f6f7ea\n46065935-51a3-4abd-b635-f88e4ecb36e7\n1047a968-d326-4489-b54e-77bb48050c82\na988bd52-3187-405c-a2a0-4f43f56a2e1b\nc98025a3-faf6-44a8-b100-46a84c3d459f\nbe702664-daed-4a5b-b38e-6e90cb500a3b\n1096b073-da8d-42ac-8bf4-977a96ac3470\n786a40bd-a35c-4cfe-bf1f-eba38c61c526\n64786edf-9013-441f-9c02-35c4276935a4\n8d762b5e-35a5-42a4-9492-3076eabbae2b\n78c64f1c-7e03-474c-96e1-4d93b53b03c0\n5ae992b1-4192-4125-b4cf-8f4511a5cd4e\ne1eb0a84-77c4-40a5-bca9-884ac28e8a49\n5e9ec74d-076f-42ff-97aa-3440d169b82a\n40efef56-7423-4981-9c72-65496cf7364f\n3f544332-ffb5-4888-89e5-fbbdfabeac7c\n9eca9563-9037-4bbb-8113-75c6d067e6b8\n6e08845e-4386-4e3c-b671-1424d352be61\n08ea3032-501f-46ad-a53f-36c1f3eab6a7\nf9cc0bfb-927f-401b-8d8a-3bf3c24c1920\n946b00dc-9e25-4ba3-a037-c44dd92b85f5\n4b67e3fe-1f99-4906-88a9-fc561fc860f3\n1c37b337-1bce-4bac-86df-8c07a75afae6\n707298fc-d127-4a46-9eda-8dbc52563cac\n72e91958-55c4-4156-8268-30bb25a87968\n6cee69c8-c796-4e18-97da-7882fe74b782\n8de1b63e-b381-4985-959b-21a317447f83\n9b093786-dc40-4f80-8da5-b09343bf49fc\nbaf682cb-ad4d-410c-b131-fc4d21e8a36c\n974848d2-24ea-42c1-bdf0-2bbc1ea1841e\n8d2a334b-e80a-49eb-b8e9-4406f0bd18c9\n08a3baf0-a836-45bf-871a-2146d002f2de\nff082008-a00d-4adc-a721-efe3a8004093\n36bb8764-e07d-4268-9880-86f55ec43cb9\ndeace6e3-681b-4645-be73-55cf1a8238f0\nd46bb6c6-8053-40b0-8c16-472ee787deab\nd420a7f9-fa10-4e80-bc94-1bb8628d1274\nf8f7ba98-deb4-400f-9bc0-27ee7069ef24\ne73c14b3-29f9-46f8-acc0-5393843f1faf\n5f187135-c45a-4ca5-9bd2-bcc942c282ce\n9d3fd88b-38a8-4ec9-8454-ef0f55bb9973\na5b9eeb5-84f2-42f1-90ad-d1bc35239736\n0f6459fa-8b03-4f4f-ae00-16b2c4cf640b\nef45722a-d38c-49b2-ab92-8b3a8c3b8a99\n106a5626-3011-4910-b310-c71b36f6969b\nb181d76b-38c4-442c-bc07-a5b3bf0e6540\n94b74427-777a-4c60-b939-9f5cee88c0da\n64c2c983-9e1d-49b0-9cf4-cad1a81d354b\n0adf657a-fdc4-479f-a883-69597e622956\n2e6f4925-2737-4390-8c26-d560606eb865\n9bed8c3e-7b68-4ee5-b3f0-85ccb7f43289\n3f788aef-1f2b-4dde-820e-5a7b994a4ab7\n4bf0ab74-23ba-4009-95c6-3d782b5af0f7\nbf15dd4b-468e-40db-8145-5729bd8edd84\n36cef905-9933-473f-95f1-155426a203f2\n3c255b72-d9dc-476f-a212-eda30f8e0ef8\nd43f7997-1dcf-44ae-98e5-56491dd24a18\n83c5d58f-4fea-4426-85f0-f16ee3df2690\nf4e440c6-c06c-4342-b7e9-71385a832a81\n467df438-c8c9-4445-beb5-750529899baa\nafc5c67d-3173-4cb0-b583-592d9db44877\n62fea7c1-3f66-48b7-94e4-f917cbcc8d94\n59b9c72d-c284-43e9-9dd5-0fe3e5d0247c\ndae68607-7774-476b-9084-8aa89b2692e0\n02b7b3cd-174f-497e-8810-e07786c6dd46\nc891a78b-112a-43aa-9a02-5c4e039ae707\ne9a87a9e-bb77-4e82-86ff-19e98f1a81e8\n9d11d996-e062-4fd0-9dc4-5423d6fabd37\nfe8b8398-10e2-4f8f-bd22-2df93e0e76f3\n3cd1f6a8-2359-4fe3-8e8d-6eeb2141972a\n338cb5bb-98c1-4af6-bfa9-8aaa1d16658d\nb3daaf85-b0f9-4ab0-bb1c-778bcc811eb5",
+   "data": {
+    "uuids": [
+     "202291e7-b63f-40cf-96fe-3f5b94fb5c3b",
+     "4f01e629-48a1-49aa-b840-bc0955dad8f6",
+     "91631246-8979-4757-ae30-c956f37b37fe",
+     "27a3527b-13f0-4238-9056-bd52266f87c6",
+     "ab9bd383-e352-4bee-a514-f9610db8ac1a",
+     "bec4735a-d39a-4e1b-89eb-f3ae30f078c4",
+     "de5e3ce0-7a8a-48cc-9cb2-a62130ef49bc",
+     "d15db940-b990-45bf-a9cb-9747ab664d27",
+     "05b28988-5271-4cd6-a4ac-9677c30ab952",
+     "2298bd92-b063-4bde-91a7-79eee7cef0fa",
+     "2d0f2769-05de-4c9e-b556-f739cfe1e336",
+     "035a173a-9540-4f11-a9c0-541433d36c09",
+     "9089b992-219a-45e2-ada2-704051d86de8",
+     "a338ff86-6518-4a6c-be29-c4912d0e2fa0",
+     "3d98ee66-ce40-45a6-9816-e26b5dfe8f9a",
+     "d2325070-4f11-4c7a-a87e-c24f381aa934",
+     "7883ffaa-19bc-4946-9bf6-afbf1f51d47a",
+     "35e81a80-07bc-43b1-a96e-5c80897aef5d",
+     "62034412-c801-46e0-86a8-9cb0b9c0dfef",
+     "420fbc5c-77e9-46fe-8926-1007fb5414c1",
+     "5e37579b-dd9a-48d9-9b63-3726350cf9d0",
+     "5c76bda2-0fea-40d3-9f4d-87f603cea71f",
+     "baee1ab1-6900-4905-8d72-d65fd7eff56a",
+     "ca74a978-84dc-4299-a7ff-03da17cf6f1e",
+     "6bd9b28c-80f6-4b15-8de8-dbb1201659f4",
+     "12751791-2784-4197-a17f-66b79c4cf7c6",
+     "787d7ba3-7f3d-48d1-8218-c3d5b005f88c",
+     "e0373193-689d-4f74-8b1f-53e18490d89a",
+     "e89aec88-0846-4509-b620-634934f6f7ea",
+     "46065935-51a3-4abd-b635-f88e4ecb36e7",
+     "1047a968-d326-4489-b54e-77bb48050c82",
+     "a988bd52-3187-405c-a2a0-4f43f56a2e1b",
+     "c98025a3-faf6-44a8-b100-46a84c3d459f",
+     "be702664-daed-4a5b-b38e-6e90cb500a3b",
+     "1096b073-da8d-42ac-8bf4-977a96ac3470",
+     "786a40bd-a35c-4cfe-bf1f-eba38c61c526",
+     "64786edf-9013-441f-9c02-35c4276935a4",
+     "8d762b5e-35a5-42a4-9492-3076eabbae2b",
+     "78c64f1c-7e03-474c-96e1-4d93b53b03c0",
+     "5ae992b1-4192-4125-b4cf-8f4511a5cd4e",
+     "e1eb0a84-77c4-40a5-bca9-884ac28e8a49",
+     "5e9ec74d-076f-42ff-97aa-3440d169b82a",
+     "40efef56-7423-4981-9c72-65496cf7364f",
+     "3f544332-ffb5-4888-89e5-fbbdfabeac7c",
+     "9eca9563-9037-4bbb-8113-75c6d067e6b8",
+     "6e08845e-4386-4e3c-b671-1424d352be61",
+     "08ea3032-501f-46ad-a53f-36c1f3eab6a7",
+     "f9cc0bfb-927f-401b-8d8a-3bf3c24c1920",
+     "946b00dc-9e25-4ba3-a037-c44dd92b85f5",
+     "4b67e3fe-1f99-4906-88a9-fc561fc860f3",
+     "1c37b337-1bce-4bac-86df-8c07a75afae6",
+     "707298fc-d127-4a46-9eda-8dbc52563cac",
+     "72e91958-55c4-4156-8268-30bb25a87968",
+     "6cee69c8-c796-4e18-97da-7882fe74b782",
+     "8de1b63e-b381-4985-959b-21a317447f83",
+     "9b093786-dc40-4f80-8da5-b09343bf49fc",
+     "baf682cb-ad4d-410c-b131-fc4d21e8a36c",
+     "974848d2-24ea-42c1-bdf0-2bbc1ea1841e",
+     "8d2a334b-e80a-49eb-b8e9-4406f0bd18c9",
+     "08a3baf0-a836-45bf-871a-2146d002f2de",
+     "ff082008-a00d-4adc-a721-efe3a8004093",
+     "36bb8764-e07d-4268-9880-86f55ec43cb9",
+     "deace6e3-681b-4645-be73-55cf1a8238f0",
+     "d46bb6c6-8053-40b0-8c16-472ee787deab",
+     "d420a7f9-fa10-4e80-bc94-1bb8628d1274",
+     "f8f7ba98-deb4-400f-9bc0-27ee7069ef24",
+     "e73c14b3-29f9-46f8-acc0-5393843f1faf",
+     "5f187135-c45a-4ca5-9bd2-bcc942c282ce",
+     "9d3fd88b-38a8-4ec9-8454-ef0f55bb9973",
+     "a5b9eeb5-84f2-42f1-90ad-d1bc35239736",
+     "0f6459fa-8b03-4f4f-ae00-16b2c4cf640b",
+     "ef45722a-d38c-49b2-ab92-8b3a8c3b8a99",
+     "106a5626-3011-4910-b310-c71b36f6969b",
+     "b181d76b-38c4-442c-bc07-a5b3bf0e6540",
+     "94b74427-777a-4c60-b939-9f5cee88c0da",
+     "64c2c983-9e1d-49b0-9cf4-cad1a81d354b",
+     "0adf657a-fdc4-479f-a883-69597e622956",
+     "2e6f4925-2737-4390-8c26-d560606eb865",
+     "9bed8c3e-7b68-4ee5-b3f0-85ccb7f43289",
+     "3f788aef-1f2b-4dde-820e-5a7b994a4ab7",
+     "4bf0ab74-23ba-4009-95c6-3d782b5af0f7",
+     "bf15dd4b-468e-40db-8145-5729bd8edd84",
+     "36cef905-9933-473f-95f1-155426a203f2",
+     "3c255b72-d9dc-476f-a212-eda30f8e0ef8",
+     "d43f7997-1dcf-44ae-98e5-56491dd24a18",
+     "83c5d58f-4fea-4426-85f0-f16ee3df2690",
+     "f4e440c6-c06c-4342-b7e9-71385a832a81",
+     "467df438-c8c9-4445-beb5-750529899baa",
+     "afc5c67d-3173-4cb0-b583-592d9db44877",
+     "62fea7c1-3f66-48b7-94e4-f917cbcc8d94",
+     "59b9c72d-c284-43e9-9dd5-0fe3e5d0247c",
+     "dae68607-7774-476b-9084-8aa89b2692e0",
+     "02b7b3cd-174f-497e-8810-e07786c6dd46",
+     "c891a78b-112a-43aa-9a02-5c4e039ae707",
+     "e9a87a9e-bb77-4e82-86ff-19e98f1a81e8",
+     "9d11d996-e062-4fd0-9dc4-5423d6fabd37",
+     "fe8b8398-10e2-4f8f-bd22-2df93e0e76f3",
+     "3cd1f6a8-2359-4fe3-8e8d-6eeb2141972a",
+     "338cb5bb-98c1-4af6-bfa9-8aaa1d16658d",
+     "b3daaf85-b0f9-4ab0-bb1c-778bcc811eb5"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "UUID"
+    ],
+    "rows": [
+     [
+      "202291e7-b63f-40cf-96fe-3f5b94fb5c3b"
+     ],
+     [
+      "4f01e629-48a1-49aa-b840-bc0955dad8f6"
+     ],
+     [
+      "91631246-8979-4757-ae30-c956f37b37fe"
+     ],
+     [
+      "27a3527b-13f0-4238-9056-bd52266f87c6"
+     ],
+     [
+      "ab9bd383-e352-4bee-a514-f9610db8ac1a"
+     ],
+     [
+      "bec4735a-d39a-4e1b-89eb-f3ae30f078c4"
+     ],
+     [
+      "de5e3ce0-7a8a-48cc-9cb2-a62130ef49bc"
+     ],
+     [
+      "d15db940-b990-45bf-a9cb-9747ab664d27"
+     ],
+     [
+      "05b28988-5271-4cd6-a4ac-9677c30ab952"
+     ],
+     [
+      "2298bd92-b063-4bde-91a7-79eee7cef0fa"
+     ],
+     [
+      "2d0f2769-05de-4c9e-b556-f739cfe1e336"
+     ],
+     [
+      "035a173a-9540-4f11-a9c0-541433d36c09"
+     ],
+     [
+      "9089b992-219a-45e2-ada2-704051d86de8"
+     ],
+     [
+      "a338ff86-6518-4a6c-be29-c4912d0e2fa0"
+     ],
+     [
+      "3d98ee66-ce40-45a6-9816-e26b5dfe8f9a"
+     ],
+     [
+      "d2325070-4f11-4c7a-a87e-c24f381aa934"
+     ],
+     [
+      "7883ffaa-19bc-4946-9bf6-afbf1f51d47a"
+     ],
+     [
+      "35e81a80-07bc-43b1-a96e-5c80897aef5d"
+     ],
+     [
+      "62034412-c801-46e0-86a8-9cb0b9c0dfef"
+     ],
+     [
+      "420fbc5c-77e9-46fe-8926-1007fb5414c1"
+     ],
+     [
+      "5e37579b-dd9a-48d9-9b63-3726350cf9d0"
+     ],
+     [
+      "5c76bda2-0fea-40d3-9f4d-87f603cea71f"
+     ],
+     [
+      "baee1ab1-6900-4905-8d72-d65fd7eff56a"
+     ],
+     [
+      "ca74a978-84dc-4299-a7ff-03da17cf6f1e"
+     ],
+     [
+      "6bd9b28c-80f6-4b15-8de8-dbb1201659f4"
+     ],
+     [
+      "12751791-2784-4197-a17f-66b79c4cf7c6"
+     ],
+     [
+      "787d7ba3-7f3d-48d1-8218-c3d5b005f88c"
+     ],
+     [
+      "e0373193-689d-4f74-8b1f-53e18490d89a"
+     ],
+     [
+      "e89aec88-0846-4509-b620-634934f6f7ea"
+     ],
+     [
+      "46065935-51a3-4abd-b635-f88e4ecb36e7"
+     ],
+     [
+      "1047a968-d326-4489-b54e-77bb48050c82"
+     ],
+     [
+      "a988bd52-3187-405c-a2a0-4f43f56a2e1b"
+     ],
+     [
+      "c98025a3-faf6-44a8-b100-46a84c3d459f"
+     ],
+     [
+      "be702664-daed-4a5b-b38e-6e90cb500a3b"
+     ],
+     [
+      "1096b073-da8d-42ac-8bf4-977a96ac3470"
+     ],
+     [
+      "786a40bd-a35c-4cfe-bf1f-eba38c61c526"
+     ],
+     [
+      "64786edf-9013-441f-9c02-35c4276935a4"
+     ],
+     [
+      "8d762b5e-35a5-42a4-9492-3076eabbae2b"
+     ],
+     [
+      "78c64f1c-7e03-474c-96e1-4d93b53b03c0"
+     ],
+     [
+      "5ae992b1-4192-4125-b4cf-8f4511a5cd4e"
+     ],
+     [
+      "e1eb0a84-77c4-40a5-bca9-884ac28e8a49"
+     ],
+     [
+      "5e9ec74d-076f-42ff-97aa-3440d169b82a"
+     ],
+     [
+      "40efef56-7423-4981-9c72-65496cf7364f"
+     ],
+     [
+      "3f544332-ffb5-4888-89e5-fbbdfabeac7c"
+     ],
+     [
+      "9eca9563-9037-4bbb-8113-75c6d067e6b8"
+     ],
+     [
+      "6e08845e-4386-4e3c-b671-1424d352be61"
+     ],
+     [
+      "08ea3032-501f-46ad-a53f-36c1f3eab6a7"
+     ],
+     [
+      "f9cc0bfb-927f-401b-8d8a-3bf3c24c1920"
+     ],
+     [
+      "946b00dc-9e25-4ba3-a037-c44dd92b85f5"
+     ],
+     [
+      "4b67e3fe-1f99-4906-88a9-fc561fc860f3"
+     ],
+     [
+      "1c37b337-1bce-4bac-86df-8c07a75afae6"
+     ],
+     [
+      "707298fc-d127-4a46-9eda-8dbc52563cac"
+     ],
+     [
+      "72e91958-55c4-4156-8268-30bb25a87968"
+     ],
+     [
+      "6cee69c8-c796-4e18-97da-7882fe74b782"
+     ],
+     [
+      "8de1b63e-b381-4985-959b-21a317447f83"
+     ],
+     [
+      "9b093786-dc40-4f80-8da5-b09343bf49fc"
+     ],
+     [
+      "baf682cb-ad4d-410c-b131-fc4d21e8a36c"
+     ],
+     [
+      "974848d2-24ea-42c1-bdf0-2bbc1ea1841e"
+     ],
+     [
+      "8d2a334b-e80a-49eb-b8e9-4406f0bd18c9"
+     ],
+     [
+      "08a3baf0-a836-45bf-871a-2146d002f2de"
+     ],
+     [
+      "ff082008-a00d-4adc-a721-efe3a8004093"
+     ],
+     [
+      "36bb8764-e07d-4268-9880-86f55ec43cb9"
+     ],
+     [
+      "deace6e3-681b-4645-be73-55cf1a8238f0"
+     ],
+     [
+      "d46bb6c6-8053-40b0-8c16-472ee787deab"
+     ],
+     [
+      "d420a7f9-fa10-4e80-bc94-1bb8628d1274"
+     ],
+     [
+      "f8f7ba98-deb4-400f-9bc0-27ee7069ef24"
+     ],
+     [
+      "e73c14b3-29f9-46f8-acc0-5393843f1faf"
+     ],
+     [
+      "5f187135-c45a-4ca5-9bd2-bcc942c282ce"
+     ],
+     [
+      "9d3fd88b-38a8-4ec9-8454-ef0f55bb9973"
+     ],
+     [
+      "a5b9eeb5-84f2-42f1-90ad-d1bc35239736"
+     ],
+     [
+      "0f6459fa-8b03-4f4f-ae00-16b2c4cf640b"
+     ],
+     [
+      "ef45722a-d38c-49b2-ab92-8b3a8c3b8a99"
+     ],
+     [
+      "106a5626-3011-4910-b310-c71b36f6969b"
+     ],
+     [
+      "b181d76b-38c4-442c-bc07-a5b3bf0e6540"
+     ],
+     [
+      "94b74427-777a-4c60-b939-9f5cee88c0da"
+     ],
+     [
+      "64c2c983-9e1d-49b0-9cf4-cad1a81d354b"
+     ],
+     [
+      "0adf657a-fdc4-479f-a883-69597e622956"
+     ],
+     [
+      "2e6f4925-2737-4390-8c26-d560606eb865"
+     ],
+     [
+      "9bed8c3e-7b68-4ee5-b3f0-85ccb7f43289"
+     ],
+     [
+      "3f788aef-1f2b-4dde-820e-5a7b994a4ab7"
+     ],
+     [
+      "4bf0ab74-23ba-4009-95c6-3d782b5af0f7"
+     ],
+     [
+      "bf15dd4b-468e-40db-8145-5729bd8edd84"
+     ],
+     [
+      "36cef905-9933-473f-95f1-155426a203f2"
+     ],
+     [
+      "3c255b72-d9dc-476f-a212-eda30f8e0ef8"
+     ],
+     [
+      "d43f7997-1dcf-44ae-98e5-56491dd24a18"
+     ],
+     [
+      "83c5d58f-4fea-4426-85f0-f16ee3df2690"
+     ],
+     [
+      "f4e440c6-c06c-4342-b7e9-71385a832a81"
+     ],
+     [
+      "467df438-c8c9-4445-beb5-750529899baa"
+     ],
+     [
+      "afc5c67d-3173-4cb0-b583-592d9db44877"
+     ],
+     [
+      "62fea7c1-3f66-48b7-94e4-f917cbcc8d94"
+     ],
+     [
+      "59b9c72d-c284-43e9-9dd5-0fe3e5d0247c"
+     ],
+     [
+      "dae68607-7774-476b-9084-8aa89b2692e0"
+     ],
+     [
+      "02b7b3cd-174f-497e-8810-e07786c6dd46"
+     ],
+     [
+      "c891a78b-112a-43aa-9a02-5c4e039ae707"
+     ],
+     [
+      "e9a87a9e-bb77-4e82-86ff-19e98f1a81e8"
+     ],
+     [
+      "9d11d996-e062-4fd0-9dc4-5423d6fabd37"
+     ],
+     [
+      "fe8b8398-10e2-4f8f-bd22-2df93e0e76f3"
+     ],
+     [
+      "3cd1f6a8-2359-4fe3-8e8d-6eeb2141972a"
+     ],
+     [
+      "338cb5bb-98c1-4af6-bfa9-8aaa1d16658d"
+     ],
+     [
+      "b3daaf85-b0f9-4ab0-bb1c-778bcc811eb5"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.uuid",
+  "args": {
+   "count": 0
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": false,
+   "error": "«Сколько штук»: допустимо от 1 до 100"
+  }
+ },
+ {
+  "tool": "text.uuid",
+  "args": {
+   "count": 101
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": false,
+   "error": "«Сколько штук»: допустимо от 1 до 100"
+  }
+ },
+ {
+  "tool": "text.uuid",
+  "args": {
+   "count": 2
+  },
+  "check": [
+   "ok"
+  ],
+  "want": {
+   "ok": true,
+   "text": "cf45a3af-b897-43f4-9eec-888b61c26693\na5ff3fee-f01f-4a01-883d-c8120db8a040",
+   "data": {
+    "uuids": [
+     "cf45a3af-b897-43f4-9eec-888b61c26693",
+     "a5ff3fee-f01f-4a01-883d-c8120db8a040"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "UUID"
+    ],
+    "rows": [
+     [
+      "cf45a3af-b897-43f4-9eec-888b61c26693"
+     ],
+     [
+      "a5ff3fee-f01f-4a01-883d-c8120db8a040"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.markdown_toc",
+  "args": {
+   "text": "# Заголовок\n\nтекст\n\n## Подзаголовок\n```python\n# не заголовок\n```\n### Третий\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Оглавление:\n- [Заголовок](#заголовок)\n  - [Подзаголовок](#подзаголовок)\n    - [Третий](#третий)",
+   "data": {
+    "toc": [
+     {
+      "level": 1,
+      "title": "Заголовок",
+      "anchor": "заголовок",
+      "line": 1
+     },
+     {
+      "level": 2,
+      "title": "Подзаголовок",
+      "anchor": "подзаголовок",
+      "line": 5
+     },
+     {
+      "level": 3,
+      "title": "Третий",
+      "anchor": "третий",
+      "line": 9
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Уровень",
+     "Заголовок",
+     "Строка"
+    ],
+    "rows": [
+     [
+      1,
+      "Заголовок",
+      1
+     ],
+     [
+      2,
+      "Подзаголовок",
+      5
+     ],
+     [
+      3,
+      "Третий",
+      9
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.markdown_toc",
+  "args": {
+   "text": "просто текст без заголовков"
+  },
+  "want": {
+   "ok": true,
+   "text": "Заголовков вида «# Заголовок» не найдено.",
+   "data": {
+    "toc": []
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.markdown_toc",
+  "args": {
+   "text": "# A\n# A\n# A!\n### *жирный* `код` [ссылка](http://x.y) ##"
+  },
+  "want": {
+   "ok": true,
+   "text": "Оглавление:\n- [A](#a)\n- [A](#a-2)\n- [A!](#a-3)\n    - [*жирный* `код` [ссылка](http://x.y)](#жирный-код-ссылкаhttpxy)",
+   "data": {
+    "toc": [
+     {
+      "level": 1,
+      "title": "A",
+      "anchor": "a",
+      "line": 1
+     },
+     {
+      "level": 1,
+      "title": "A",
+      "anchor": "a-2",
+      "line": 2
+     },
+     {
+      "level": 1,
+      "title": "A!",
+      "anchor": "a-3",
+      "line": 3
+     },
+     {
+      "level": 3,
+      "title": "*жирный* `код` [ссылка](http://x.y)",
+      "anchor": "жирный-код-ссылкаhttpxy",
+      "line": 4
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Уровень",
+     "Заголовок",
+     "Строка"
+    ],
+    "rows": [
+     [
+      1,
+      "A",
+      1
+     ],
+     [
+      1,
+      "A",
+      2
+     ],
+     [
+      1,
+      "A!",
+      3
+     ],
+     [
+      3,
+      "*жирный* `код` [ссылка](http://x.y)",
+      4
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.markdown_toc",
+  "args": {
+   "text": "Заголовок\n===\nВторой\n---\n"
+  },
+  "want": {
+   "ok": true,
+   "text": "Заголовков вида «# Заголовок» не найдено.",
+   "data": {
+    "toc": []
+   },
+   "files": []
+  }
+ },
+ {
+  "tool": "text.markdown_toc",
+  "args": {
+   "text": "~~~\n# нет\n~~~\n####### семь\n#без пробела\n ## с отступом #"
+  },
+  "want": {
+   "ok": true,
+   "text": "Оглавление:\n- [нет](#нет)",
+   "data": {
+    "toc": [
+     {
+      "level": 1,
+      "title": "нет",
+      "anchor": "нет",
+      "line": 2
+     }
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Уровень",
+     "Заголовок",
+     "Строка"
+    ],
+    "rows": [
+     [
+      1,
+      "нет",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "Пишите: ivan@example.com или boss@site.org; сайт https://example.com/page?x=1; телефон +7 900 123-45-67; узел 192.168.0.1 и битый 999.1.1.1; даты 2026-11-30 и 30.11.2026",
+   "what": "all"
+  },
+  "want": {
+   "ok": true,
+   "text": "Почты (2): ivan@example.com, boss@site.org\nСсылки (1): https://example.com/page?x=1\nТелефоны (1): +7 900 123-45-67\nIP-адреса (1): 192.168.0.1\nДаты (2): 2026-11-30, 30.11.2026",
+   "data": {
+    "email": [
+     "ivan@example.com",
+     "boss@site.org"
+    ],
+    "url": [
+     "https://example.com/page?x=1"
+    ],
+    "phone": [
+     "+7 900 123-45-67"
+    ],
+    "ip": [
+     "192.168.0.1"
+    ],
+    "date": [
+     "2026-11-30",
+     "30.11.2026"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Почты",
+      "ivan@example.com"
+     ],
+     [
+      "Почты",
+      "boss@site.org"
+     ],
+     [
+      "Ссылки",
+      "https://example.com/page?x=1"
+     ],
+     [
+      "Телефоны",
+      "+7 900 123-45-67"
+     ],
+     [
+      "IP-адреса",
+      "192.168.0.1"
+     ],
+     [
+      "Даты",
+      "2026-11-30"
+     ],
+     [
+      "Даты",
+      "30.11.2026"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "mail: a@b.co, tel +7 900 123-45-67",
+   "what": "email"
+  },
+  "want": {
+   "ok": true,
+   "text": "Почты (1): a@b.co",
+   "data": {
+    "email": [
+     "a@b.co"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Почты",
+      "a@b.co"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "просто слова",
+   "what": "ip"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ничего не найдено.",
+   "data": {
+    "ip": []
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": []
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "(см. http://a.b/c), https://пример.рф/путь. http://a.b/c",
+   "what": "url"
+  },
+  "want": {
+   "ok": true,
+   "text": "Ссылки (2): http://a.b/c, https://пример.рф/путь.",
+   "data": {
+    "url": [
+     "http://a.b/c",
+     "https://пример.рф/путь."
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Ссылки",
+      "http://a.b/c"
+     ],
+     [
+      "Ссылки",
+      "https://пример.рф/путь."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "31.02.2026 2026-13-01 1/2/2026 29.02.2024",
+   "what": "date"
+  },
+  "want": {
+   "ok": true,
+   "text": "Даты (3): 31.02.2026, 1/2/2026, 29.02.2024",
+   "data": {
+    "date": [
+     "31.02.2026",
+     "1/2/2026",
+     "29.02.2024"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Даты",
+      "31.02.2026"
+     ],
+     [
+      "Даты",
+      "1/2/2026"
+     ],
+     [
+      "Даты",
+      "29.02.2024"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.extract",
+  "args": {
+   "text": "8 (044) 123-45-67, 12345, +380501234567",
+   "what": "phone"
+  },
+  "want": {
+   "ok": true,
+   "text": "Телефоны (2): 8 (044) 123-45-67, +380501234567",
+   "data": {
+    "phone": [
+     "8 (044) 123-45-67",
+     "+380501234567"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Тип",
+     "Значение"
+    ],
+    "rows": [
+     [
+      "Телефоны",
+      "8 (044) 123-45-67"
+     ],
+     [
+      "Телефоны",
+      "+380501234567"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "x\ny\nz",
+   "list_b": "y\nz\nw",
+   "mode": "intersect"
+  },
+  "want": {
+   "ok": true,
+   "text": "Есть в обоих списках: 2\ny\nz",
+   "data": {
+    "mode": "intersect",
+    "count": 2,
+    "items": [
+     "y",
+     "z"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": [
+     [
+      "y"
+     ],
+     [
+      "z"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "x\ny\nz",
+   "list_b": "y\nz\nw",
+   "mode": "only_a"
+  },
+  "want": {
+   "ok": true,
+   "text": "Только в первом списке: 1\nx",
+   "data": {
+    "mode": "only_a",
+    "count": 1,
+    "items": [
+     "x"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": [
+     [
+      "x"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "x\ny\nz",
+   "list_b": "y\nz\nw",
+   "mode": "only_b"
+  },
+  "want": {
+   "ok": true,
+   "text": "Только во втором списке: 1\nw",
+   "data": {
+    "mode": "only_b",
+    "count": 1,
+    "items": [
+     "w"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": [
+     [
+      "w"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "x\ny\nz",
+   "list_b": "y\nz\nw",
+   "mode": "union"
+  },
+  "want": {
+   "ok": true,
+   "text": "Все уникальные значения: 4\nx\ny\nz\nw",
+   "data": {
+    "mode": "union",
+    "count": 4,
+    "items": [
+     "x",
+     "y",
+     "z",
+     "w"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": [
+     [
+      "x"
+     ],
+     [
+      "y"
+     ],
+     [
+      "z"
+     ],
+     [
+      "w"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "a\n a \n\nA\na",
+   "list_b": "A\nb",
+   "mode": "union"
+  },
+  "want": {
+   "ok": true,
+   "text": "Все уникальные значения: 3\na\nA\nb",
+   "data": {
+    "mode": "union",
+    "count": 3,
+    "items": [
+     "a",
+     "A",
+     "b"
+    ]
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": [
+     [
+      "a"
+     ],
+     [
+      "A"
+     ],
+     [
+      "b"
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "tool": "text.compare_lists",
+  "args": {
+   "list_a": "а\nб",
+   "list_b": "в",
+   "mode": "intersect"
+  },
+  "want": {
+   "ok": true,
+   "text": "Есть в обоих списках: 0\n— пусто —",
+   "data": {
+    "mode": "intersect",
+    "count": 0,
+    "items": []
+   },
+   "files": [],
+   "table": {
+    "columns": [
+     "Значение"
+    ],
+    "rows": []
+   }
+  }
+ }
+]

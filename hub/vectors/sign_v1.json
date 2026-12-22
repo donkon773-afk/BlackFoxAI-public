@@ -1,0 +1,208 @@
+{
+ "_": "Сгенерировано tools/rust_vectors.py из функций Python-хаба. Руками не править.",
+ "window_s": 600,
+ "now": 1797000000.0,
+ "secret": "test-cluster-secret",
+ "method": "POST",
+ "path": "/control",
+ "body_b64": "eyJhY3Rpb24iOiAic2hlbGwifQ==",
+ "canonical": [
+  {
+   "method": "POST",
+   "path": "/control",
+   "body_b64": "eyJhY3Rpb24iOiAibmV0X3NwZWVkIn0=",
+   "ts": "1797000000",
+   "nonce": "AAAAAAAAAAAAAAAA",
+   "canonical": "POST\n/control\n1797000000\nAAAAAAAAAAAAAAAA\nc938d6277f75b2bfac79a57a8c659c75e1ae6591d17df6aea3520fa1c14e0cbb"
+  },
+  {
+   "method": "get",
+   "path": "/telemetry",
+   "body_b64": "",
+   "ts": "1797000001",
+   "nonce": "n-_0",
+   "canonical": "GET\n/telemetry\n1797000001\nn-_0\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "method": "Post",
+   "path": "/models/файл",
+   "body_b64": "0YLQtdC70L4g0YHRgtGA0L7QutC+0Lk=",
+   "ts": "0",
+   "nonce": "nonce",
+   "canonical": "POST\n/models/файл\n0\nnonce\n472a17e57a305eeb4b657034d5800d8bd0a6052be8a13d1f20f708cf40366be0"
+  },
+  {
+   "method": "DELETE",
+   "path": "/x",
+   "body_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+   "ts": "1797000002",
+   "nonce": "zzzzzzzzzzzzzzzz",
+   "canonical": "DELETE\n/x\n1797000002\nzzzzzzzzzzzzzzzz\n40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+  }
+ ],
+ "sign_headers": [
+  {
+   "secret": "test-cluster-secret",
+   "method": "POST",
+   "path": "/control",
+   "body_b64": "eyJhY3Rpb24iOiAibmV0X3NwZWVkIn0=",
+   "now": 1797000000.0,
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "lXcIa3z3Kej6YVo7",
+    "X-BF-Sig": "e02c8305930367baab76df79c852f9114284f894e2f4dcf78016a39ec89297ca"
+   }
+  },
+  {
+   "secret": "секрет кластера ✓",
+   "method": "GET",
+   "path": "/telemetry",
+   "body_b64": "",
+   "now": 1797000000.0,
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "8WfjmNJLzff8zLtp",
+    "X-BF-Sig": "d5033750574805cd824d6b95dfec812ce778d99098a751ed800e4b251470a590"
+   }
+  },
+  {
+   "secret": "s",
+   "method": "post",
+   "path": "/download",
+   "body_b64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/wABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5ent8fX5/gIGCg4SFhoeIiYqLjI2Oj5CRkpOUlZaXmJmam5ydnp+goaKjpKWmp6ipqqusra6vsLGys7S1tre4ubq7vL2+v8DBwsPExcbHyMnKy8zNzs/Q0dLT1NXW19jZ2tvc3d7f4OHi4+Tl5ufo6err7O3u7/Dx8vP09fb3+Pn6+/z9/v8AAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/",
+   "now": 1797000000.0,
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "-2XKtkQ63g5PANeI",
+    "X-BF-Sig": "207defc16d49fa1d78f8c8ea0bfd83c0bf1264b1a166b01b18a6700c8051274b"
+   }
+  }
+ ],
+ "verify": [
+  {
+   "name": "верная подпись",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "56tt_54ODaNkPyIN",
+    "X-BF-Sig": "9bc4898a3ede4b4ba52346dd9417b4c05fa1548d22162e5e1f72959d845bde8f"
+   },
+   "ok": true,
+   "reason": ""
+  },
+  {
+   "name": "повтор того же запроса",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "56tt_54ODaNkPyIN",
+    "X-BF-Sig": "9bc4898a3ede4b4ba52346dd9417b4c05fa1548d22162e5e1f72959d845bde8f"
+   },
+   "ok": false,
+   "reason": "повтор запроса (nonce уже использован)"
+  },
+  {
+   "name": "нет заголовков",
+   "headers": {},
+   "ok": false,
+   "reason": "нет подписи"
+  },
+  {
+   "name": "нет nonce",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Sig": "9bc4898a3ede4b4ba52346dd9417b4c05fa1548d22162e5e1f72959d845bde8f"
+   },
+   "ok": false,
+   "reason": "нет подписи"
+  },
+  {
+   "name": "метка не число",
+   "headers": {
+    "X-BF-Ts": "вчера",
+    "X-BF-Nonce": "GxLc1tIoYGIYVrlp",
+    "X-BF-Sig": "f5ab21adb49b3bce117807e4b492d8420b0226287cf92cc80435d01ad7b9c3a5"
+   },
+   "ok": false,
+   "reason": "некорректная метка времени"
+  },
+  {
+   "name": "метка на краю окна в прошлом",
+   "headers": {
+    "X-BF-Ts": "1796999400",
+    "X-BF-Nonce": "teMfadBsz3ljddSn",
+    "X-BF-Sig": "cdd3e122620011b1c4e2648c4ae663bd718dd68b8cc7080cf408adf7d813611f"
+   },
+   "ok": true,
+   "reason": ""
+  },
+  {
+   "name": "метка за окном в прошлом",
+   "headers": {
+    "X-BF-Ts": "1796999399",
+    "X-BF-Nonce": "TTaH8ZkjYRhd4P5G",
+    "X-BF-Sig": "0e1dee2f51924483b580f756be4169f6a540e60c44ca53a1da1ac77076d4d86e"
+   },
+   "ok": false,
+   "reason": "метка времени устарела на 601 с (проверьте часы)"
+  },
+  {
+   "name": "метка за окном в будущем",
+   "headers": {
+    "X-BF-Ts": "1797004000",
+    "X-BF-Nonce": "UU8Tmk_EDz5loCiK",
+    "X-BF-Sig": "2a25f7b5c661a1328c54ff8d0c4d4c447bd8cf37c94e675c534ec48807ccea49"
+   },
+   "ok": false,
+   "reason": "метка времени устарела на 4000 с (проверьте часы)"
+  },
+  {
+   "name": "чужая подпись",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "BsNK3BYMZir_13xa",
+    "X-BF-Sig": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает"
+  },
+  {
+   "name": "подпись другим секретом",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "nwiRLnQSkPg8wjFj",
+    "X-BF-Sig": "898a53a01f62f0f0fcec9dbf423d452d2e6a5de2bdc0a3fbf20bad71a6ce2e6e"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает"
+  },
+  {
+   "name": "подпись другого пути",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "LOxou7MBJg1WOBVN",
+    "X-BF-Sig": "fe3e9f4f38a82b65b20019720ab3db968b2c8de26dfe620bfcabaf2f1a1bef02"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает"
+  },
+  {
+   "name": "подпись другого тела",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "feJ8f8KD57G2UpBS",
+    "X-BF-Sig": "c3507e3608f5151245a57f457914c3f2f38315f9cb20081417e987c91d73b18d"
+   },
+   "ok": false,
+   "reason": "подпись не совпадает"
+  },
+  {
+   "name": "метод в другом регистре",
+   "headers": {
+    "X-BF-Ts": "1797000000",
+    "X-BF-Nonce": "lZhpXEegSIBkbPLR",
+    "X-BF-Sig": "15cb32552429a6fbe92c24a58b21011d4c4ccad74ab2a687833207ee7d4bfd0e"
+   },
+   "ok": true,
+   "reason": ""
+  }
+ ]
+}

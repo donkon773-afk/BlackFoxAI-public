@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<title>BlackFox — чат</title>
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css?v=20261116">
+<link rel="stylesheet" href="/app/client.css?v=14">
+<link rel="stylesheet" href="/app/work.css?v=2">
+<link rel="stylesheet" href="/parallel_work.css?v=1">
+<link rel="stylesheet" href="/agent_art.css?v=1">
+<link rel="stylesheet" href="/toolbox.css?v=1">
+<link rel="stylesheet" href="/devices.css?v=1">
+<script src="/devices.js?v=1"></script>
+<link rel="stylesheet" href="/app/room.css?v=1">
+<script src="/i18n.js?v=20261207" defer></script>
+</head>
+<body class="cl-body">
+<div class="cl" id="clRoot">
+  <aside class="cl-side" id="clSide" aria-label="Чаты">
+    <div class="cl-brand"><span class="cl-logo">◆</span><b>BlackFox</b><span class="cl-sub">чат</span></div>
+    <button class="cl-new" id="clNew" type="button">＋ Новый чат</button>
+    <button class="cl-new" id="clRoomNew" type="button">＋ Групповой чат</button>
+    <input class="cl-find" id="clFind" type="search" placeholder="Поиск по чатам" aria-label="Поиск по чатам">
+    <div class="cl-selbar" id="clSelBar"></div>
+    <nav class="cl-chats" id="clChats"></nav>
+    <div class="cl-me" id="clMe"></div>
+  </aside>
+
+  <main class="cl-main">
+    <header class="cl-top">
+      <button class="cl-ico cl-burger" id="clBurger" type="button" aria-label="Список чатов">☰</button>
+      <div class="cl-pick">
+        <button class="cl-model" id="clModel" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="clModelName">Модель</span> ▾</button>
+        <div class="cl-menu" id="clModelMenu" role="listbox" hidden></div>
+      </div>
+      <select class="cl-effort" id="clEffort" aria-label="Усилие" hidden></select>
+      <select class="cl-mode" id="clMode" aria-label="Режим" hidden></select>
+      <span class="cl-status" id="clStatus" aria-live="polite"></span>
+      <button type="button" class="cl-tokens" id="clTokens" title="Токены этого чата и заполнение окна контекста — подробнее во вкладке «Контекст»" hidden></button>
+      <span class="cl-grow"></span>
+      <button class="cl-ico" id="clMem" type="button" title="Память: что хаб помнит о вас, сбор из переписок, экспорт для других моделей" aria-label="Память">🧠</button>
+      <button class="cl-ico" id="clAgents" type="button" title="Агенты: кодер, ревьюер, Defender и другие — работают с любой моделью" aria-label="Агенты" hidden>🤖</button>
+      <button class="cl-ico" id="clKit" type="button" title="Набор моделей: скиллы, коннекторы и внешние агенты для каждой выбранной модели" aria-label="Набор моделей">🧰</button>
+      <button class="cl-orch-btn" id="clOrch" type="button" title="Оркестратор и кооперация моделей: шаблоны, свои схемы, рекомендации">◆ Оркестратор</button>
+      <button class="cl-ico" id="clToolbox" type="button" title="Инструменты хаба без ИИ: текст, расчёты, таблицы, файлы, цепочки (/tools)" aria-label="Инструменты хаба">🛠</button>
+      <button class="cl-ico" id="clTools" type="button" title="Подключения чата: браузер, коннекторы, скиллы, плагины" aria-label="Подключения чата">⚙</button>
+      <button class="cl-ico" id="clPaneBtn" type="button" title="Артефакты и браузер" aria-label="Правая панель">▣</button>
+    </header>
+
+    <section id="roomPanel" aria-label="Схема участников" hidden>
+      <div class="room-toolbar"><strong>Участники</strong>
+        <select id="roomModel" aria-label="Модель для добавления"></select>
+        <button id="roomAdd" type="button" class="btn sm">＋ Добавить</button>
+      </div>
+      <div id="roomMap"></div>
+    </section>
+    <section class="cl-log" id="clLog" aria-live="polite"></section>
+
+    <form class="cl-compose" id="clForm" autocomplete="off">
+      <div class="wk-palette" id="clPalette" role="listbox" aria-label="Команды и файлы" hidden></div>
+      <div class="wk-todo" id="clTodo" hidden></div>
+      <div class="wk-queue" id="clQueue" hidden></div>
+      <div class="cl-agent" id="clAgent" hidden></div>
+      <div class="cl-chips" id="clChips"></div>
+      <div class="cl-files" id="clPinned" hidden></div>
+      <div class="cl-files" id="clFiles" hidden></div>
+      <div class="pw-panel" id="clParallel" hidden></div>
+      <div class="cl-box">
+        <input type="file" id="clFileInput" multiple hidden>
+        <button class="cl-attach" id="clAttach" type="button" title="Прикрепить файлы: документы, фото, архивы, код (можно перетащить или вставить)" aria-label="Прикрепить файлы">📎</button>
+        <textarea id="clText" rows="1" placeholder="Напишите сообщение… / — команды, @ — файлы" aria-label="Сообщение"></textarea>
+        <button class="cl-attach" id="clMic" type="button" aria-label="Голосовой ввод">🎙</button>
+        <button class="cl-send" id="clSend" type="submit" aria-label="Отправить">➤</button>
+        <button class="cl-stop" id="clStop" type="button" aria-label="Остановить" hidden>■</button>
+      </div>
+      <div class="wk-bar" id="clWork"></div>
+      <div class="cl-hint" id="clHint"></div>
+    </form>
+  </main>
+
+  <aside class="cl-pane" id="clPane" hidden aria-label="Правая панель">
+    <div class="cl-tabs" role="tablist">
+      <button type="button" data-tab="artifacts" role="tab">Артефакты</button>
+      <button type="button" data-tab="browser" role="tab">Браузер</button>
+      <button type="button" data-tab="toolbox" role="tab">🧰 Инструменты</button>
+      <button type="button" data-tab="context" role="tab">Контекст</button>
+      <button type="button" data-tab="evidence" role="tab">Ходы и ревью</button>
+      <button type="button" data-tab="team" role="tab">Команда</button>
+      <button type="button" data-tab="changes" role="tab">Изменения</button>
+      <button type="button" data-tab="files" role="tab">Файлы</button>
+      <button type="button" data-tab="term" role="tab">Терминал</button>
+      <button type="button" data-tab="code" role="tab">Код</button>
+      <span class="cl-grow"></span>
+      <button type="button" class="cl-ico" id="clPaneClose" aria-label="Закрыть панель">✕</button>
+    </div>
+    <div class="cl-pane-body" id="clPaneBody"></div>
+  </aside>
+</div>
+
+<div class="cl-drawer" id="clDrawer" hidden>
+  <div class="cl-drawer-box" role="dialog" aria-modal="true" aria-labelledby="clDrawerTitle">
+    <div class="cl-drawer-head"><b id="clDrawerTitle">Инструменты</b><button type="button" class="cl-ico" id="clDrawerClose" aria-label="Закрыть">✕</button></div>
+    <div class="cl-drawer-body" id="clDrawerBody"></div>
+  </div>
+</div>
+
+<!-- окно хаба: повторный пароль (Auth.stepup) и подтверждения используют его разметку -->
+<div class="toast-wrap" id="toasts"></div>
+<div class="modal-wrap" id="modal">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" class="scroll" style="max-height:70vh"></div>
+    <div class="row" style="justify-content:flex-end" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="/app.js?v=20261115b"></script>
+<script src="/security.js?v=20261114"></script>
+<script src="/parallel_work.js?v=1"></script>
+<script src="/toolbox.js?v=1"></script>
+<script src="/app/queue.js?v=1"></script>
+<script src="/app/work.js?v=3"></script>
+<script src="/app/select.js?v=1"></script>
+<script src="/term_synapse.js"></script>
+<script src="/app/room.js?v=2"></script>
+<script src="/app/client.js?v=19"></script>
+<script src="/app/orch.js?v=2"></script>
+<script src="/app/panes.js?v=3"></script>
+<script src="/app/evidence.js?v=1"></script>
+<script src="/app/access.js?v=4"></script>
+<script src="/app/team.js?v=2"></script>
+<script src="/app/voice.js?v=2"></script>
+<script src="/app/kit.js?v=1"></script>
+<script src="/app/memory.js?v=3"></script>
+<script src="/agent_art.js?v=1"></script>
+<script src="/app/agents.js?v=3"></script>
+</body>
+</html>

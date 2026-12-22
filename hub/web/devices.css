@@ -1,0 +1,137 @@
+/* Профили устройств: iPad, Samsung Galaxy A17, Poco M6 Pro. Метки на <html> ставит devices.js; без метки ни одно правило не действует.
+   Подключается последним — и на хабе, и в «Чате ИИ» (/app). */
+
+/* ===================== общее для телефонов и планшета ===================== */
+html[data-form] { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-form] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) { font-size: 16px !important; }
+html[data-form] :is(button, select, .tab, summary) { touch-action: manipulation; }
+html[data-form] .cl-tabs [data-tab] { min-height: 40px; }
+html[data-form] .cl-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html[data-form] .cl-tabs .cl-grow { display: none; }
+html[data-form] .cl-tabs > * { flex: 0 0 auto; }
+html[data-form] .cl-tabs #clPaneClose { position: sticky; right: 0; background: var(--bg-1); order: -1; }
+html[data-form] .wk-modes button { min-height: 36px; }
+html[data-form] :is(.cl-btn, .cl-mini, .wk-q button) { min-height: 36px; }
+html[data-form] .cl-mini { min-width: 36px; }
+html[data-form] .cl-me a { display: inline-block; padding: 8px 4px; }
+html[data-form] .wk-help { min-height: 32px; }
+html[data-form] :is(.cl-chat, .cl-proj-head) { min-height: 44px; }
+html[data-form] .cl-proj-act { opacity: 1; padding: 8px; }
+
+/* ===================== телефоны ===================== */
+html[data-form="phone"] { --dev-pad: 10px; --dev-chip: 286px; --dev-side: 40px; }
+/* слабый графический чип и AMOLED: без размытия под панелями — прокрутка заметно ровнее */
+html[data-form="phone"] :is(.cl-top, .topbar, .composer, .mobile-nav, .sheet, .modal) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* --- хаб: панель узлов ниже и читаемее, поле ввода шире --- */
+html[data-form="phone"] .nodes-strip { padding: 6px var(--dev-pad); gap: 6px; }
+html[data-form="phone"] .node-chip { width: var(--dev-chip); padding-block: 6px; }
+html[data-form="phone"] .node-chip .nc-name { max-width: 170px; flex: 1 1 auto; min-width: 0; }
+html[data-form="phone"] .nodes-strip select { min-height: 36px; }
+html[data-form="phone"] .chat-head { padding: 4px var(--dev-pad); flex-wrap: nowrap; }
+html[data-form="phone"] .chat-head .chat-title { min-height: 36px; }
+html[data-form="phone"] .chat-head .btn.sm { min-height: 36px; min-width: 36px; }
+html[data-form="phone"] .chat-badges .badge { max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-form="phone"] .composer { padding: 6px var(--dev-pad); gap: 6px; }
+html[data-form="phone"] .composer .send-row { gap: 5px; }
+html[data-form="phone"] .composer .send-row > .btn:not(.primary) { min-width: var(--dev-side); width: var(--dev-side); padding-inline: 0; }
+html[data-form="phone"] .composer textarea { min-width: 0; padding-inline: 10px; }
+html[data-form="phone"] .composer textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- «Чат ИИ»: шапка в один ряд, режим только под полем ввода, одна строка подсказки --- */
+html[data-form="phone"] .cl-top { flex-wrap: nowrap; gap: 2px; padding: 6px 6px; }
+html[data-form="phone"] .cl-top > .cl-mode { display: none; }       /* тот же выбор — кнопками под полем ввода */
+html[data-form="phone"] .cl-top > .cl-effort { flex: 0 1 74px; min-width: 56px; height: 38px; }
+html[data-form="phone"] .cl-pick { flex: 1 1 auto; min-width: 0; }
+html[data-form="phone"] .cl-model { width: 100%; max-width: none; min-height: 38px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-form="phone"] .cl-top .cl-grow, html[data-form="phone"] .cl-tokens, html[data-form="phone"] #clKit { display: none; }
+html[data-form="phone"] .cl-top .cl-ico, html[data-form="phone"] .cl-orch-btn { flex: none; width: 32px; min-height: 38px; padding: 0; }
+/* меню моделей — на всю ширину экрана, а не от кнопки */
+html[data-form="phone"] .cl-menu { position: fixed; left: 6px; right: 6px; top: 52px; width: auto; max-height: 68dvh; }
+html[data-form="phone"] .cl-compose { padding: 4px var(--dev-pad) calc(6px + env(safe-area-inset-bottom, 0px)); }
+html[data-form="phone"] .cl-box { padding: 4px 4px 4px 6px; gap: 2px; border-radius: 14px; }
+html[data-form="phone"] .cl-box textarea { min-width: 0; padding: 9px 4px; }
+html[data-form="phone"] .cl-box textarea::placeholder { white-space: nowrap; }
+html[data-form="phone"] .cl-send, html[data-form="phone"] .cl-stop { flex: none; width: 42px; height: 40px; }
+html[data-form="phone"] .wk-bar { flex-wrap: nowrap; gap: 6px; margin-top: 4px; }
+html[data-form="phone"] :is(.wk-place, .wk-help) { display: none; }
+html[data-form="phone"] .wk-bar .cl-grow { display: none; }
+html[data-form="phone"] .wk-modes { flex: 1 1 auto; min-width: 0; scrollbar-width: none; }
+html[data-form="phone"] .wk-modes button { flex: 1 0 auto; padding: 3px 8px; }
+html[data-form="phone"] .wk-chg { flex: none; max-width: 30%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-form="phone"] .cl-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; min-height: 0; }
+html[data-form="phone"] .cl-sugg { flex-direction: column; align-items: stretch; width: 100%; }
+html[data-form="phone"] .cl-sugg button { min-height: 40px; }
+html[data-form="phone"] .wk-palette { left: var(--dev-pad); right: var(--dev-pad); max-height: 40dvh; }
+html[data-form="phone"] .wk-opt { min-height: 42px; align-items: center; }
+html[data-form="phone"] .wk-todo ol { max-height: 18dvh; }
+html[data-form="phone"] .cl-msg.text, html[data-form="phone"] .cl-msg.user { font-size: 15px; }
+
+/* --- Galaxy A17: 384 px по ширине, капля камеры и жестовая полоса снизу --- */
+html[data-device="a17"] { --dev-pad: 8px; --dev-chip: 280px; --dev-side: 38px; }
+html[data-device="a17"] .mobile-nav button { font-size: 9.5px; }
+
+/* --- Poco M6 Pro: 393 px по ширине, экран выше — чуть просторнее --- */
+html[data-device="pocom6"] { --dev-pad: 10px; --dev-chip: 290px; --dev-side: 40px; }
+html[data-device="pocom6"] .cl-top > .cl-effort { flex-basis: 82px; }
+html[data-device="pocom6"] .messages { gap: 14px; }
+
+/* --- телефон боком: высоты мало --- */
+@media (orientation: landscape) and (max-height: 500px) {
+  html[data-form="phone"] .nodes-strip { display: none; }
+  html[data-form="phone"] .chat-head { padding-block: 0; }
+  html[data-form="phone"] .composer { padding-block: 3px; gap: 3px; }
+  html[data-form="phone"] .composer textarea { min-height: 38px; max-height: 24dvh; }
+  html[data-form="phone"] .composer > details { display: none; }
+  html[data-form="phone"] .cl-top { padding-block: 3px; }
+  html[data-form="phone"] .cl-hint { display: none; }
+  html[data-form="phone"] .wk-bar { display: none; }
+  html[data-form="phone"] .cl-top > .cl-mode { display: block; flex: 0 1 140px; height: 38px; }
+}
+
+/* ===================== iPad ===================== */
+html[data-device="ipad"] :is(.messages .msg .bubble, .messages .md, .cl-msg .md, .cl-msg.user) { font-size: 15.5px; line-height: 1.6; }
+html[data-device="ipad"] .node-chip .nc-name { max-width: 170px; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-device="ipad"] :is(.chat-head .btn.sm, .chat-head .chat-title, .nodes-strip select, .composer select) { min-height: 40px; }
+html[data-device="ipad"] .nodes-strip select { min-width: 130px; }
+html[data-device="ipad"] :is(.cl-model, .cl-effort, .cl-mode, .cl-top .cl-ico, .cl-orch-btn) { min-height: 42px; }
+html[data-device="ipad"] .cl-top .cl-ico { min-width: 42px; }
+html[data-device="ipad"] .cl-orch-btn { min-width: 42px; }
+html[data-device="ipad"] .cl-send, html[data-device="ipad"] .cl-stop, html[data-device="ipad"] .cl-attach { min-width: 44px; height: 44px; }
+html[data-device="ipad"] .cl-compose { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+/* «Чат ИИ» на iPad в любом положении: шапка в один ряд (внутри вкладки хаба места меньше, чем на весь экран) */
+html[data-device="ipad"] .cl-top { flex-wrap: nowrap; gap: 6px; }
+html[data-device="ipad"] .cl-top > .cl-mode { display: none; }       /* тот же выбор — кнопками под полем ввода */
+html[data-device="ipad"] .cl-pick { flex: 0 1 auto; min-width: 0; }
+html[data-device="ipad"] .cl-top > .cl-effort { flex: 0 1 190px; min-width: 90px; }
+html[data-device="ipad"] .cl-top .cl-grow { flex: 1 1 0; min-width: 0; }
+html[data-device="ipad"] .cl-top .cl-ico, html[data-device="ipad"] .cl-orch-btn { flex: none; width: 42px; padding: 0; overflow: hidden; }
+html[data-device="ipad"] .cl-orch-btn { font-size: 0; }
+html[data-device="ipad"] .cl-orch-btn::first-letter { font-size: 16px; }
+
+/* --- iPad боком: лента сообщений главная; переключатели композера — в свою прокручиваемую полосу --- */
+@media (min-width: 1101px) {
+  html[data-device="ipad"] .nodes-strip { padding-block: 6px; gap: 8px; flex-wrap: nowrap; overflow-x: auto; flex: 0 0 auto; }
+  html[data-device="ipad"] .syn-mini { display: none; }
+  html[data-device="ipad"] .node-chip { flex: 0 0 290px; padding-block: 6px; }
+  html[data-device="ipad"] .chat-head { padding-block: 5px; flex: 0 0 auto; }
+  html[data-device="ipad"] .messages { flex: 1 1 0; min-height: 0; }
+  html[data-device="ipad"] .composer { flex: 0 0 auto; max-height: 58%; min-height: 0; padding-block: 8px; gap: 6px; overflow-y: auto; }
+  html[data-device="ipad"] .composer .ctl-row { flex-wrap: wrap; gap: 6px; max-height: 156px; overflow-y: auto; flex: 0 0 auto; align-content: flex-start; }
+  html[data-device="ipad"] .composer .ctl-row .gui-controls { padding-block: 4px; margin: 0; }
+  html[data-device="ipad"] .composer .send-row { flex: 0 0 auto; }
+  html[data-device="ipad"] .composer textarea { min-height: 46px; max-height: 22dvh; }
+  html[data-device="ipad"] .composer > .hint { display: none; }
+  html[data-device="ipad"] .cl { grid-template-columns: 250px minmax(0, 1fr) auto; }
+}
+
+/* --- iPad стоя (761–1100 px): телефонная схема хаба, но с воздухом и колонкой чтения --- */
+@media (min-width: 761px) and (max-width: 1100px) {
+  html[data-device="ipad"] .messages > .msg { width: min(100%, 760px); margin-inline: auto; }
+  html[data-device="ipad"] .composer { padding-inline: max(14px, calc((100% - 760px) / 2)); }
+  html[data-device="ipad"] .mobile-nav button { font-size: 12px; }
+  /* «Чат ИИ»: правая панель — половина экрана рядом с чатом, а не поверх всего */
+  html[data-device="ipad"] .cl-pane:not([hidden]) { left: auto; width: min(480px, 62vw); box-shadow: var(--shadow); }
+  html[data-device="ipad"] .cl-status { display: inline; }
+}

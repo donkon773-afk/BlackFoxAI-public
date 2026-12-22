@@ -1,0 +1,34 @@
+/* Общий вид вкладок Хаба 2.0 в цветах выбранной темы. До этого они ссылались на несуществующие переменные,
+   и кнопки с полями рисовались стандартными средствами браузера (белый текст на светло-сером). */
+:root{--panel:var(--bg-1);--border:var(--line-2);--bg-card:var(--bg-2)}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page){color:var(--text);overflow:auto;box-sizing:border-box}
+.view :is(.graphics-page,.net-page,.code-page,.radio-page){height:100%}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) section{background:var(--bg-1);border-color:var(--line)}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) :is(button,select,input:not([type=checkbox],[type=radio],[type=file],[type=range]),textarea){
+  background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:9px;font:inherit}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),textarea){background:var(--bg-input)}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) button{min-height:40px;padding:8px 14px;cursor:pointer}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) button:disabled{opacity:.5;cursor:not-allowed}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);outline:1px solid var(--accent)}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) :is(button,select,input,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) input[type=file]::file-selector-button{
+  background:var(--bg-3);color:var(--text);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px;margin-right:10px;cursor:pointer;font:inherit}
+.view :is(.graphics-page,.net-page,.code-page,.maps-page,.radio-page,.vm-page) input[type=checkbox]{accent-color:var(--accent)}
+
+/* Шапка хаба на окне уже ~1450 px: правая часть переносится на вторую строку, а не распирает страницу
+   (раньше это работало только на сенсорных устройствах, и на обычном компьютере 01.12.2026 интерфейс «ломался» по ширине). */
+.main { min-width: 0; }
+@media (max-width: 1440px) {
+  .topbar { flex-wrap: wrap; gap: 6px; }
+  .topbar .cmdk { width: auto; }
+  .topbar .cmdk span:first-of-type { display: none; }
+  .topbar-right { flex-shrink: 1; min-width: 0; max-width: 100%; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .topbar .tunnel-pill { max-width: 100%; min-width: 0; }
+  .topbar #tunnelText { overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
+}
+@media (max-width: 1240px) { .topbar :is(.stepup-btn, .halt-btn) .bl { display: none; } }
+.maps-toolbar :is(select, label) { max-width: 100%; }
+/* Кнопки самой карты (+, −, компас) оставляем как их рисует MapLibre. */
+.view .maps-page .maplibregl-ctrl button, .view .maps-page .maplibregl-ctrl button:hover:not(:disabled) { background: transparent; border: 0; border-radius: 0; min-height: 0; padding: 0; color: #333; outline: none; }
+.view .maps-page .maplibregl-ctrl-group { background: #fff; }

@@ -1,0 +1,198 @@
+{
+ "_": "Сгенерировано tools/rust_vectors.py из функций Python-хаба. Руками не править.",
+ "alphabet": "0123456789ABCDEFGHJKMNPQRSTVWXYZ",
+ "prefix": "BFX",
+ "code_chars": 12,
+ "cases": [
+  {
+   "code": "BFX-0123-4567-89AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "bfx-0123-4567-89ab",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "  BFX 0123 4567 89AB  ",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "0123456789AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX0123456789AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX-O123-4567-89AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX-I1L1-ILIL-OOOO",
+   "norm": "111111110000",
+   "hash": "bffbd78b041388027ac12ac7b15674fb88ab561edeb596908501cf5c1b5dcbe5"
+  },
+  {
+   "code": "bfx-o1il-4567-89ab",
+   "norm": "0111456789AB",
+   "hash": "814ff493909bf2b1f1e57f5f2d944a025a7d83bafd30389fff3d4f6161b484dd"
+  },
+  {
+   "code": "BFX-ZZZZ-ZZZZ-ZZZZ",
+   "norm": "ZZZZZZZZZZZZ",
+   "hash": "80495a59715a6d32e5422ef11ed1da5939ca1264c69ad4ae657d0284784718c5"
+  },
+  {
+   "code": "BFX-CDEF-GHJK-MNPQ",
+   "norm": "CDEFGHJKMNPQ",
+   "hash": "831088d19e06c385be1852af58c9bc1a87fa84bff0b9dd5d1a9abdb18f6370aa"
+  },
+  {
+   "code": "BFX-RSTV-WXYZ-0000",
+   "norm": "RSTVWXYZ0000",
+   "hash": "aedf8943da97ca48d9b7a91f466959aeab67f56ed9d79f699ab42eb3fd1e4221"
+  },
+  {
+   "code": "BFX-BFX0-1234-5678",
+   "norm": "BFX012345678",
+   "hash": "cdf31d2e0f7e52ed1d7e5038f1a4a42c86d56d09d064403c8c2d3552c2a1042b"
+  },
+  {
+   "code": "BFXBFX012345678",
+   "norm": "BFX012345678",
+   "hash": "cdf31d2e0f7e52ed1d7e5038f1a4a42c86d56d09d064403c8c2d3552c2a1042b"
+  },
+  {
+   "code": "BFX-0123-4567-89AU",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-0123-4567-89A",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-0123-4567-89ABC",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "----",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-0123-4567-89A!B",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX_0123.4567/89AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX-0123-4567-89Aб",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-0123-4567-89A１",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "ｂｆｘ-0123-4567-89AB",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-ı123-4567-89AB",
+   "norm": "1123456789AB",
+   "hash": "8dc4d1961e33b7cb09886540d4054d6e7026cbbf812c8ad482ad62aebde6fece"
+  },
+  {
+   "code": "BFX-0123-4567-89Aſ",
+   "norm": "0123456789AS",
+   "hash": "405ac8fc14bdcb1aed837e0dc082c8259c3cacc36fd74804c33a0cb5ccda6690"
+  },
+  {
+   "code": "BFI-0123-4567-89AB",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "XBF-0123-4567-89AB",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-0123-4567-89AB\n",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "\tBFX-0123 4567 89AB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX-0123-4567-89ÁB",
+   "norm": "0123456789AB",
+   "hash": "dbeccea7b0ceda8e7f2f887c2a13c3d3637737e7889b8ff112f12bf9e2db64c2"
+  },
+  {
+   "code": "BFX-²123-4567-89AB",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-Ⅷ123-4567-89AB",
+   "norm": "",
+   "hash": ""
+  },
+  {
+   "code": "BFX-7K2M-9QXR-4TVW",
+   "norm": "7K2M9QXR4TVW",
+   "hash": "1f84c0cfec9d491e6a6075184aa32e3fca5c9cce3f2b62cb72af5251faf4db28"
+  },
+  {
+   "code": "BFX-H0J1-N8P6-D5E3",
+   "norm": "H0J1N8P6D5E3",
+   "hash": "d443048cb409fd6560ab5362390413745d60533c36194f4fbb66233cc47226b8"
+  },
+  {
+   "code": "bfx7k2m9qxr4tvw",
+   "norm": "7K2M9QXR4TVW",
+   "hash": "1f84c0cfec9d491e6a6075184aa32e3fca5c9cce3f2b62cb72af5251faf4db28"
+  },
+  {
+   "code": "BFX-7K2M-9QXR-4TVO",
+   "norm": "7K2M9QXR4TV0",
+   "hash": "a423a11572c4bfb5dea8948f781933ed848aeb98c9bf158f186f88b7490df09e"
+  }
+ ]
+}
