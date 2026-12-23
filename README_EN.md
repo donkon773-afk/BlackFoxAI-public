@@ -67,6 +67,10 @@ Taken with demo data; the interface is also available in English.
 
 ![Interactive atlases](docs/screenshots/atlases.png)
 
+## 📚 Learning guide
+
+How the whole BlackFox ecosystem works: 21 projects, history, benchmarks, lessons and exercises with answers. Read it in [English](docs/guide/README.md) · [Ukrainian](docs/guide/README.uk.md) · [Russian](docs/guide/README.ru.md). The folder also holds an interactive atlas, one file per language.
+
 ## Features
 
 - **Nodes and models**: add a PC with one command, see its CPU, RAM, GPU and running models, start and stop llama.cpp with saved profiles, download GGUF models.

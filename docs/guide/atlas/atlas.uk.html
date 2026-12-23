@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Атлас BlackFox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap">
+<style>
+:root{
+  --ground:#f2711c; --on:#17120d; --on2:#4a2a10; --rule:rgba(23,18,13,.28);
+  --panel:#17120d; --panel2:#241b13; --panel3:#33271b; --line:#3d2f21;
+  --cream:#f8ecdb; --cream2:#c3b19b;
+  --c1:#e06c14; --c2:#9a5fd0; --c3:#8f9a1a; --c4:#c2456f;
+  --t1:#ff9a55; --t2:#c79bf0; --t3:#c3cd4e; --t4:#f08bab;
+  --good:#7fbf5a; --bad:#ff7566; --warn:#f2c14e;
+  --head:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Golos Text","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--on);font:16.5px/1.58 var(--body);overflow-x:clip;transition:background-color .25s}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.002em}
+h1{font-size:clamp(46px,7.4vw,104px);line-height:.9}
+h2{font-size:clamp(38px,5vw,68px)}
+h3{font-size:clamp(25px,2.4vw,32px)}
+h4{font-size:22px}
+p{margin:0 0 .9em;max-width:70ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+b,strong{font-weight:650}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.on-ground :focus-visible,.bar :focus-visible{outline-color:var(--on)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.num{font-family:var(--head);font-weight:800;font-variant-numeric:tabular-nums}
+
+.bar{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:3px solid var(--on);display:flex;align-items:stretch;gap:0;padding-inline:max(16px,3vw);transition:background-color .25s}
+.bar .mark{display:flex;align-items:center;gap:9px;font:800 25px/1 var(--head);text-decoration:none;padding-right:18px;white-space:nowrap}
+.bar .mark svg{width:30px;height:26px}
+.bar nav{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 12px;text-decoration:none;font-size:15px;font-weight:500}
+.bar nav a:hover{background:var(--rule)}
+.bar nav a[aria-current]{background:var(--on);color:var(--ground)}
+.paint{position:relative;display:flex;align-items:center;margin-left:8px}
+.paint>button{min-height:40px;padding:0 13px;border:2px solid var(--on);background:none;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;white-space:nowrap}
+.paint>button i{width:17px;height:17px;background:var(--ground);border:2px solid var(--on);border-radius:50%}
+.pot{position:absolute;right:0;top:calc(100% + 3px);width:290px;background:var(--panel);color:var(--cream);padding:16px;display:grid;gap:12px}
+.pot[hidden]{display:none}
+.pot .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pot .sw button{height:48px;border:2px solid var(--line);padding:0;position:relative}
+.pot .sw button[aria-pressed=true]{border-color:var(--cream);box-shadow:0 0 0 2px var(--panel) inset}
+.pot label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.pot input[type=color]{width:64px;height:44px;border:2px solid var(--line);background:none;padding:2px;cursor:pointer}
+.pot small{color:var(--cream2);font-size:13.5px;line-height:1.4}
+
+.band{padding:clamp(40px,5.5vw,84px) max(16px,3vw)}
+.in{max-width:1320px;margin-inline:auto}
+.band+.band{border-top:3px solid var(--on)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(22px,3vw,38px)}
+.head p{margin:0;font-size:18px;line-height:1.5}
+.sub{margin:clamp(34px,4vw,56px) 0 16px;display:grid;gap:8px}
+.sub p{margin:0}
+
+.hero{padding-block:clamp(22px,3vw,44px) clamp(28px,3vw,48px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero .lead{font-size:19px;line-height:1.5;margin:20px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--on)}
+.figs div{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font:800 clamp(32px,3.4vw,48px)/1 var(--head)}
+.figs span{font-size:14px;line-height:1.3;display:block;margin-top:3px}
+.fox{position:relative}
+.fox svg{display:block;width:100%;height:auto;overflow:visible}
+.fox .node{cursor:pointer}
+.fox .node text{font:600 17px var(--body);fill:var(--cream);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.fox .node.big text{font:800 27px var(--head)}
+.fox .edge{stroke:#7b644b;stroke-width:1.6;fill:none;transition:opacity .15s}
+.fox .edge.on{stroke:var(--cream);stroke-width:3}
+.fox.sel .edge:not(.on){opacity:.22}
+.fox.sel .node:not(.near){opacity:.34}
+.fox .node circle.hit{fill:transparent}
+.fox .node:focus{outline:none}
+.fox .node:focus-visible .hit{stroke:var(--cream);stroke-width:3}
+.foxcap{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin-top:10px}
+.foxcap span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:13px;height:13px;border-radius:50%;flex:none;background:var(--k,var(--c1));border:2px solid var(--on)}
+.info{grid-column:1/-1;background:var(--panel);color:var(--cream);padding:clamp(16px,2vw,26px);display:grid;grid-template-columns:minmax(220px,.5fr) minmax(0,1fr);gap:14px clamp(20px,3vw,48px);align-items:start}
+.info #foxinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 36px}
+.info h3{margin-bottom:6px}
+.info p{margin:0;font-size:15.5px}
+.info ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
+.info li b{color:var(--t1)}
+.pick{width:100%;min-height:46px;background:var(--panel2);border:2px solid var(--line);padding:0 12px;font-size:16px}
+
+.slab{background:var(--panel);color:var(--cream);padding:clamp(16px,2.2vw,30px)}
+.slab :focus-visible{outline-color:var(--cream)}
+.slab h3{margin-bottom:6px}
+.slab .why{color:var(--cream2);font-size:15.5px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.stackv{display:grid;gap:clamp(14px,1.6vw,22px)}
+.plain{border-left:0;background:var(--cream);color:#17120d;padding:16px 20px;font-size:16.5px}
+.plain b:first-child{display:block;font:800 22px/1.1 var(--head);margin-bottom:4px}
+.plain p{margin:0}
+.kind{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:2px 9px;border:1.5px solid currentColor;white-space:nowrap;line-height:1.5;margin-bottom:12px}
+.kind.m{color:var(--t3)}.kind.c{color:var(--t2)}.kind.z{color:var(--warn)}
+.note{font-size:14.5px;color:var(--cream2);margin:14px 0 0;line-height:1.5}
+.src{font-size:13.5px;color:var(--cream2);margin:10px 0 0;line-height:1.45}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.seg button{min-height:42px;padding:0 14px;background:var(--panel2);border:2px solid var(--line);font-size:15px}
+.seg button:hover{border-color:var(--cream2)}
+.seg button[aria-pressed=true]{background:var(--cream);color:#17120d;border-color:var(--cream);font-weight:600}
+
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(120px,var(--lw,34%)) minmax(0,1fr) auto;gap:4px 14px;align-items:center;font-size:15px;line-height:1.3}
+.row .tr{height:20px;position:relative;border-left:1px solid var(--line)}
+.row .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--k,var(--c1));border-radius:0 4px 4px 0;min-width:2px;transition:width .35s}
+.row .tr i+i{border-left:2px solid var(--panel)}
+.row .val{font:700 21px/1 var(--head);font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:right}
+.row .val small{font:400 13px var(--body);color:var(--cream2)}
+.row.dim{opacity:.55}
+.row:hover .tr i,.row:focus-visible .tr i{filter:brightness(1.18)}
+.pair .tr{height:30px}
+.pair .tr i{height:13px;bottom:auto}
+.pair .tr i.b{top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;margin-bottom:14px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend i{width:14px;height:14px;background:var(--k);border-radius:3px;flex:none}
+
+.plot{width:100%;display:block;overflow:visible}
+.plot text{font:13px var(--body);fill:var(--cream2)}
+.plot .lab{fill:var(--cream);font-weight:600}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .hot{fill:transparent}
+.plot .hot:hover,.plot .hot.on{fill:rgba(248,236,219,.12)}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--cream);color:#17120d;padding:9px 12px;font-size:14.5px;line-height:1.4;max-width:300px;white-space:pre-line;opacity:0;transition:opacity .1s;left:0;top:0}
+.tip.on{opacity:1}
+
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:0}
+.tl ol{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto;border-right:1px solid var(--line);scrollbar-color:var(--panel3) var(--panel)}
+.tl li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px 12px 0;display:grid;grid-template-columns:78px 14px minmax(0,1fr);gap:12px;align-items:baseline;min-height:44px}
+.tl li button:hover{background:var(--panel2)}
+.tl li button[aria-pressed=true]{background:var(--panel3)}
+.tl li time{font:700 19px/1 var(--head);color:var(--cream2);padding-left:8px}
+.tl li .dot{border:0;width:12px;height:12px}
+.tl .detail{padding:6px 0 0 24px;position:sticky;top:80px;align-self:start}
+.tl .detail time{font:800 34px/1 var(--head);color:var(--t1)}
+
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);background:var(--panel);color:var(--cream)}
+.proj .list{border-right:1px solid var(--line);display:grid;align-content:start}
+.proj .list button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 18px;min-height:52px}
+.proj .list button:hover{background:var(--panel2)}
+.proj .list button[aria-pressed=true]{background:var(--cream);color:#17120d}
+.proj .list b{font:800 22px/1 var(--head)}
+.proj .list small{font-size:13.5px;opacity:.85}
+.proj .list .dot{border:0}
+.proj .card{padding:clamp(18px,2.4vw,34px);display:grid;gap:16px;align-content:start}
+.proj .card h3{font-size:clamp(34px,3.6vw,50px)}
+.proj .card p{margin:0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:2px solid var(--cream)}
+.kv div{padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+.kv b{display:block;font:800 27px/1.05 var(--head)}
+.kv span{font-size:13.5px;color:var(--cream2);line-height:1.3;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two h4{margin-bottom:6px}
+.links{border-top:1px solid var(--line);padding-top:14px}
+.links button{background:var(--panel2);border:2px solid var(--line);min-height:42px;padding:4px 12px;margin:0 6px 6px 0;font-size:15px;text-align:left}
+.links button:hover{border-color:var(--cream2)}
+.links button b{font-weight:600}
+.links small{color:var(--cream2);font-size:14px}
+ul.t{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:15.5px}
+ul.t li::marker{color:var(--t1)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.steps button{text-align:left;background:var(--panel2);border:2px solid var(--line);padding:12px;min-height:92px;display:grid;align-content:space-between;gap:8px}
+.steps button b{font:800 21px/1.02 var(--head)}
+.steps button small{font-size:13.5px;color:var(--cream2);line-height:1.3}
+.steps button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#17120d}
+.steps button[aria-pressed=true] small{color:#17120d}
+.stepinfo{padding:18px 0 0;min-height:150px}
+.stepinfo p{margin:6px 0 0}
+.layers{display:grid;gap:5px}
+.layers div{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:6px 20px;background:var(--panel2);padding:13px 16px;align-items:baseline}
+.layers b{font:800 22px/1.05 var(--head)}
+.layers span{font-size:15.5px;color:var(--cream2)}
+
+.calc{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(18px,2.6vw,40px)}
+.ctl{display:grid;gap:14px;align-content:start}
+.ctl label{display:grid;gap:5px;font-size:15px}
+.ctl label span{display:flex;justify-content:space-between;gap:10px}
+.ctl output{font:800 21px/1 var(--head)}
+.ctl input[type=range]{width:100%;accent-color:var(--c1);height:30px;margin:0}
+.ctl select{min-height:46px;background:var(--panel2);border:2px solid var(--line);padding:0 10px;font-size:16px;width:100%}
+.out{display:grid;gap:14px;align-content:start}
+.verdict{font:800 clamp(30px,3.6vw,50px)/1 var(--head)}
+.verdict small{display:block;font:400 16px/1.45 var(--body);color:var(--cream2);margin-top:8px}
+.fml{background:var(--panel2);padding:12px 14px;font-size:15px;line-height:1.6;overflow-x:auto}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--cream2);border-bottom:2px solid var(--cream2);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.sev{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.sev.h{color:var(--bad)}.sev.m{color:var(--warn)}.sev.l{color:var(--cream2)}
+.reg{display:grid;gap:0}
+.reg details{border-bottom:1px solid var(--line)}
+.reg summary{display:grid;grid-template-columns:104px minmax(0,1fr) minmax(90px,auto);gap:14px;padding:13px 4px;cursor:pointer;list-style:none;align-items:baseline;min-height:48px}
+.reg summary::-webkit-details-marker{display:none}
+.reg summary:hover{background:var(--panel2)}
+.reg summary b{font-weight:600;line-height:1.35}
+.reg summary em{font-style:normal;font-size:14px;color:var(--cream2);text-align:right}
+.reg details p{margin:0 0 10px 122px;font-size:15.5px;color:var(--cream2)}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);counter-reset:q}
+.asks article{border-top:3px solid var(--on);padding:14px 0 22px}
+.asks h4{font-size:27px;margin-bottom:6px}
+.asks p{margin:0;font-size:16px}
+.asks p+p{margin-top:6px;font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.plan .slab ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:9px;font-size:15.5px}
+dl.gl{columns:2;column-gap:clamp(24px,3vw,48px);margin:0}
+dl.gl div{break-inside:avoid;padding:0 0 13px}
+dl.gl dt{font:800 21px/1.1 var(--head)}
+dl.gl dd{margin:2px 0 0;font-size:15.5px}
+footer{padding:26px max(16px,3vw) 40px;border-top:3px solid var(--on);font-size:15px}
+
+@media(max-width:1000px){
+  .hero .in,.info,.info #foxinfo,.head,.tl,.proj,.calc,.grid2,.grid3,.plan{grid-template-columns:minmax(0,1fr)}
+  .tl ol{border-right:0;max-height:420px}.tl .detail{padding:18px 0 0;position:static;order:-1;margin-bottom:14px}
+  .proj .list{border-right:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proj .list small{display:none}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .bar .mark span{display:none}.bar .mark{padding-right:8px}
+  .paint>button span{display:none}
+  .fox .node:not(.big):not(.cur) text{display:none}
+  .fox .node circle.hit{r:46px}
+  .fox .node text{font-size:34px}.fox .node.big text{font-size:46px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row{grid-template-columns:minmax(0,1fr) auto}.row .nm{grid-column:1/-1}
+  .two,.asks{grid-template-columns:minmax(0,1fr)}
+  dl.gl{columns:1}
+  .layers div{grid-template-columns:minmax(0,1fr)}
+  .reg summary{grid-template-columns:minmax(0,1fr) auto}.reg summary b{grid-column:1/-1;grid-row:1}
+  .reg details p{margin-left:4px}
+  .tl li button{grid-template-columns:62px 12px minmax(0,1fr)}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{border:0;padding:2px 0;text-align:left!important}
+  .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--cream2)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.langs{display:flex;align-items:center;gap:2px;margin:0 4px 0 12px}.langs a{min-width:34px;padding:9px 6px;text-align:center;font-weight:600;font-size:14px;color:var(--on);text-decoration:none}.langs a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}@media(max-width:760px){.langs{margin-left:6px}.langs a{min-width:28px;padding:9px 3px;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#start" aria-label="На початок"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M8 2 32 18h36L92 2l3 34-19 28-26 14-26-14L5 36z" fill="var(--on)"/><path d="m27 38 15 6-13 3zm46 0-15 6 13 3z" fill="var(--ground)"/></svg><span>BlackFox</span></a>
+  <nav aria-label="Розділи">
+    <a href="#start">Карта</a><a href="#history">Історія</a><a href="#projects">Проєкти</a><a href="#system">Будова</a><a href="#bench">Вимірювання</a><a href="#calc">Розрахунки</a><a href="#safety">Захист</a><a href="#issues">Завдання</a><a href="#asks">Питання</a><a href="#plan">З чого почати</a><a href="#terms">Словник</a>
+  </nav>
+  <div class="langs" role="group" aria-label="Мова"><a href="atlas.ru.html">RU</a><a href="atlas.en.html">EN</a><a href="atlas.uk.html" aria-current='true'>UA</a></div>
+  <div class="paint">
+    <button type="button" id="paintbtn" aria-expanded="false" aria-controls="pot" aria-label="Змінити фон"><i></i><span>Фон</span></button>
+    <div class="pot" id="pot" hidden>
+      <div class="sw" id="sw" role="group" aria-label="Готові кольори"></div>
+      <label for="own">Власний колір <input type="color" id="own" value="#f2711c"></label>
+      <small>Колір тексту підлаштується сам. Вибір запам'ятається в цьому браузері.</small>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band hero on-ground" id="start"><div class="in">
+  <div>
+    <h1>Атлас BlackFox</h1>
+    <p class="lead">Як мод для Arma 3 за чотири місяці виріс у систему з 21 проєкту. Вона запускає нейромережі на власних комп'ютерах, керує ШІ-агентами й з'єднує кілька ПК. Виберіть проєкт на карті, щоб побачити його зв'язки.</p>
+    <div class="figs">
+      <div><b>971</b><span>коміт у першому хабі</span></div>
+      <div><b>285 тис.</b><span>рядків Rust у гілці нового хаба</span></div>
+      <div><b>18.12</b><span>робочий хаб перейшов на Rust</span></div>
+      <div><b>92 ток/с</b><span>медіана моделі на 35 млрд</span></div>
+      <div><b>5</b><span>машин у кластері</span></div>
+      <div><b id="fig-issues"></b><span>відкритих завдань</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="fox" id="fox"></div>
+    <div class="foxcap" id="foxcap"></div>
+  </div>
+  <div class="info"><div><label for="pick" class="src" style="display:block;margin:0 0 6px">Проєкт на карті</label><select class="pick" id="pick"></select></div><div id="foxinfo" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band on-ground" id="history"><div class="in">
+  <div class="head"><h2>Від мода для гри до власної платформи</h2><p>Робота йшла хвилями: перший хаб, велика перебудова в середині листопада, нові функції на межі грудня й перехід на Rust. З 12 по 18 жовтня була пауза.</p></div>
+  <div class="stackv">
+    <div class="slab"><h3>Коміти за днями</h3><p class="why">У кожного репозиторію своя смуга. Додавати їх не можна: 129 комітів є і в старому хабі, і в єдиному репозиторії.</p><svg class="plot" id="g-commits" role="img" aria-label="Коміти за днями у трьох репозиторіях з 20 вересня по 23 грудня 2026"></svg><p class="src">Джерело: git log --all, 23.12.2026.</p></div>
+    <div class="slab"><h3>Події</h3><div class="seg" id="hi-seg" role="group" aria-label="Напрям"></div><div class="tl"><ol id="hi-list"></ol><div class="detail" id="hi-info" aria-live="polite"></div></div></div>
+  </div>
+</div></section>
+
+<section class="band on-ground" id="projects"><div class="in">
+  <div class="head"><h2>Що вміє кожен проєкт</h2><p>Картка показує, що готово, чого бракує і який розмір. Рядки коду пораховано разом із тестами, порожніми рядками й коментарями.</p></div>
+  <div class="proj"><div class="list" id="pr-list"></div><div class="card" id="pr-card" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band on-ground" id="system"><div class="in">
+  <div class="head"><h2>Як запит проходить через хаб</h2><p>Натисніть на крок, щоб дізнатися, що відбувається всередині. Головне правило залишилося з часів NeroAI: модель пропонує, програма перевіряє.</p></div>
+  <div class="stackv">
+    <div class="slab"><div class="steps" id="st-steps"></div><div class="stepinfo" id="st-info" aria-live="polite"></div></div>
+    <div class="slab"><h3>Шари системи</h3><p class="why">Верхні шари можна замінити, не чіпаючи нижні.</p><div class="layers" id="st-layers"></div></div>
+    <div class="grid2">
+      <div class="slab"><h3>Як ріс хаб на Python</h3><p class="why">Тисячі рядків Python без копій. Разом із тестами.</p><div id="g-py"></div></div>
+      <div class="slab"><h3>Як ріс хаб на Rust</h3><p class="why">Тисячі рядків у крейтах хаба з тестами. План очікував близько 65 тисяч.</p><div id="g-rs"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band on-ground" id="bench"><div class="in">
+  <div class="head"><h2>Одна відеокарта майже завжди швидша за кластер</h2><p>Це головний висновок 61 запуску на стенді. Мережа потрібна, коли модель не поміщається, коли запитів багато або дані не можна надсилати назовні.</p></div>
+  <div class="stackv">
+    <div class="slab"><h3>Стенд рушіїв, 18–19.12.2026</h3><p class="why">Промпт близько 600 токенів, відповідь 128, контекст 4096, середнє двох прогонів. ПК був зайнятий іншими програмами, тому числа можуть бути занижені.</p>
+      <div class="seg" id="be-model" role="group" aria-label="Модель"></div><div class="seg" id="be-metric" role="group" aria-label="Показник"></div><div id="g-stand"></div>
+      <p class="note" id="be-note"></p><p class="src">Джерело: таблиця стенда. 7 запусків із 61 завершилися збоєм і тут не показані.</p></div>
+    <div class="grid2">
+      <div class="slab"><span class="kind m">виміряно</span><h3>Strata на робочій моделі</h3><p class="why">Qwen4-35B, RTX 3060, 313 відповідей за 21.12. Половина швидші за 92,4 ток/с.</p><svg class="plot" id="g-strata" role="img" aria-label="Розподіл швидкості відповідей Strata"></svg><p class="note">З llama.cpp (25,3 ток/с) напряму не порівняти: стиснення моделей різне.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>bfmoe за один день, 12.12</h3><p class="why">gpt-oss-20B, відеокарта разом із процесором, ток/с. Кожну пару виміряно у своїх умовах.</p><div id="g-bfmoe"></div><p class="note">У llama.cpp у тих самих записах 64–69 ток/с.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Модель на двох ПК</h3><p class="why">bfmoe, основний ПК і ноутбук через Wi-Fi, 15.12, ток/с.</p><div id="g-split"></div><p class="note">Мережею йде всього 11,5 КБ на токен, тому заважають затримка та слабкий другий ПК, а не ширина каналу.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Показ вікна іншого ПК</h3><p class="why">OnePC Plus, кадрів за секунду. Обидві сторони імітував один комп'ютер.</p><div id="g-stream"></div><p class="note">Затримка впала з 219 до 3–5 мс. Між двома справжніми ПК її не вимірювали.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Копіювання в OnePC Plus</h3><p class="why">Файл 64 МіБ на одному ПК, МіБ/с, 22.12.</p><div id="g-copy"></div><p class="note">Надсилання нового файлу стало повільнішим: така ціна довантаження після обриву.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Мережа між машинами</h3><p class="why">Мбіт/с. Один і той самий ноутбук дав 884 і 314 у різні дні й різними програмами.</p><div id="g-net"></div><p class="note">Потрібен повтор однією програмою для всіх пар.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>AML проти JSON</h3><p class="why">На скільки відсотків менше токенів. Ранній звіт обіцяв 75–78 %.</p><div id="g-aml"></div><p class="note">Якщо передавати лише зміни у звичайному JSON, економія вже 61,5 %. Головний виграш дає дельта, а не нова мова.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Чи розуміє модель формат</h3><p class="why">Правильних відповідей із шести, Qwen3.5-2B, правильне джерело, 27.11.</p><div id="g-amlq"></div><p class="note">Шість завдань — це сигнал, а не доказ.</p></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Пам'ять контексту</h3><p class="why">Стиснення KV-кешу, Qwen2.5-Coder-3B, контекст 16 384, МіБ.</p><div id="g-kvt"></div><p class="note" style="margin-bottom:20px">Стиснення q8 зберегло всі три факти з трьох, q4 лише один.</p><h4>Повторно прочитати 1500 токенів, мс</h4><div id="g-kvr" style="margin-top:10px"></div></div>
+      <div class="slab"><span class="kind m">виміряно</span><h3>Автотести хаба на Python</h3><p class="why">Скільки перевірок пройшло в повному прогоні.</p><svg class="plot" id="g-tests" role="img" aria-label="Зростання кількості пройдених тестів хаба з 18 до 4494"></svg><p class="note">27.11 одинадцять перевірок упали, ще у 35 зламалася підготовка.</p></div>
+    </div>
+    <div class="slab"><h3>Перехід хаба на Rust у числах</h3><p class="why">Порівняти швидкість Rust і Python нічим: ані затримку, ані пам'ять старого хаба ніхто не вимірював. Є звірка поведінки та правки всередині Rust-версії.</p>
+      <div class="kv"><div><b>2 381 / 2 379</b><span>перевірок пройшли Rust і Python із 2 428, 12.12</span></div><div><b>26,9 с</b><span>перенесення 1,93 млн записів на робочому хабі</span></div><div><b>48 → 0,1 с</b><span>перший вхід до і після правки перенесення, копія даних</span></div><div><b>7,7 → 0,13 ГБ</b><span>пік пам'яті під час перенесення, там само</span></div><div><b>45,6 МБ</b><span>займає робочий хаб, разовий знімок 23.12</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="band on-ground" id="calc"><div class="in">
+  <div class="head"><h2>Порахуйте самі</h2><p>Три стенди з формулами проєкту. Це розрахунок, а не вимірювання: поруч зазначено, де він розходиться з дійсністю.</p></div>
+  <div class="stackv">
+    <div class="slab"><span class="kind c">пораховано</span><h3>Чи поміститься модель</h3><p class="why">Та сама формула, за якою хаб радить вузол. Для MacBook M5 у таблиці хаба немає рядка, тому взято загальне значення Apple, 150 ГБ/с.</p>
+      <div class="calc"><div class="ctl">
+        <label for="f-dev"><span>Машина</span><select id="f-dev"></select></label>
+        <label for="f-p"><span>Розмір моделі, млрд параметрів <output id="o-p"></output></span><input type="range" id="f-p" min="0.5" max="120" step="0.5" value="9"></label>
+        <label for="f-q"><span>Стиснення</span><select id="f-q"></select></label>
+        <label for="f-c"><span>Контекст, токенів <output id="o-c"></output></span><input type="range" id="f-c" min="2048" max="131072" step="2048" value="8192"></label>
+      </div><div class="out"><div class="verdict" id="f-out" aria-live="polite"></div><div id="g-fit"></div>
+        <div class="fml">вага = P × бітів ÷ 8 · KV = 0,012 × P × контекст ÷ 1000 · усього = вага + KV + 0,6 ГБ<br>швидкість = 0,7 × пропускна здатність ÷ (вага + 0,3 × KV)</div></div></div>
+      <div class="grid2" style="margin-top:28px"><div><h4>Швидкість: формула й вимірювання, ток/с</h4><p class="why">Смуги в логарифмічній шкалі.</p><div id="g-fs"></div></div><div><h4>Пам'ять KV: формула й журнал, МіБ</h4><p class="why">Смуги в логарифмічній шкалі.</p><div id="g-fk"></div></div></div>
+      <p class="note">Щільну модель на 9 млрд формула вгадала. Моделі з експертів (gpt-oss, Qwen4-35B) вона занижує в 3–8 разів, бо рахує всі ваги, хоча на кожен токен читається мала частина.</p></div>
+    <div class="slab"><span class="kind c">пораховано</span><h3>Три ПК як один</h3><p class="why">Швидкості машин прийнято як 1 : 0,7 : 0,4. На трьох справжніх ПК прискорення ще не вимірювали.</p>
+      <div class="calc"><div class="ctl">
+        <label for="w-work"><span>Вид роботи</span><select id="w-work"></select></label>
+        <label for="w-t"><span>Час на одному ПК, с <output id="ow-t"></output></span><input type="range" id="w-t" min="10" max="1200" step="10" value="210"></label>
+        <label for="w-s"><span>Неподільна частина, % <output id="ow-s"></output></span><input type="range" id="w-s" min="0" max="100" step="1" value="1"></label>
+        <label for="w-g"><span>Передати мережею, ГБ <output id="ow-g"></output></span><input type="range" id="w-g" min="0" max="20" step="0.1" value="0.1"></label>
+        <label for="w-n"><span>Мережа, Мбіт/с <output id="ow-n"></output></span><input type="range" id="w-n" min="50" max="2500" step="10" value="880"></label>
+      </div><div class="out"><div class="verdict" id="w-out" aria-live="polite"></div><div id="g-pc"></div><div class="fml">час = неподільна частина + подільна ÷ (1 + 0,7 + 0,4) + дані ÷ мережа</div></div></div></div>
+    <div class="slab"><span class="kind c">пораховано</span><h3>Модель, розрізана мережею</h3><p class="why">Чому важлива затримка, а не ширина каналу. Один обмін — модель розрізана один раз. 24 обміни — до експертів звертаються на кожному шарі.</p>
+      <div class="calc"><div class="ctl">
+        <label for="n-x"><span>Обмінів на токен <output id="on-x"></output></span><input type="range" id="n-x" min="0" max="48" step="1" value="1"></label>
+        <label for="n-r"><span>Затримка мережі, мс <output id="on-r"></output></span><input type="range" id="n-r" min="0.2" max="30" step="0.1" value="5.6"></label>
+        <label for="n-c"><span>Обчислення на токен, мс <output id="on-c"></output></span><input type="range" id="n-c" min="5" max="120" step="1" value="30"></label>
+      </div><div class="out"><div class="verdict" id="n-out" aria-live="polite"></div><svg class="plot" id="g-cut" role="img" aria-label="Швидкість залежно від кількості обмінів"></svg><p class="note" style="margin:0">Середня затримка між основним ПК і ноутбуком через Wi-Fi 12.12 була 5,62 мс, найгірша 27,13 мс.</p></div></div></div>
+    <div class="slab"><span class="kind c">пораховано</span><h3>Енергія на токен</h3><p class="why">Потужність RTX 3060 на стенді, поділена на швидкість, джоулів. Процесор, пам'ять і блок живлення не враховано.</p><div id="g-j"></div></div>
+  </div>
+</div></section>
+
+<section class="band on-ground" id="safety"><div class="in">
+  <div class="head"><h2>Як система захищена</h2><p>Ідея проста: ніхто не довірений наперед. Хаб перевіряє людину, вузол перевіряє хаб, програма перевіряє модель.</p></div>
+  <div class="grid3">
+    <div class="slab"><h3>Людина</h3><ul class="t"><li>Особисті облікові записи й ролі з 14.11</li><li>Пароль повторно перед небезпечною дією</li><li>17 правил вимагають і роль, і повторний пароль</li><li>Усе, що не дозволено явно, заборонено</li></ul></div>
+    <div class="slab"><h3>Машина</h3><ul class="t"><li>Обидві сторони пред'являють сертифікат</li><li>Команди підписані й діють 10 хвилин</li><li>Повтор команди відкидається</li><li>Оновлення ставиться лише з підписом випуску</li></ul></div>
+    <div class="slab"><h3>Модель</h3><ul class="t"><li>Команди зі списку дозволених</li><li>Кожен інструмент в окремому процесі</li><li>Правки роутера й Arma після схвалення</li><li>Кнопка повної зупинки</li></ul></div>
+  </div>
+  <div class="slab" style="margin-top:22px"><h3>Що знаходили й закривали</h3><div class="scroll"><table class="stack"><thead><tr><th>Коли</th><th>Перевірка</th><th>Що знайшли</th><th>Підсумок</th></tr></thead><tbody id="sf-table"></tbody></table></div></div>
+</div></section>
+
+<section class="band on-ground" id="issues"><div class="in">
+  <div class="head"><h2>Що ще не вирішено</h2><p>Стан на 23.12.2026. Натисніть на рядок, щоб побачити подробиці й запропонований крок. Серйозність і зусилля оцінив укладач атласу.</p></div>
+  <div class="slab"><div class="seg" id="is-sev" role="group" aria-label="Серйозність"></div>
+    <label for="is-proj" class="src" style="display:block;margin:0 0 5px">Проєкт</label><select class="pick" id="is-proj" style="max-width:340px;margin-bottom:16px"></select>
+    <p class="src" id="is-count" aria-live="polite" style="margin:0 0 8px"></p><div class="reg" id="is-list"></div></div>
+</div></section>
+
+<section class="band on-ground" id="asks"><div class="in">
+  <div class="head"><h2>Відкриті питання</h2><p>Код на них не відповість: це вибір напряму. Під кожним питанням записано, що підказують вимірювання.</p></div>
+  <div class="asks" id="as-list"></div>
+</div></section>
+
+<section class="band on-ground" id="plan"><div class="in">
+  <div class="head"><h2>З чого почати самому</h2><p>Маршрут для тих, хто хоче повторити: спочатку зрозуміти будову, потім спробувати на одній машині й лише згодом розширювати.</p></div>
+  <div class="plan" id="pl-list"></div>
+</div></section>
+
+<section class="band on-ground" id="terms"><div class="in">
+  <div class="head"><h2>Словник і джерела</h2><p>Коротко про терміни й про те, наскільки можна вірити числам.</p></div>
+  <dl class="gl" id="gl-list"></dl>
+  <div class="grid2" style="margin-top:26px">
+    <div class="slab"><h3>Звідки дані</h3><ul class="t"><li>Історія git одинадцяти репозиторіїв, зріз на вечір 23.12.2026</li><li>Стенд рушіїв: 61 запуск за 18–19.12.2026</li><li>Журнал Strata: 342 запити, 21–23.12.2026</li><li>Звіти й рішення всередині проєктів, журнал робочого хаба</li></ul></div>
+    <div class="slab"><h3>До чого ставитися обережно</h3><ul class="t"><li>Тести для атласу заново не запускалися: числа взято зі звітів і журналів</li><li>Події до 05.09.2026 відомі лише зі слів автора</li><li>Досліди «на двох ПК» у OnePC найчастіше йшли на одному</li><li>Витрат із розетки немає: лічильник ватів не зберігає показання</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="on-ground"><div class="in">Атлас BlackFox, зріз на 23.12.2026. Пояснення словами: <a href="https://github.com/donkon773-afk/BlackFoxAI-public/tree/main/docs/guide">навчальний матеріал на GitHub</a>.</div></footer>
+<div class="tip" id="tip" role="status"></div>
+<script>
+
+window.A = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const nf = (v, d) => {
+    const a = Math.abs(v);
+    return v.toLocaleString('uk-UA', {maximumFractionDigits: d ?? (a >= 100 ? 0 : a >= 10 ? 1 : 2)});
+  };
+  const LANG = document.documentElement.lang, MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  const date = iso => LANG === 'en' ? +iso.slice(8) + ' ' + MON[iso.slice(5, 7) - 1] : iso.slice(8) + '.' + iso.slice(5, 7);
+  const tip = $('#tip');
+  const place = (x, y) => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + 'px';
+    tip.style.top = (y + h + 24 > innerHeight ? y - h - 12 : y + 16) + 'px';
+  };
+  const show = (el, x, y) => { tip.textContent = el.dataset.tip; tip.classList.add('on'); place(x, y); };
+  const hide = () => tip.classList.remove('on');
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest?.('[data-tip]');
+    t ? show(t, e.clientX, e.clientY) : hide();
+  });
+  document.addEventListener('focusin', e => {
+    const t = e.target.closest?.('[data-tip]');
+    if (t && t.matches(':focus-visible')) { const b = t.getBoundingClientRect(); show(t, b.left, b.bottom); }
+  });
+  document.addEventListener('focusout', hide);
+  document.addEventListener('scroll', hide, {passive: true});
+  function seg(box, items, value, on) {
+    box.innerHTML = items.map(i => `<button type="button" data-v="${esc(i.v)}" aria-pressed="${i.v === value}">${esc(i.t)}</button>`).join('');
+    box.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', box).forEach(x => x.setAttribute('aria-pressed', x === b));
+      on(b.dataset.v);
+    };
+  }
+  function bars(box, rows, {unit = '', max, lw} = {}) {
+    const m = max ?? Math.max(...rows.map(r => r.v));
+    box.classList.add('rows');
+    if (lw) box.style.setProperty('--lw', lw);
+    box.innerHTML = rows.map(r => `<div class="row${r.dim ? ' dim' : ''}" tabindex="0" data-tip="${esc(r.tip ?? r.n + ': ' + nf(r.v) + ' ' + unit)}">
+      <span class="nm">${esc(r.n)}</span><span class="tr"><i style="width:${Math.max(.3, r.v / m * 100)}%;--k:var(--${r.k ?? 'c1'})"></i></span>
+      <span class="val">${esc(r.show ?? nf(r.v))}</span></div>`).join('');
+  }
+  function pairs(box, rows, {unit = '', max, a = 'c2', b = 'c1', log, lw, an = 'Було', bn = 'Стало'} = {}) {
+    const m = max ?? Math.max(...rows.flatMap(r => [r.a, r.b]));
+    const w = v => log ? Math.max(1, Math.log10(1 + v) / Math.log10(1 + m) * 100) : Math.max(.3, v / m * 100);
+    box.classList.add('rows', 'pair');
+    if (lw) box.style.setProperty('--lw', lw);
+    box.innerHTML = `<div class="legend"><span><i style="--k:var(--${a})"></i>${esc(an)}</span><span><i style="--k:var(--${b})"></i>${esc(bn)}</span></div>` +
+      rows.map(r => `<div class="row" tabindex="0" data-tip="${esc(`${r.n}\n${an}: ${r.as ?? nf(r.a)} ${unit}\n${bn}: ${r.bs ?? nf(r.b)} ${unit}${r.x ? '\n' + r.x : ''}`)}">
+      <span class="nm">${esc(r.n)}</span><span class="tr"><i style="width:${w(r.a)}%;--k:var(--${a})"></i><i class="b" style="width:${w(r.b)}%;--k:var(--${b});border-left:0"></i></span>
+      <span class="val">${esc(r.as ?? nf(r.a))}<small> → </small>${esc(r.bs ?? nf(r.b))}</span></div>`).join('');
+  }
+  const jobs = new Map();
+  const ro = new ResizeObserver(es => es.forEach(e => jobs.get(e.target)?.(Math.max(280, Math.round(e.contentRect.width)))));
+  function plot(svg, h, draw) {
+    jobs.set(svg, w => { svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = draw(w, h); });
+    ro.observe(svg);
+    return () => jobs.get(svg)(Math.max(280, Math.round(svg.getBoundingClientRect().width)));
+  }
+  const SETS = [['Помаранчевий', '#f2711c'], ['Бурштин', '#f0a31f'], ['Теракота', '#c8553a'], ['Молоко', '#f3e9da'], ['Мох', '#7d8a3c'], ['Слива', '#5b2a4a'], ['Кава', '#4a3222'], ['Ніч', '#0f0c09']];
+  const lum = hex => {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  const KEY = 'bf-atlas-ground';
+  function paint(hex, save = true) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) hex = SETS[0][1];
+    const L = lum(hex), black = (L + .05) / (lum('#17120d') + .05), cream = (lum('#f8ecdb') + .05) / (L + .05), dark = cream > black;
+    const s = document.documentElement.style;
+    s.setProperty('--ground', hex);
+    s.setProperty('--on', dark ? '#f8ecdb' : '#17120d');
+    s.setProperty('--rule', dark ? 'rgba(248,236,219,.3)' : 'rgba(23,18,13,.28)');
+    s.setProperty('--panel', L < .02 ? '#211912' : '#17120d');
+    s.setProperty('--panel2', L < .02 ? '#2e241a' : '#241b13');
+    $$('#sw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === hex.toLowerCase()));
+    $('#own').value = hex;
+    if (save) try { localStorage.setItem(KEY, hex); } catch {}
+  }
+  $('#sw').innerHTML = SETS.map(([n, c]) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('');
+  $('#sw').onclick = e => { const b = e.target.closest('button'); if (b) paint(b.dataset.c); };
+  $('#own').oninput = e => paint(e.target.value);
+  const pot = $('#pot'), pb = $('#paintbtn');
+  const toggle = v => { pot.hidden = !v; pb.setAttribute('aria-expanded', v); };
+  pb.onclick = () => toggle(pot.hidden);
+  document.addEventListener('click', e => { if (!e.target.closest('.paint')) toggle(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pot.hidden) { toggle(false); pb.focus(); } });
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch {}
+  paint(saved || SETS[0][1], false);
+  const links = $$('.bar nav a');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => {
+      const on = a.hash === '#' + e.target.id;
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      if (on) a.parentNode.scrollTo({left: a.offsetLeft - 80, behavior: 'smooth'});
+    });
+  }), {rootMargin: '-30% 0px -65% 0px'});
+  $$('section[id]').forEach(s => io.observe(s));
+  return {$, $$, esc, nf, date, seg, bars, pairs, plot};
+})();
+window.D = {
+  groups: {c1: 'Хаб і вузли', c2: 'Програми для ПК', c3: 'Робота з агентами', c4: 'Arma і AML'},
+  states: {live: 'працює', proto: 'прототип', stop: 'зупинено'},
+  projects: [
+    {id: 'hub', n: 'Хаб BlackFox', g: 'c1', s: 'live', x: 318, y: 372, big: 1, v: '3.0, Rust', since: '18.09.2026',
+      t: 'Центр системи: знає всі машини й моделі, роздає завдання та зберігає чати.',
+      k: [['180 тис.', 'рядків Rust у крейтах хаба'], ['753', 'тести пройшли 22.12'], ['195', 'правил доступу до API'], ['44', 'інструменти MCP']],
+      a: ['Один виконуваний файл без Python, інтерфейс вшито всередину', 'Сім режимів: один вузол, усі одразу, конвеєр, гібрид, консиліум, AML, Sky', 'Студія, Легіон, пам\'ять, карти, радіо та 86 вбудованих інструментів'],
+      b: ['Повна звірка з Python-версією не повторювалася після 12.12', 'Швидкість відповіді й навантаження не виміряно', 'Для macOS і Linux залишається старий агент на Python']},
+    {id: 'agent', n: 'bf-agent', g: 'c1', s: 'live', x: 150, y: 420, v: '0.2.0', since: '16.12.2026',
+      t: 'Програма на кожному ПК кластера: запускає моделі, знімає показання, виконує команди хаба.',
+      k: [['44', 'дії для хаба'], ['21,3 тис.', 'рядків Rust'], ['175', 'тестів у коді'], ['16,6 МБ', 'розмір програми']],
+      a: ['Одна програма замість трьох: вузол хаба, вузол OnePC і помічник Link', 'Підписані команди й захист від повтору', 'Перехід вузла з VPN у домашню мережу однією кнопкою'],
+      b: ['Немає версії для macOS і Linux']},
+    {id: 'desktop', n: 'BlackFox Desktop', g: 'c1', s: 'live', x: 196, y: 306, v: '1.2.3', since: '22.11.2026',
+      t: 'Окреме вікно для вебінтерфейсу хаба на Windows.',
+      k: [['1 736', 'рядків Rust'], ['28.11', 'дата встановленої збірки'], ['51 день', 'між першим і другим застосунком']],
+      a: ['Сам підключається до хаба й оновлює відкрите вікно', 'Підписані випуски'],
+      b: ['Код поки не опубліковано']},
+    {id: 'android', n: 'Хаб на Android', g: 'c1', s: 'stop', x: 826, y: 306, v: '1.0.0', since: '04.11.2026',
+      t: 'Два клієнти одного хаба: обгортка вебсторінки та окремий застосунок на Kotlin.',
+      k: [['5 384', 'рядки у версії Kotlin'], ['2', 'коміти'], ['13.11', 'остання зміна']],
+      a: ['Обгортку вшито в хаб, і вона завантажується з нього', 'Версія Kotlin вміє вісім режимів і рахує відеопам\'ять'],
+      b: ['Два застосунки робили одне й те саме', 'Код не опубліковано']},
+    {id: 'shield', n: 'Shield і Bastion', g: 'c1', s: 'live', x: 372, y: 512, v: 'у складі хаба', since: '23.09.2026',
+      t: 'Захист кластера: власний центр сертифікатів, особисті ключі вузлів, ролі людей.',
+      k: [['TLS 1.3', 'між хабом і вузлами'], ['240 000', 'кроків під час хешування пароля'], ['90 днів', 'термін ключа вузла']],
+      a: ['Обидві сторони пред\'являють сертифікат', 'Небезпечні дії вимагають пароль повторно', 'Журнал безпеки пов\'язаний ланцюжком підписів'],
+      b: ['Незалежної перевірки безпеки не було']},
+    {id: 'link', n: 'BlackFox Link', g: 'c2', s: 'live', x: 500, y: 302, v: '0.2.0-dev', since: '11.12.2026',
+      t: 'Вікно для запуску локальних моделей: вибрати модель, рушій і машину, запустити й поговорити.',
+      k: [['66,6 тис.', 'рядків Rust разом із BF-Code'], ['447', 'тестів пройшли 22.12'], ['7', 'рушіїв можна запустити'], ['0,6 мс', 'на кадр вкладки «Запуск»']],
+      a: ['Запускає llama.cpp, bfmoe, Strata та інші рушії', 'Ділить модель між двома ПК', 'Знаходить і лагодить відомі збої сервера'],
+      b: ['Ділити модель між ПК варто лише в довіреній мережі']},
+    {id: 'bfcode', n: 'BF-Code 3', g: 'c2', s: 'live', x: 500, y: 428, v: '3', since: '16.12.2026',
+      t: 'Агент-програміст на локальній моделі: читає й править код, запускає команди.',
+      k: [['22,4 тис.', 'рядків Rust'], ['68', 'проблем знайшли дві перевірки'], ['20 с', 'на лагодження коду'], ['0,20 мс', 'на кадр стрічки']],
+      a: ['Субагенти, точки повернення й фонові команди', '15 плагінів і агент для Arma 3', 'Працює без вікна, через командний рядок'],
+      b: ['Його скрипти Arma жодного разу не запускалися в грі']},
+    {id: 'bfmoe', n: 'bfmoe', g: 'c2', s: 'proto', x: 628, y: 512, v: 'у складі Link', since: '12.12.2026',
+      t: 'Власний рушій для моделей із багатьох «експертів», написаний з нуля на Rust.',
+      k: [['11 → 49', 'ток/с за один день'], ['160 зі 160', 'токенів збіглися з llama.cpp'], ['10 тис.', 'рядків Rust']],
+      a: ['Сам ділить експертів між відеокартою та процесором', 'Працює на NVIDIA без CUDA Toolkit'],
+      b: ['Повільніший за llama.cpp, особливо під час читання промпту', 'Рішення, чи продовжувати його, поки немає']},
+    {id: 'strata', n: 'Strata', g: 'c2', s: 'live', x: 500, y: 560, v: '0.1.84', since: '20.12.2026', ext: 1,
+      t: 'Сторонній рушій, на якому працює основна модель на 35 млрд параметрів.',
+      k: [['92,4', 'ток/с, медіана 313 відповідей'], ['97 %', 'експертів знайдено в кеші'], ['131 072', 'токени контексту'], ['49 с', 'завантаження з Link']],
+      a: ['Тримає частину моделі в ОЗП та на SSD', 'Запустила модель на 95 млрд параметрів'],
+      b: ['Сторонній проєкт, до випусків BlackFox не входить']},
+    {id: 'onepc', n: 'OnePC Plus', g: 'c2', s: 'live', x: 500, y: 208, v: '1.0.0+8', since: '13.12.2026',
+      t: 'Керування кількома ПК як одним: екрани, файли, команди й спільні обчислення.',
+      k: [['54 тис.', 'рядків Rust'], ['3', 'ПК зі збіркою 8'], ['199', 'тестів пройшли'], ['117–120', 'кадр/с під час показу вікна']],
+      a: ['Шифрований канал між ПК', 'Ділить роботу на незалежні частини', 'Оновлюється із сусіднього ПК за підписом'],
+      b: ['Прискорення на трьох справжніх ПК не виміряно', 'Готових збірок для завантаження поки немає']},
+    {id: 'cloud', n: 'BFCloud', g: 'c2', s: 'live', x: 668, y: 288, v: '—', since: '21.12.2026',
+      t: 'Вікно для хмарних і локальних агентів: сесії, диспетчер і ланцюжки.',
+      k: [['8 758', 'рядків Rust'], ['65', 'тестів у коді']],
+      a: ['Запускає чужі програми-агенти', 'Диспетчер вибирає виконавця за базою знань'],
+      b: ['Код поки не опубліковано', 'Перетинається з Multi-Harness']},
+    {id: 'browser', n: 'Browser', g: 'c2', s: 'proto', x: 262, y: 232, v: '0.1.0', since: '22.12.2026',
+      t: 'Власний браузер на Rust із рушієм Servo і запасним WebView2.',
+      k: [['2 557', 'рядків Rust'], ['13 хв', 'перша збірка']],
+      a: ['Присипляє вкладки за п\'ять хвилин'],
+      b: ['Немає відео, звуку й завантажень у режимі Servo', 'Код поки не опубліковано']},
+    {id: 'shade', n: 'Shade', g: 'c2', s: 'stop', x: 168, y: 158, v: '0.4.3', since: '12.12.2026',
+      t: 'Легкі диспетчер завдань, провідник і панель завдань.',
+      k: [['7 213', 'рядків Rust'], ['1 день', 'уся розробка']],
+      a: ['Пройшов шлях від 0.1.1 до 0.4.3 за 12.12'],
+      b: ['Не розвивається і не пов\'язаний з іншими']},
+    {id: 'harness', n: 'Multi-Harness', g: 'c3', s: 'live', x: 682, y: 372, big: 1, v: '0.7', since: '14.12.2026',
+      t: 'Пульт для ШІ-агентів: телефон керує, а програми на ПК виконують роботу.',
+      k: [['5', 'програм-агентів в одній кімнаті'], ['80', 'тестів пройшли 22.12'], ['0.7.1', 'публічна версія з APK']],
+      a: ['Кімнати: по черзі, паралельно або з ведучим', 'Спільна пам\'ять, завдання, артефакти й ланцюжки', 'Правки роутера лише після схвалення'],
+      b: ['Дві лінії коду: робоча на Python та окрема на Rust', 'Розрахований на власну мережу або VPN, не на відкритий інтернет']},
+    {id: 'neurolab', n: 'NeuroLab', g: 'c3', s: 'live', x: 850, y: 420, v: '1.3.1', since: '25.09.2026',
+      t: 'Диспетчерська розробки: дошка завдань, пошта агентів і облік витрат.',
+      k: [['153', 'завдання на дошці'], ['42', 'чекають на приймання'], ['300', 'запусків у журналі']],
+      a: ['Запускає агентів і рахує токени', 'Відкривається просто з хаба'],
+      b: ['Код поки не опубліковано']},
+    {id: 'remote', n: 'Antigravity Remote', g: 'c3', s: 'stop', x: 740, y: 232, v: '1.1.0', since: '20.12.2026',
+      t: 'Телефонний клієнт для Google Antigravity.',
+      k: [['9 394', 'рядки коду'], ['2 дні', 'від публікації до закриття']],
+      a: ['Опубліковано під MIT'],
+      b: ['Закрито: 21.12 вийшов офіційний застосунок Google']},
+    {id: 'twin', n: 'TwinFiles', g: 'c3', s: 'live', x: 832, y: 158, v: '—', since: '11.12.2026',
+      t: 'Двопанельний файловий менеджер між ПК і ноутбуком.',
+      k: [['1 145', 'рядків Python'], ['20', 'спроб довантаження']],
+      a: ['Перевіряє файл за контрольною сумою під час переміщення'],
+      b: ['Автотестів немає', 'Частково замінено OnePC Plus']},
+    {id: 'aml', n: 'AML', g: 'c4', s: 'stop', x: 214, y: 520, v: '2', since: '09.09.2026',
+      t: 'Компактна мова повідомлень між моделями та програмами.',
+      k: [['38–45 %', 'менше токенів, ніж у JSON'], ['75–78 %', 'обіцяв ранній звіт'], ['3 із 6', 'правильних відповідей проти 6 у JSON']],
+      a: ['Суворий конверт із терміном придатності повідомлення', 'Допомагає відсіювати помилкові чернетки'],
+      b: ['Мала модель краще розуміє JSON', 'Публічний репозиторій заморожено']},
+    {id: 'mcp', n: 'Arma3 MCP', g: 'c4', s: 'live', x: 786, y: 520, v: '—', since: '09.11.2026',
+      t: 'Інструменти Arma 3 для ШІ: пошук класів, перевірка скриптів і міст у гру.',
+      k: [['53', 'інструменти'], ['329 тис.', 'класів в індексі'], ['2 631', 'команда гри']],
+      a: ['Правки виконуються після схвалення людиною', 'Підключено до Claude Code і BF-Code'],
+      b: ['Код поки не опубліковано']},
+    {id: 'war', n: 'War Architect', g: 'c4', s: 'live', x: 600, y: 634, v: '0.2.0', since: '05.10.2026',
+      t: 'Збирає війну в Arma 3: карту, сторони, фронт, сервер і генералів на моделях.',
+      k: [['30,8 тис.', 'рядків Rust'], ['85 тис.', 'рядків скриптів SQF із шаблонами'], ['31 → 2 хв', 'сканер після переписування'], ['50', 'комітів']],
+      a: ['Єдиний застосунок на Rust із 14.12', 'Загони ведуть допоміжні клієнти на двох ПК'],
+      b: ['Останні правки ще не перевірено з гравцями']},
+    {id: 'nero', n: 'NeroAI', g: 'c4', s: 'stop', x: 400, y: 634, v: '5.0', since: '06.09.2026',
+      t: 'Історичне коріння: локальна модель командує загонами в Arma 3.',
+      k: [['543', 'запити за ніч 16–17.09'], ['98,9 %', 'успішних'], ['3', '«мозки» на різних машинах']],
+      a: ['Дав головне правило: модель пропонує, програма перевіряє'],
+      b: ['Розвиток перейшов у War Architect']},
+  ],
+  edges: [
+    ['hub', 'agent', 'підписані команди й показання'], ['desktop', 'hub', 'вікно вебінтерфейсу'], ['android', 'hub', 'вебдоступ через HTTPS'],
+    ['shield', 'hub', 'сертифікати й ролі'], ['shield', 'agent', 'особистий ключ вузла'], ['hub', 'neurolab', 'вкладка «Лабораторія»'],
+    ['hub', 'aml', 'кадри в конвеєрі й лабораторії'], ['link', 'agent', 'керування моделями на іншому ПК'], ['link', 'strata', 'запуск рушія'],
+    ['link', 'bfmoe', 'запуск рушія'], ['bfcode', 'link', 'живе всередині Link'], ['bfcode', 'strata', 'відповіді моделі'],
+    ['bfcode', 'mcp', '53 інструменти Arma'], ['harness', 'bfcode', 'запуск агента'], ['harness', 'onepc', 'запуск із розділу «Застосунки»'],
+    ['harness', 'cloud', 'запуск із розділу «Застосунки»'], ['harness', 'hub', 'запуск із розділу «Застосунки»'], ['war', 'mcp', 'спільний міст у гру'], ['war', 'onepc', 'допоміжні клієнти на двох ПК'],
+    ['nero', 'war', 'продовження лінії Arma', 1], ['nero', 'aml', 'мова з\'явилася всередині NeroAI', 1], ['nero', 'hub', 'дослід із моделлю на другій карті', 1], ['twin', 'onepc', 'передавання файлів перейшло сюди', 1],
+  ],
+  history: [
+    ['2026-08-14', 'c4', 'AI Commanders', 'Мод для Arma 3: командир загону під керуванням Qwen3-4B на GTX 1060 виконує накази гравця. За три дні вийшли версії 0.1.2–0.2.4. Файлів не знайдено, подія відома лише зі слів автора.'],
+    ['2026-09-05', 'c1', 'Перший план кластера', 'Документи «LLM-кластер V1»: незалежні моделі на різних машинах, спільна шина й ролі. Принцип «не склеювати відеокарти через мережу» дожив до сьогодні.'],
+    ['2026-09-06', 'c4', 'NeroAI 2.1.0', 'Модель працює на GTX 1060, гра на RTX 3060. Перша робоча зв\'язка двох відеокарт із різними ролями.'],
+    ['2026-09-09', 'c1', 'План розкритиковано', 'Розбір знайшов 24 зауваження й вивів: «концепція, не доведений кластер». Замість складної шини вирішили зробити простий сервер і журнал завдань.'],
+    ['2026-09-09', 'c4', 'З\'явилася мова AML', 'Специфікація 1.0.0 обіцяла сильне стиснення. За чотири дні перша чесна перевірка показала близько 40 % замість 75.'],
+    ['2026-09-18', 'c1', 'Народження хаба', 'Хаб виріс у папці іншого проєкту: розширення-перекладача для браузера.'],
+    ['2026-09-20', 'c1', 'Перший коміт хаба', '40 файлів і 12 535 рядків: шифрування, підписи й дошка завдань із ролями агентів.'],
+    ['2026-09-23', 'c1', 'Shield', 'Хаб і вузли почали перевіряти сертифікати один одного поверх VPN.'],
+    ['2026-09-25', 'c3', 'NeuroLab', 'Дошка завдань відокремилася від хаба й стала диспетчерською для агентів. Аудит і версія 1.1.0 вийшли того самого дня.'],
+    ['2026-10-01', 'c1', 'День перших вимірювань', 'Швидкий режим Sky відповів за 5,9 с, попередній план із підзавданнями тривав хвилинами. Пройшли аудит випуску й випробування AML.'],
+    ['2026-10-02', 'c1', 'Перший застосунок видалено', 'Автор залишив один вебінтерфейс. Настільний застосунок повернувся за 51 день з іншою архітектурою.'],
+    ['2026-10-10', 'c1', 'Когнітивна мережа', 'Чотири правильні відповіді з чотирьох проти трьох в однієї моделі, але в 7,6 раза довше. Наступного дня одиночна модель теж дала чотири з чотирьох.'],
+    ['2026-10-29', 'c1', 'Вхід для зовнішніх агентів', 'З\'явилися шлюз MCP і розділ «Термінал»: Claude і Codex почали працювати з хабом напряму.'],
+    ['2026-11-04', 'c1', 'Хаб сам запускає моделі', 'Завантажувач файлів GGUF, потім Студія з проєктами. Студія пройшла вісім кіл перевірок з атаками.'],
+    ['2026-11-09', 'c4', 'Arma3 MCP', 'Гра стала доступна ШІ як набір інструментів: 18 на початку, 38 за дев\'ять днів, 53 зараз.'],
+    ['2026-11-12', 'c1', 'Аудит безпеки', 'Аудит знайшов серйозну вразливість. Термінові виправлення вийшли наступного дня, а ще за день у кожного вузла з\'явився особистий ключ.'],
+    ['2026-11-15', 'c1', 'Моноліт розрізано', '13,6 тис. рядків пішли з одного файлу у 26 частин. 73 коміти за день і перші вимірювання пам\'яті контексту.'],
+    ['2026-11-22', 'c1', 'BlackFox Desktop', 'Новий настільний застосунок на Rust.'],
+    ['2026-11-27', 'c1', 'Легіон', 'Команда моделей із локальним, хмарним і змішаним шляхом. Наступного дня підрахунок забрали в моделей і віддали програмі.'],
+    ['2026-12-01', 'c1', 'Хаб 2.0', 'Інструменти, карти, радіо, мережа й майстерня: найбільше розширення функцій за всю історію.'],
+    ['2026-12-11', 'c1', 'Рішення про перехід на Rust', 'Автор вибрав чистий Rust і перемикання за один день замість поступової заміни. За першу добу перенесли близько 64 тис. рядків.'],
+    ['2026-12-11', 'c2', 'BlackFox Link', 'Починався як термінал для двох ПК на Python, близько 4 700 рядків. Наступного дня його вирішили переписати.'],
+    ['2026-12-12', 'c2', 'Рушій bfmoe', 'За день швидкість на gpt-oss-20B зросла з 11 до 49 ток/с. У llama.cpp у тих самих записах 64–69.'],
+    ['2026-12-12', 'c1', 'Rust зрівнявся з Python', 'Із 2 428 перевірок Python пройшов 2 379, Rust — 2 381.'],
+    ['2026-12-13', 'c2', 'OnePC', 'Від технічного завдання до спільного обчислення на двох ПК минув один день.'],
+    ['2026-12-14', 'c3', 'Multi-Harness 0.2.0', 'Телефон став пультом для агентів на ПК.'],
+    ['2026-12-14', 'c4', 'War Architect на Rust', 'Кілька програм стали одним застосунком за день. Звірка: 563 сценарії та 11 475 файлів збіглися байт у байт.'],
+    ['2026-12-15', 'c2', 'Кластер bfmoe', 'Модель на двох ПК: 29 ток/с проти 44 на одному. Мережа додає пам\'ять, а не швидкість.'],
+    ['2026-12-16', 'c1', 'Єдиний репозиторій', 'Хаб, Link, OnePC і Harness зібрано в один проєкт. Вирішено, що для роботи Python більше не потрібен.'],
+    ['2026-12-18', 'c1', 'Робочий хаб перейшов на Rust', 'Перемкнули за один вечір. Перенесено 1,93 млн записів журналу за 26,9 с. До Python відтоді не поверталися.'],
+    ['2026-12-19', 'c1', 'Великий стенд рушіїв', '61 запуск на одній, двох і трьох машинах. Одна RTX 3060 майже завжди швидша за кластер.'],
+    ['2026-12-20', 'c3', 'Відкриті публікації', 'Multi-Harness, OnePC Plus, Link і Antigravity Remote вийшли під ліцензією MIT.'],
+    ['2026-12-21', 'c2', 'Загадка повільного копіювання', 'Протокол OnePC звинуватили в 50-кратному сповільненні. Насправді копії 75 секунд чекали на кнопку «Дозволити» на іншому ПК.'],
+    ['2026-12-22', 'c2', 'BF-Code 3 і збірка OnePC 8', '188 змінених файлів у Link, дві незалежні перевірки коду та оновлення OnePC на трьох ПК.'],
+    ['2026-12-22', 'c1', 'Хаб відкрито під MIT', 'Вийшла публічна версія на Rust, у ній 86 вбудованих інструментів.'],
+    ['2026-12-22', 'c3', 'Antigravity Remote закрито', 'Напередодні Google випустила свій застосунок. Проєкт прожив два дні.'],
+    ['2026-12-23', 'c1', 'Агентів вузлів оновлено', 'Нову збірку агента розіслано на вузли й опубліковано того самого дня.'],
+  ],
+  path: [
+    ['Людина', 'запитання з ПК або телефона', 'Запит приходить із браузера, BlackFox Desktop або з телефона.'],
+    ['Вхід', 'роль і права', 'Хаб перевіряє сесію й роль. Для 195 правил записано, кому вони доступні; решту заборонено. Небезпечні дії просять пароль ще раз.'],
+    ['Режим', 'скільки моделей', 'Один вузол, усі вузли, конвеєр, гібрид, консиліум, лабораторія AML або хмарний помічник Sky.'],
+    ['Вибір вузла', 'де поміститься', 'Хаб оцінює вагу моделі, контекст і швидкість пам\'яті. Для моделей з експертів оцінка сильно занижена, це видно на стенді нижче.'],
+    ['Підпис', 'команда вузлу', 'Команда підписується й діє десять хвилин. Вузол відкидає чужий підпис і повтор.'],
+    ['Модель', 'відповідь', 'Агент вузла передає запит рушію: LM Studio, Ollama або llama-server. Відповідь повертається частинами.'],
+    ['Перевірка', 'підрахунок і критика', 'Арифметику перераховує програма, у консиліумі відповіді обговорюють інші моделі.'],
+    ['Пам\'ять', 'чат і журнал', 'Чат, витрата токенів і подія безпеки записуються на диск хаба.'],
+  ],
+  layers: [
+    ['Інтерфейси', 'вебсторінка хаба, BlackFox Desktop, телефон, вікна Link і OnePC Plus'],
+    ['Керування', 'хаб вирішує, хто і де працює; Multi-Harness веде агентів; NeuroLab зберігає завдання'],
+    ['Захист', 'ролі й повторний пароль, сертифікати Shield, підписи команд'],
+    ['Агенти машин', 'bf-agent для хаба, OnePC Plus для спільного робочого столу'],
+    ['Рушії моделей', 'Strata, llama.cpp, bfmoe, LM Studio, Ollama'],
+    ['Залізо', 'RTX 3060 12 ГБ, RTX 3070 8 ГБ, GTX 1060 6 ГБ, GTX 1650 Ti 4 ГБ, MacBook M5 Pro 24 ГБ'],
+  ],
+  issues: [
+    [2, 'OnePC Plus', 'Прискорення на трьох ПК не виміряно', 'Є лише розрахунок і досліди на одному ПК.', 'Провести один день випробувань на трьох ПК.', 0, 2],
+    [2, 'Хаб', 'Оцінка швидкості моделей з експертів помиляється в рази', 'Хаб рахує їх у 3–8 разів повільнішими, ніж вони є, і може відрадити від робочої моделі.', 'Читати розміри із заголовка GGUF і рахувати активних експертів.', 0, 2],
+    [2, 'Хаб', 'Повна звірка з Python не повторювалася', 'Останній спільний прогін був 12.12, пізніше перевіряли частинами.', 'Повторити на поточній збірці.', 0, 2],
+    [2, 'Хаб', 'Швидкість і навантаження не виміряно', 'Невідомі час запуску, затримка та кількість запитів за секунду.', 'Зняти базові вимірювання.', 0, 1],
+    [2, 'Хаб', 'Не було незалежної перевірки безпеки', 'Усі попередні перевірки проводили всередині проєкту.', 'Запросити зовнішнього перевіряльника. Доти не відкривати хаб в інтернет.', 0, 3],
+    [2, 'Хаб', 'Користь когнітивної мережі не доведено', 'На складному наборі мережа дала 19 із 20 проти 20 із 20 у найсильнішої моделі.', 'Великий сліпий тест або закрити напрям.', 0, 3],
+    [2, 'Хаб', 'Стиснення історії слабше за мету', 'Вийшло 9,9 % за мети 40 %.', 'Змінити метод або переглянути мету.', 0, 2],
+    [2, 'Хаб', 'Багато шляхів для однієї дії', 'У версії на Python було сім способів запитати кілька моделей.', 'Перевірити у версії на Rust і об\'єднати.', 0, 3],
+    [2, 'MacBook', 'Модель видає нісенітницю', 'Починається з першого слова, причину не знайдено.', 'Перевірити модель на самому MacBook.', 0, 2],
+    [2, 'bfmoe', 'Рушій повільніший за готові', 'Читання промпту у 2–4 рази повільніше за llama.cpp на тій самій моделі.', 'Вирішити, дослідження це чи продукт.', 0, 1],
+    [2, 'War Architect', 'Останні правки не перевірено в партії', 'Виправлено лаги, арсенал і збереження, але з гравцями їх не запускали.', 'Зіграти контрольну партію.', 0, 1],
+    [2, 'NeuroLab', '42 завдання завершено, але не прийнято', '«Зроблено» не означає «перевірено», і дошка розходиться з кодом.', 'Призначити відповідального за приймання й закрити застаріле списком.', 0, 2],
+    [2, 'Multi-Harness', 'Дві лінії коду', 'На Python є роутер і ланцюжки, на Rust панель ПК і теми.', 'Вибрати одну.', 0, 2],
+    [2, 'Мережа', 'Два різні вимірювання одного ноутбука', '884 Мбіт/с 15.12 і 314 Мбіт/с 21.12 різними програмами.', 'Повторити iperf3 для всіх пар машин.', 0, 1],
+    [1, 'OnePC Plus', 'Нове з\'єднання на кожен дрібний файл', 'Великі папки з дрібними файлами копіюються повільно.', 'Пакетне передавання.', 0, 2],
+    [1, 'Link', 'Вкладка «Рушії» малюється 22 мс', 'Інші вкладки вкладаються у 0,3–2 мс. Причину не з\'ясовано.', 'Виміряти й винести роботу з кадру.', 0, 1],
+  ],
+  asks: [
+    ['Кому потрібен кластер?', 'Одну відповідь мережа майже завжди сповільнює. Натомість різні машини можуть відповідати паралельно й тримати різні моделі.', 'Висновок із вимірювань: кластер дає паралельність і приватність, а не прискорення.'],
+    ['Карта з більшою пам\'яттю чи ще один ПК?', 'Усі великі моделі впираються у 12 ГБ відеопам\'яті. Друга машина прискорила відповідь лише одного разу: gpt-oss-20B у стисненні IQ4_NL, із 40,9 до 44,3 ток/с.', 'Висновок із вимірювань: одна карта з більшою пам\'яттю.'],
+    ['Навіщо писати власний рушій?', 'bfmoe дійшов до половини швидкості llama.cpp на генерації gpt-oss, але не на читанні промпту.', 'Висновок із вимірювань: як дослідження він корисний, для роботи кращі готові рушії.'],
+    ['Що доведе користь когнітивної мережі?', 'Зараз є дані на чотири й двадцять завдань, і переваги немає.', 'Висновок: заздалегідь призначити поріг і взяти не менше 100 завдань.'],
+    ['Чи потрібні macOS і Linux?', 'Зараз там старий агент на Python, а код для Windows пішов уперед.', 'Поки відкрито: відповідь залежить від того, хто цим користуватиметься.'],
+  ],
+  plan: [
+    ['Зрозуміти', 'що з чого складається', ['Прочитати словник унизу сторінки', 'Пройти вісім кроків запиту', 'Знайти на карті проєкт і його зв\'язки']],
+    ['Спробувати', 'одна машина й одна модель', ['Порахувати, яка модель поміститься у вашу карту', 'Встановити BlackFox Link і запустити невелику модель', 'Порівняти розрахунок зі своїм вимірюванням']],
+    ['Розширити', 'коли однієї машини замало', ['Підняти хаб і додати другий комп\'ютер', 'Роздати машинам різні моделі', 'Підключити агентів через Multi-Harness']],
+  ],
+  gloss: [
+    ['Хаб', 'головна програма, яка бачить усі машини й роздає їм роботу'],
+    ['Вузол', 'комп\'ютер у кластері, на якому стоїть агент'],
+    ['Агент', 'програма на базі моделі, яка сама виконує кроки: читає файли, запускає команди'],
+    ['Токен', 'шматочок тексту, близько трьох-чотирьох знаків; швидкість моделі рахують у токенах за секунду'],
+    ['Промпт', 'усе, що модель читає перед відповіддю'],
+    ['Квантування', 'стиснення ваг моделі: Q4 займає приблизно вдвічі менше, ніж Q8, але трохи менш точний'],
+    ['KV-кеш', 'пам\'ять моделі про прочитане; зростає разом із довжиною розмови'],
+    ['MoE, експерти', 'модель із багатьох частин, де на кожен токен працює лише мала частка'],
+    ['MCP', 'спільний спосіб дати моделі інструменти іншої програми'],
+    ['RPC', 'виклик роботи на іншому ПК мережею'],
+    ['Петля (loopback)', 'дослід, де «два ПК» імітує один; мережа при цьому не бере участі'],
+    ['mTLS', 'шифрування, за якого обидві сторони пред\'являють сертифікат'],
+    ['Медіана', 'середина ряду: половина вимірювань вища, половина нижча'],
+    ['Стенд', 'набір однакових запусків для чесного порівняння'],
+  ],
+};
+window.B = {
+  stand: [
+    ["qwen3-0.6b Q8_0", "llama.cpp CUDA12 (3060)", 236.75, 13275.9, 1.6],
+    ["qwen3-0.6b Q8_0", "llama.cpp CUDA12 ngl0 (GPU assist)", 18.67, 1147.2, 2.0],
+    ["qwen3-0.6b Q8_0", "llama.cpp Vulkan (3060)", 215.13, 10945.4, 5.6],
+    ["qwen3-0.6b Q8_0", "llama.cpp CPU", 23.93, 263.4, 1.5],
+    ["qwen3-0.6b Q8_0", "RPC: only 1060 (PC2)", 67.2, 3191.7, 7.6],
+    ["qwen3-0.6b Q8_0", "RPC: 3060 + 1060 (PC2)", 71.71, 5268.9, 3.5],
+    ["qwen3-0.6b Q8_0", "LM Studio CUDA13 gpu=max", 183.55, 9505.6, 13.5],
+    ["qwen3-0.6b Q8_0", "LM Studio CUDA13 gpu=off", 15.88, 943.2, 3.2],
+    ["qwen3-0.6b Q8_0", "Ollama (CUDA)", 247.93, 12897.0, 13.9],
+    ["qwen3-0.6b Q8_0", "3PC: only 1650 Ti", 42.76, 555.4, 50.8],
+    ["qwen3-0.6b Q8_0", "3PC: 3060 + 1650 Ti", 47.7, 2036.5, 5.0],
+    ["qwen3-0.6b Q8_0", "3PC: 3060 + 1060 + 1650 Ti (layer)", 33.5, 2254.5, 7.2],
+    ["qwen3-4b Q4_K_M", "llama.cpp CUDA12 (3060)", 86.91, 3389.8, 12.6],
+    ["qwen3-4b Q4_K_M", "llama.cpp CUDA12 ngl0 (GPU assist)", 5.59, 543.1, 11.6],
+    ["qwen3-4b Q4_K_M", "llama.cpp Vulkan (3060)", 82.6, 2767.3, 18.1],
+    ["qwen3-4b Q4_K_M", "llama.cpp CPU", 6.88, 72.7, 13.6],
+    ["qwen3-4b Q4_K_M", "RPC: only 1060 (PC2)", 31.06, 641.1, 38.5],
+    ["qwen3-4b Q4_K_M", "RPC: 3060 + 1060 (PC2)", 41.42, 1402.7, 16.6],
+    ["qwen3-4b Q4_K_M", "Ollama (CUDA)", 87.16, 3204.2, 65.3],
+    ["qwen3-4b Q4_K_M", "3PC: only 1650 Ti", 13.64, 85.4, 67.1],
+    ["qwen3-4b Q4_K_M", "3PC: 3060 + 1650 Ti", 32.81, 410.6, 21.6],
+    ["qwen3-4b Q4_K_M", "3PC: 1060 + 1650 Ti (no 3060)", 22.05, 193.2, 32.7],
+    ["qwen3-4b Q4_K_M", "3PC: 3060 + 1060 + 1650 Ti (layer)", 22.91, 419.2, 23.2],
+    ["qwen3-4b Q4_K_M", "3PC Vulkan client: 3060 + 1060 + 1650 Ti", 24.17, 425.2, 26.6],
+    ["qwen3-4b Q4_K_M", "3PC tensor-split (-sm tensor)", 1.29, 24.3, 33.8],
+    ["qwen3-4b Q4_K_M", "3PC manual -ts 12,6,4", 22.02, 400.4, 25.2],
+    ["gpt-oss-20b MXFP4", "llama.cpp CUDA12 (3060)", 45.44, 1522.8, 18.6],
+    ["gpt-oss-20b MXFP4", "llama.cpp Vulkan (3060)", 40.88, 1201.1, 18.1],
+    ["gpt-oss-20b MXFP4", "llama.cpp CPU", 6.84, 40.6, 16.7],
+    ["gpt-oss-20b MXFP4", "RPC: only 1060 (PC2)", 7.79, 42.3, 72.0],
+    ["gpt-oss-20b MXFP4", "RPC: 3060 + 1060 (PC2)", 37.95, 993.4, 42.3],
+    ["gpt-oss-20b MXFP4", "LM Studio CUDA13 auto", 19.06, 469.5, 20.1],
+    ["gpt-oss-20b MXFP4", "Ollama (CUDA)", 56.37, 1957.9, 99.6],
+    ["gpt-oss-20b MXFP4", "3PC: 3060 + 1650 Ti", 18.24, 362.3, 36.7],
+    ["gpt-oss-20b MXFP4", "3PC: 1060 + 1650 Ti (no 3060)", 4.85, 48.6, 78.5],
+    ["gpt-oss-20b MXFP4", "3PC: 3060 + 1060 + 1650 Ti (layer)", 22.31, 339.2, 48.4],
+    ["gpt-oss-20b MXFP4", "3PC Vulkan client: 3060 + 1060 + 1650 Ti", 20.91, 340.2, 50.8],
+    ["gpt-oss-20b MXFP4", "3PC tensor-split (-sm tensor)", 1.62, 29.8, 77.6],
+    ["gpt-oss-20b MXFP4", "3PC manual -ts 12,6,4", 21.73, 329.7, 51.8],
+    ["gpt-oss-20b IQ4_NL", "llama.cpp CUDA12 (3060)", 40.89, 1414.7, 17.6],
+    ["gpt-oss-20b IQ4_NL", "llama.cpp Vulkan (3060)", 35.66, 1265.5, 23.1],
+    ["gpt-oss-20b IQ4_NL", "RPC: 3060 + 1060 (PC2)", 44.25, 1024.7, 41.7],
+    ["gpt-oss-20b IQ4_NL", "LM Studio CUDA13 auto", 20.76, 560.9, 19.2],
+    ["gpt-oss-20b IQ4_NL", "llama.cpp CPU", 8.96, 49.6, 21.2],
+    ["gpt-oss-20b IQ4_NL", "RPC: only 1060 (PC2)", 8.91, 47.0, 56.4],
+    ["gpt-oss-20b IQ4_NL", "Ollama (CUDA)", 58.31, 2029.0, 17.9],
+    ["gpt-oss-20b IQ4_NL", "3PC: 3060 + 1650 Ti", 18.48, 246.8, 28.7],
+    ["gpt-oss-20b IQ4_NL", "3PC: 1060 + 1650 Ti (no 3060)", 4.49, 47.3, 72.9],
+    ["gpt-oss-20b IQ4_NL", "3PC: 3060 + 1060 + 1650 Ti (layer)", 24.0, 326.3, 50.8],
+    ["gpt-oss-20b IQ4_NL", "3PC Vulkan client: 3060 + 1060 + 1650 Ti", 22.78, 299.3, 49.3],
+    ["qwen4-35b-a3b IQ4_XS", "llama.cpp CUDA12 (3060)", 25.34, 379.2, 18.1],
+    ["qwen4-35b-a3b IQ4_XS", "LM Studio CUDA13 auto", 1.89, 15.9, 35.5],
+    ["qwen4-35b-a3b IQ4_XS", "llama.cpp Vulkan (3060)", 16.73, 248.0, 37.4],
+    ["qwen4-35b-a3b IQ4_XS", "3PC: 3060 + 1650 Ti", 3.3, 78.0, 82.5],
+  ],
+  commits: {
+    "hub": {"2026-09-20": 36, "2026-09-21": 18, "2026-09-22": 2, "2026-09-23": 1, "2026-09-24": 14, "2026-09-25": 3, "2026-09-27": 1, "2026-09-28": 2, "2026-09-30": 25, "2026-10-01": 37, "2026-10-02": 66, "2026-10-03": 17, "2026-10-05": 7, "2026-10-06": 6, "2026-10-09": 7, "2026-10-10": 26, "2026-10-11": 21, "2026-10-19": 6, "2026-10-20": 7, "2026-10-29": 7, "2026-10-30": 1, "2026-10-31": 6, "2026-11-01": 3, "2026-11-02": 14, "2026-11-04": 5, "2026-11-05": 6, "2026-11-06": 21, "2026-11-07": 3, "2026-11-08": 7, "2026-11-09": 2, "2026-11-11": 17, "2026-11-12": 12, "2026-11-13": 9, "2026-11-14": 61, "2026-11-15": 73, "2026-11-16": 2, "2026-11-17": 3, "2026-11-18": 9, "2026-11-19": 7, "2026-11-22": 1, "2026-11-23": 1, "2026-11-26": 7, "2026-11-27": 58, "2026-11-28": 34, "2026-11-29": 12, "2026-11-30": 43, "2026-12-01": 62, "2026-12-04": 23, "2026-12-07": 1, "2026-12-08": 6, "2026-12-09": 5, "2026-12-10": 4, "2026-12-11": 103, "2026-12-12": 35, "2026-12-13": 6},
+    "mono": {"2026-12-11": 96, "2026-12-12": 77, "2026-12-13": 9, "2026-12-14": 1, "2026-12-15": 3, "2026-12-16": 30, "2026-12-18": 70, "2026-12-19": 1, "2026-12-20": 4, "2026-12-21": 1, "2026-12-22": 4, "2026-12-23": 1},
+    "OnePC Plus": {"2026-12-13": 8, "2026-12-14": 9, "2026-12-15": 31, "2026-12-16": 2, "2026-12-18": 2, "2026-12-20": 7, "2026-12-22": 1},
+  },
+  strata: [[50, 1], [60, 6], [70, 26], [80, 78], [90, 154], [100, 41], [110, 7]],
+  kv: [["qwen3-0.6b Q8_0", 4096, 28.1, 448], ["qwen3-4b Q4_K_M", 4096, 187.5, 576], ["gpt-oss-20b MXFP4", 4096, 937.5, 114], ["gpt-oss-20b IQ4_NL", 4096, 937.5, 114], ["qwen4-35b-a3b IQ4_XS", 4096, 1640.6, 100], ["Qwen2.5-Coder-3B Q4_K_M", 16384, 562.5, 576]],
+  speed: [["qwen3-0.6b Q8_0", 389.9, 236.75], ["qwen3-4b Q4_K_M", 101.4, 86.91], ["gpt-oss-20b MXFP4", 13.1, 45.44], ["gpt-oss-20b IQ4_NL", 13.1, 40.89], ["qwen4-35b-a3b IQ4_XS", 3.1, 25.34], ["Qwen3.5-9B Q4_K_M (LM Studio, 27.09)", 44.0, 43.9], ["Qwen2.5-Coder-3B Q4_K_M (Vulkan, f16, 15.11)", 126.3, 80.4]],
+  joule: [["qwen3-4b Q4_K_M", "llama.cpp CUDA12 (3060)", 123.6, 1.422], ["qwen3-4b Q4_K_M", "llama.cpp Vulkan (3060)", 101.2, 1.225], ["qwen3-4b Q4_K_M", "Ollama (CUDA)", 165.3, 1.897], ["gpt-oss-20b MXFP4", "llama.cpp CUDA12 (3060)", 95.8, 2.108], ["gpt-oss-20b MXFP4", "llama.cpp Vulkan (3060)", 104.3, 2.551], ["gpt-oss-20b MXFP4", "LM Studio CUDA13 auto", 50.1, 2.629], ["gpt-oss-20b MXFP4", "Ollama (CUDA)", 125.0, 2.217], ["gpt-oss-20b IQ4_NL", "llama.cpp CUDA12 (3060)", 90.8, 2.221], ["gpt-oss-20b IQ4_NL", "llama.cpp Vulkan (3060)", 83.7, 2.347], ["gpt-oss-20b IQ4_NL", "LM Studio CUDA13 auto", 51.7, 2.49], ["gpt-oss-20b IQ4_NL", "Ollama (CUDA)", 116.8, 2.003], ["qwen4-35b-a3b IQ4_XS", "llama.cpp CUDA12 (3060)", 74.7, 2.948], ["qwen4-35b-a3b IQ4_XS", "LM Studio CUDA13 auto", 26.5, 14.021], ["qwen4-35b-a3b IQ4_XS", "llama.cpp Vulkan (3060)", 71.8, 4.292]],
+  bpw: [["Q2_K", 3.35], ["Q3_K_M", 3.9], ["IQ4_XS", 4.25], ["MXFP4", 4.25], ["Q4_K_S", 4.58], ["Q4_K_M", 4.85], ["Q5_K_M", 5.7], ["Q6_K", 6.6], ["Q8_0", 8.5], ["F16", 16]],
+};
+{
+  const {$, $$, esc} = A, P = D.projects, by = Object.fromEntries(P.map(p => [p.id, p]));
+  const HEAD = 'M120 20 330 178 500 152 670 178 880 20 912 330 968 486 742 668 500 792 258 668 32 486 88 330Z';
+  const ring = p => p.big ? 0 : p.s === 'live' ? 11 : 10;
+  const eye = (x, d) => `<path d="M${x - 62 * d} ${352} L${x + 58 * d} ${386} L${x - 34 * d} ${404} Z" fill="var(--ground)"/><circle cx="${x + 2 * d}" cy="384" r="10" fill="var(--panel)"/>`;
+  const node = p => {
+    const dy = p.big ? 66 : 32, r = ring(p);
+    const mark = p.big ? eye(p.x, p.x < 500 ? 1 : -1)
+      : p.s === 'live' ? `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--${p.g})"/>`
+      : `<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--panel)" stroke="var(--${p.g})" stroke-width="3.5"${p.s === 'stop' ? ' stroke-dasharray="5 4"' : ''}/>`;
+    return `<g class="node${p.big ? ' big' : ''}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}: ${D.states[p.s]}">
+      <circle class="hit" cx="${p.x}" cy="${p.y}" r="${p.big ? 56 : 30}"/>${mark}<text x="${p.x}" y="${p.y + dy}" text-anchor="middle">${esc(p.n)}</text></g>`;
+  };
+  $('#fox').innerHTML = `<svg viewBox="0 0 1000 800" role="group" aria-label="Карта проєктів">
+    <path d="${HEAD}" fill="var(--panel)"/>
+    <g fill="var(--panel2)"><path d="M120 20 330 178 196 262 88 330Z"/><path d="M880 20 670 178 804 262 912 330Z"/><path d="M32 486 258 668 330 560 150 470Z"/><path d="M968 486 742 668 670 560 850 470Z"/><path d="M258 668 500 792 742 668 500 700Z"/></g>
+    <path d="M462 744h76l-38 38z" fill="var(--cream)"/>
+    <g>${D.edges.map(([a, b, t, old], i) => `<line class="edge" data-i="${i}" x1="${by[a].x}" y1="${by[a].y}" x2="${by[b].x}" y2="${by[b].y}"${old ? ' stroke-dasharray="4 7"' : ''}/>`).join('')}</g>
+    ${P.map(node).join('')}</svg>`;
+  $('#foxcap').innerHTML = Object.entries(D.groups).map(([k, n]) => `<span><i class="dot" style="--k:var(--${k})"></i>${n}</span>`).join('') +
+    '<span>Суцільний кружечок працює, кільце — прототип, пунктирне кільце зупинено</span>';
+  $('#pick').innerHTML = P.map(p => `<option value="${p.id}">${esc(p.n)}</option>`).join('');
+  const box = $('#fox');
+  A.pickProject = (id, card = true) => {
+    const p = by[id]; if (!p) return;
+    const mine = D.edges.map((e, i) => [...e.slice(0, 3), e[3], i]).filter(e => e[0] === id || e[1] === id);
+    const near = new Set([id, ...mine.flatMap(e => [e[0], e[1]])]);
+    box.classList.add('sel');
+    $$('.edge', box).forEach(l => l.classList.toggle('on', mine.some(e => e[4] === +l.dataset.i)));
+    $$('.node', box).forEach(n => { n.classList.toggle('near', near.has(n.dataset.id)); n.classList.toggle('cur', n.dataset.id === id); });
+    $('#pick').value = id;
+    $('#foxinfo').innerHTML = `<div><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p></div>` + (mine.length
+      ? `<ul>${mine.map(e => `<li><b>${esc(by[e[0] === id ? e[1] : e[0]].n)}</b> — ${esc(e[2])}${e[3] ? ' (у минулому)' : ''}</li>`).join('')}</ul>`
+      : '<p>Живих зв\'язків з іншими проєктами не знайдено.</p>');
+    if (card) A.showProject?.(id);
+  };
+  box.addEventListener('click', e => { const n = e.target.closest('.node'); if (n) A.pickProject(n.dataset.id); });
+  box.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); A.pickProject(n.dataset.id); } });
+  $('#pick').addEventListener('change', e => A.pickProject(e.target.value));
+}
+{
+  const {$, $$, esc} = A, day = A.date;
+  const list = $('#hi-list'), info = $('#hi-info');
+  const showEvent = i => {
+    const [d, g, t, x] = D.history[i];
+    info.innerHTML = `<time>${day(d)}${document.documentElement.lang === 'en' ? ' ' : '.'}${d.slice(0, 4)}</time><h3 style="margin:8px 0 10px">${esc(t)}</h3><p>${esc(x)}</p><p class="src">${esc(D.groups[g])}</p>`;
+    $$('button', list).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  };
+  const drawEvents = f => {
+    const rows = D.history.map((e, i) => [e, i]).filter(([e]) => f === 'all' || e[1] === f).reverse();
+    list.innerHTML = rows.map(([[d, g, t], i]) => `<li><button type="button" data-i="${i}"><time>${day(d)}</time><i class="dot" style="--k:var(--${g})"></i><span>${esc(t)}</span></button></li>`).join('');
+    showEvent(rows[0][1]);
+  };
+  list.onclick = e => { const b = e.target.closest('button'); if (b) showEvent(+b.dataset.i); };
+  A.seg($('#hi-seg'), [{v: 'all', t: 'Усі події'}, ...Object.entries(D.groups).map(([v, t]) => ({v, t}))], 'all', drawEvents);
+  drawEvents('all');
+  $('#pr-list').innerHTML = D.projects.map(p => `<button type="button" data-id="${p.id}"><i class="dot" style="--k:var(--${p.g})"></i><b>${esc(p.n)}</b><small>${D.states[p.s]}</small></button>`).join('');
+  const links = id => {
+    const mine = D.edges.filter(e => e[0] === id || e[1] === id).map(e => [D.projects.find(p => p.id === (e[0] === id ? e[1] : e[0])), e[2], e[3]]);
+    return mine.length ? `<div class="links"><h4 style="margin-bottom:10px">Зв'язки</h4>${mine.map(([p, t, old]) => `<button type="button" data-go="${p.id}"><b>${esc(p.n)}</b> <small>${esc(t)}${old ? ', у минулому' : ''}</small></button>`).join('')}</div>` : '';
+  };
+  $('#pr-card').onclick = e => { const b = e.target.closest('[data-go]'); if (b) A.pickProject(b.dataset.go); };
+  A.showProject = id => {
+    const p = D.projects.find(x => x.id === id);
+    $$('#pr-list button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    $('#pr-card').innerHTML = `<h3>${esc(p.n)}</h3><p>${esc(p.t)}</p>
+      <p class="src" style="margin:0">Версія: ${esc(p.v)} · розпочато ${p.since} · ${D.states[p.s]}${p.ext ? ' · сторонній проєкт' : ''}</p>
+      <div class="kv">${p.k.map(([v, t]) => `<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+      <div class="two"><div><h4>Готово</h4><ul class="t">${p.a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Бракує</h4><ul class="t">${p.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` + links(id);
+  };
+  $('#pr-list').onclick = e => { const b = e.target.closest('button'); if (b) A.pickProject(b.dataset.id); };
+  A.pickProject('hub');
+  const steps = $('#st-steps');
+  steps.innerHTML = D.path.map(([n, s], i) => `<button type="button" data-i="${i}"><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join('');
+  const showStep = i => {
+    $$('button', steps).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    $('#st-info').innerHTML = `<h3>${esc(D.path[i][0])}</h3><p>${esc(D.path[i][2])}</p>`;
+  };
+  steps.onclick = e => { const b = e.target.closest('button'); if (b) showStep(+b.dataset.i); };
+  showStep(0);
+  $('#st-layers').innerHTML = D.layers.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+  $('#sf-table').innerHTML = [
+    ['25.09', 'NeuroLab, аудит', 'помилки доступу й запису', 'закрито в 1.1.0'],
+    ['01.10', 'Аудит випуску хаба', 'у разі пошкодженого сертифіката хаб переходив на відкритий зв\'язок', 'закрито'],
+    ['12.11', 'Аудит хаба', 'серйозна вразливість у правах учасників', 'закрито за два дні'],
+    ['18.12', 'Звірка Rust-хаба', 'збої під час вихідних з\'єднань і порожній облік запитів', 'закрито до перемикання'],
+    ['22.12', 'BF-Code і Link', '68 знахідок двох перевірок', 'закрито всі, крім однієї вузької'],
+  ].map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+  $$('.stack').forEach(t => { const h = $$('th', t).map(x => x.textContent); $$('tbody tr', t).forEach(r => $$('td', r).forEach((c, i) => c.dataset.l = h[i])); });
+  $('#as-list').innerHTML = D.asks.map(([q, a, r]) => `<article><h4>${esc(q)}</h4><p>${esc(a)}</p><p>${esc(r)}</p></article>`).join('');
+  $('#pl-list').innerHTML = D.plan.map(([t, w, l]) => `<div class="slab"><h3>${esc(t)}</h3><p class="why" style="margin:0">${esc(w)}</p><ol>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`).join('');
+  $('#gl-list').innerHTML = D.gloss.map(([t, x]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)}</dd></div>`).join('');
+}
+{
+  const {$, esc, nf, bars, pairs, plot} = A;
+  const DAY = 864e5, t0 = Date.UTC(2026, 8, 20), t1 = Date.UTC(2026, 11, 23), N = Math.round((t1 - t0) / DAY) + 1;
+  const iso = i => new Date(t0 + i * DAY).toISOString().slice(0, 10), dm = A.date;
+  const LANES = [['hub', 'c1', 'Перший хаб'], ['mono', 'c4', 'Єдиний репозиторій'], ['OnePC Plus', 'c2', 'OnePC Plus']];
+  plot($('#g-commits'), 544, w => {
+    const top = 110, H = [190, 172, 60], gap = 30, step = w / N, bw = Math.max(1.5, step - 2);
+    let y = 22, s = '';
+    LANES.forEach(([k, c, n], j) => {
+      const data = B.commits[k], h = H[j], base = y + h, sum = Object.values(data).reduce((a, b) => a + b, 0);
+      s += `<line class="grid" x1="0" x2="${w}" y1="${base}" y2="${base}"/>`;
+      for (let i = 0; i < N; i++) { const v = data[iso(i)]; if (v) s += `<rect x="${i * step + 1}" y="${base - v / top * 190}" width="${bw}" height="${v / top * 190}" fill="var(--${c})" rx="1"/>`; }
+      s += `<text class="lab" x="0" y="${y + 2}">${n}: ${sum}</text>`;
+      y = base + gap;
+    });
+    const end = y - gap;
+    for (let m = 9; m < 12; m++) { const x = Math.round((Date.UTC(2026, m, 1) - t0) / DAY) * step; s += `<line class="grid" x1="${x}" x2="${x}" y1="30" y2="${end}"/><text x="${x + 5}" y="${end + 18}">${['жовтень', 'листопад', 'грудень'][m - 9]}</text>`; }
+    for (let i = 0; i < N; i++) {
+      const d = iso(i), rows = LANES.filter(l => B.commits[l[0]][d]).map(l => `${l[2]}: ${B.commits[l[0]][d]}`);
+      s += `<rect class="hot" x="${i * step}" y="26" width="${step}" height="${end - 26}" data-tip="${dm(d)}\n${rows.join('\n') || 'комітів немає'}"/>`;
+    }
+    return s;
+  });
+  const grow = (el, rows, k) => bars($(el), rows.map(([n, v]) => ({n, v, k, show: nf(v, 0)})), {unit: 'тис. рядків', lw: '22%'});
+  grow('#g-py', [['21.09', 8], ['30.09', 14.5], ['11.10', 30.1], ['31.10', 36], ['13.11', 76.4], ['15.11', 102.1], ['30.11', 136.8], ['04.12', 173.7], ['12.12', 178.7]], 'c1');
+  grow('#g-rs', [['11.12 (1)', 9.2], ['11.12 (2)', 63.9], ['12.12', 122.4], ['13.12', 148.2], ['16.12', 149.4], ['18.12 ранок', 164.3], ['18.12 вечір', 179.9], ['23.12', 180]], 'c4');
+  const NAME = {
+    'llama.cpp CUDA12 (3060)': 'llama.cpp, RTX 3060', 'llama.cpp CUDA12 ngl0 (GPU assist)': 'llama.cpp, шари на процесорі',
+    'llama.cpp Vulkan (3060)': 'llama.cpp Vulkan, RTX 3060', 'llama.cpp CPU': 'llama.cpp, лише процесор', 'RPC: only 1060 (PC2)': 'Лише другий ПК, GTX 1060',
+    'RPC: 3060 + 1060 (PC2)': 'Два ПК: 3060 + 1060', 'LM Studio CUDA13 gpu=max': 'LM Studio, RTX 3060', 'LM Studio CUDA13 gpu=off': 'LM Studio, процесор', 'LM Studio CUDA13 auto': 'LM Studio, авторежим',
+    'Ollama (CUDA)': 'Ollama, RTX 3060', '3PC: only 1650 Ti': 'Лише ноутбук, GTX 1650 Ti', '3PC: 3060 + 1650 Ti': 'Два ПК: 3060 + 1650 Ti',
+    '3PC: 3060 + 1060 + 1650 Ti (layer)': 'Три ПК, ділення за шарами', '3PC: 1060 + 1650 Ti (no 3060)': 'Два слабкі ПК: 1060 + 1650 Ti',
+    '3PC Vulkan client: 3060 + 1060 + 1650 Ti': 'Три ПК, Vulkan', '3PC tensor-split (-sm tensor)': 'Три ПК, ділення тензорів', '3PC manual -ts 12,6,4': 'Три ПК, ручні частки'};
+  const kindOf = e => /3PC|RPC/.test(e) ? (/only/.test(e) ? 'c2' : 'c4') : 'c1';
+  const METRIC = {2: ['Генерація', 'ток/с'], 3: ['Читання промпту', 'ток/с'], 4: ['Завантаження', 'с']};
+  const NOTE = {
+    'gpt-oss-20b IQ4_NL': 'Єдиний випадок, де другий ПК допоміг llama.cpp: 44,3 проти 40,9 ток/с. Ollama на одній карті все одно швидша.',
+    'qwen4-35b-a3b IQ4_XS': 'Модель займає 33 ГБ і не поміщається в карту. У двох конфігураціях мережею запуск завершився збоєм.'};
+  let model = 'gpt-oss-20b MXFP4', metric = 2;
+  const stand = () => {
+    const rows = B.stand.filter(r => r[0] === model && r[metric] != null).sort((a, b) => metric === 4 ? a[4] - b[4] : b[metric] - a[metric]);
+    const box = $('#g-stand');
+    bars(box, rows.map(r => ({n: NAME[r[1]] ?? r[1], v: r[metric], k: kindOf(r[1])})), {unit: METRIC[metric][1]});
+    box.insertAdjacentHTML('afterbegin', '<div class="legend"><span><i style="--k:var(--c1)"></i>основний ПК</span><span><i style="--k:var(--c2)"></i>одна інша машина</span><span><i style="--k:var(--c4)"></i>кілька машин</span></div>');
+    $('#be-note').textContent = NOTE[model] ?? 'Кожна додана машина сповільнює відповідь: шари чекають один на одного мережею.';
+  };
+  A.seg($('#be-model'), [...new Set(B.stand.map(r => r[0]))].map(v => ({v, t: v.replace(/^qwen/, 'Qwen').replace('-35b-a3b', '-35B').replace(/(\d)b\b/g, '$1B')})), model, v => { model = v; stand(); });
+  A.seg($('#be-metric'), Object.entries(METRIC).map(([v, m]) => ({v, t: `${m[0]}, ${m[1]}`})), '2', v => { metric = +v; stand(); });
+  stand();
+  plot($('#g-strata'), 250, w => {
+    const m = 160, base = 210, step = w / B.strata.length;
+    return `<line class="grid" x1="0" x2="${w}" y1="${base}" y2="${base}"/>` + B.strata.map(([f, n], i) => {
+      const h = n / m * 180, x = i * step + 1;
+      return `<path d="M${x} ${base}v${-Math.max(1, h - 4)}q0-4 4-4h${step - 10}q4 0 4 4v${Math.max(1, h - 4)}z" fill="var(--c1)"/><text class="lab" x="${x + step / 2 - 1}" y="${base - h - 7}" text-anchor="middle">${n}</text><text x="${x + step / 2 - 1}" y="${base + 18}" text-anchor="middle">${f}–${f + 10}</text><rect class="hot" x="${i * step}" y="0" width="${step}" height="${base}" data-tip="${f}–${f + 10} ток/с\n${n} відповідей"/>`;
+    }).join('') + `<text x="0" y="${base + 37}">ток/с, над стовпцем кількість відповідей</text>`;
+  });
+  pairs($('#g-bfmoe'), [{n: 'Експерти діляться з процесором', a: 11, b: 20}, {n: 'Ядро без таблиці', a: 20, b: 35}, {n: 'Експерти шару пакетом', a: 35, b: 49}], {unit: 'ток/с', lw: '38%'});
+  pairs($('#g-split'), [{n: 'Qwen3-0.6B, навпіл', a: 182, b: 74}, {n: 'gpt-oss-20B, 5 шарів на ноутбуці', a: 44, b: 29}, {n: 'gpt-oss-20B, навпіл', a: 44, b: 9}], {unit: 'ток/с', an: 'Один ПК', bn: 'Два ПК', a: 'c1', b: 'c4', lw: '38%'});
+  bars($('#g-stream'), [{n: 'Нова програма ffmpeg на кожен кадр, 13.12', v: 4.57}, {n: 'Постійний кодувальник, 1080p, 14.12', v: 35.4}, {n: 'Постійний кодувальник, 720p, 14.12', v: 58.9}, {n: 'Захоплення Windows і NVENC, UDP, 15.12', v: 117}, {n: 'Те саме, TCP', v: 120}].map(r => ({...r, k: 'c2'})), {unit: 'кадр/с', lw: '46%'});
+  pairs($('#g-copy'), [{n: 'Між двома іншими ПК, через свій', a: 62.5, as: '60–65', b: 168}, {n: 'Між двома іншими ПК, напряму', a: 72, as: '69–75', b: 172, bs: '171–173'}, {n: 'Новий файл на інший ПК', a: 384, as: '375–393', b: 220, bs: '216–224'}, {n: 'З іншого ПК до себе', a: 700, as: '587–814', b: 826, bs: '784–868'}], {unit: 'МіБ/с', lw: '36%'});
+  bars($('#g-net'), [{n: 'Ноутбук, Wi-Fi, агент Link, 15.12', v: 884}, {n: 'Другий ПК, кабель, 21.12', v: 449.4}, {n: 'Ноутбук, Wi-Fi, PowerShell, 21.12', v: 313.7}, {n: 'MacBook через VPN, туди, 26.09', v: 52}, {n: 'MacBook через VPN, назад, 26.09', v: 33}].map(r => ({...r, k: 'c2'})), {unit: 'Мбіт/с', lw: '46%'});
+  bars($('#g-aml'), [{n: 'Обіцянка раннього звіту', v: 78, show: '75–78', k: 'c4', dim: 1, tip: 'Заявлено, не підтвердилося'}, {n: 'JSON, лише зміни, без AML', v: 61.5, k: 'c3'}, {n: 'AML: знімок стану', v: 44.3}, {n: 'AML: уся стрічка, 139 кадрів', v: 43.2}, {n: 'AML: живий обмін', v: 42.1}, {n: 'AML: еталонний набір', v: 35.6}, {n: 'AML: уся стрічка, токенізатор Qwen', v: 35.5}], {unit: '%', max: 100, lw: '46%'});
+  bars($('#g-amlq'), [{n: 'JSON', v: 6, k: 'c3'}, {n: 'AML окремою таблицею', v: 4}, {n: 'AML у рядку', v: 3}, {n: 'NAM/2', v: 3}, {n: 'Звичайний текст', v: 3, k: 'c3'}, {n: 'AML, лише числа', v: 2}], {unit: 'із 6', max: 6, lw: '40%'});
+  bars($('#g-kvt'), [{n: 'Без стиснення (f16)', v: 576}, {n: 'q8_0', v: 306}, {n: 'q4_0', v: 162}].map(r => ({...r, k: 'c2'})), {unit: 'МіБ', lw: '30%'});
+  bars($('#g-kvr'), [{n: 'Заново, холодна карта', v: 4763}, {n: 'Заново, прогріта карта', v: 750}, {n: 'Кеш з іншого ПК, 1 Гбіт/с (розрахунок)', v: 579, dim: 1}, {n: 'Після відновлення кешу', v: 20}].map(r => ({...r, k: 'c2'})), {unit: 'мс', lw: '46%'});
+  const T = [['2026-09-21', 18], ['2026-10-01', 197], ['2026-10-10', 489], ['2026-10-19', 546], ['2026-11-08', 3177], ['2026-11-11', 3390], ['2026-11-15', 3931], ['2026-11-27', 4494]];
+  plot($('#g-tests'), 270, w => {
+    const L = 44, R = 14, base = 226, a = Date.parse(T[0][0]), z = Date.parse(T.at(-1)[0]);
+    const x = d => L + (Date.parse(d) - a) / (z - a) * (w - L - R), y = v => base - v / 5000 * 200;
+    let s = [0, 1000, 2000, 3000, 4000, 5000].map(v => `<line class="grid" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v ? v / 1000 + ' тис.' : 0}</text>`).join('');
+    s += `<path d="M${T.map(([d, v]) => `${x(d)} ${y(v)}`).join('L')}" fill="none" stroke="var(--c1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s += T.map(([d, v]) => `<circle cx="${x(d)}" cy="${y(v)}" r="5" fill="var(--c1)" stroke="var(--panel)" stroke-width="2"/><circle class="hot" cx="${x(d)}" cy="${y(v)}" r="15" data-tip="${dm(d)}\nпройшло: ${nf(v, 0)}"/>`).join('');
+    return s + `<text x="${L}" y="${base + 22}">21.09</text><text x="${x('2026-10-19')}" y="${base + 22}" text-anchor="middle">19.10</text><text x="${w}" y="${base + 22}" text-anchor="end">27.11</text><text class="lab" x="${w - R}" y="${y(4494) - 13}" text-anchor="end">4 494</text>`;
+  });
+  const short = s => s.replace(/ \(LM.*\)/, '').replace(/ \(Vulkan.*\)/, '').replace(/^qwen/, 'Qwen').replace('-35b-a3b', '-35B').replace(/(\d)b\b/g, '$1B');
+  pairs($('#g-fs'), B.speed.map(([n, f, m]) => ({n: short(n), a: f, b: m, x: `вимірювання ÷ формула: ${nf(m / f)}`})), {unit: 'ток/с', log: 1, an: 'Формула', bn: 'Вимірювання', lw: '38%'});
+  pairs($('#g-fk'), B.kv.map(([n, c, f, m]) => ({n: short(n), a: f, b: m, x: `контекст ${nf(c, 0)}`})), {unit: 'МіБ', log: 1, an: 'Формула', bn: 'Вимірювання', lw: '38%'});
+  bars($('#g-j'), [...B.joule].sort((a, b) => a[3] - b[3]).map(([m, e, watt, j]) => ({n: `${short(m)}, ${(NAME[e] ?? e).split(', RTX')[0]}`, v: j, k: 'c3', tip: `${short(m)}\n${NAME[e] ?? e}\n${watt} Вт, ${nf(j)} Дж на токен`})), {unit: 'Дж', lw: '44%'});
+}
+{
+  const {$, esc, nf, bars, plot} = A;
+  const DEV = [['Основний ПК, RTX 3060 12 ГБ', 12, 32, 360], ['Ноутбук, RTX 3070 8 ГБ', 8, 32, 448], ['Другий ПК, GTX 1060 6 ГБ', 6, 16, 192], ['Ноутбук, GTX 1650 Ti 4 ГБ', 4, 16, 128], ['MacBook M5 Pro, 24 ГБ', 0, 24, 150, 1]];
+  $('#f-dev').innerHTML = DEV.map((d, i) => `<option value="${i}">${esc(d[0])}</option>`).join('');
+  $('#f-q').innerHTML = B.bpw.map(([q, b]) => `<option value="${b}"${q === 'Q4_K_M' ? ' selected' : ''}>${esc(q)} (${nf(b)} біта на вагу)</option>`).join('');
+  const estimate = (p, bpw, ctx, [, vram, ram, bw, uni]) => {
+    const weights = p * bpw / 8, kv = .012 * p * ctx / 1000, total = weights + kv + .6, budget = uni ? ram * .75 : vram;
+    const fit = total <= budget * .9 ? 'ok' : total <= budget ? 'tight' : total <= budget + ram * .8 ? 'offload' : 'no';
+    let tok = 0;
+    if (fit === 'ok' || fit === 'tight') tok = bw / Math.max(.5, weights + kv * .3) * .7;
+    else if (fit === 'offload') { const f = Math.max(.05, Math.min(.95, budget * .9 / total)); tok = 1 / (f / bw + (1 - f) / 45) / Math.max(.5, weights) * .7; }
+    return {weights, kv, total, budget, fit, tok};
+  };
+  const FIT = {ok: 'Поміщається', tight: 'Упритул', offload: 'Частина піде в ОЗП', no: 'Не поміститься'};
+  const fit = () => {
+    const p = +$('#f-p').value, c = +$('#f-c').value, dev = DEV[+$('#f-dev').value], r = estimate(p, +$('#f-q').value, c, dev);
+    $('#o-p').textContent = nf(p); $('#o-c').textContent = nf(c, 0);
+    $('#f-out').innerHTML = `${FIT[r.fit]}<small>Потрібно ${nf(r.total, 1)} ГБ, доступно ${nf(r.budget, 1)} ГБ. ${r.tok ? `Оцінка швидкості: ${nf(r.tok, 1)} ток/с.` : 'Не вистачить навіть разом з оперативною пам\'яттю.'}</small>`;
+    bars($('#g-fit'), [{n: 'Ваги', v: r.weights, k: 'c1'}, {n: 'Пам\'ять контексту (KV)', v: r.kv, k: 'c2'}, {n: 'Запас', v: .6, k: 'c3'}, {n: 'Доступна пам\'ять', v: r.budget, k: 'c4'}], {unit: 'ГБ', lw: '38%', max: Math.max(r.total, r.budget)});
+  };
+  const WORK = [['Незалежні тести', 1, .1], ['Кадри рендера', 1, .4], ['Відео', 12, 3], ['Збірка на Rust', 45, .5], ['Архіви', 20, 6], ['Одна звичайна програма', 100, 0]];
+  $('#w-work').innerHTML = WORK.map((w, i) => `<option value="${i}">${esc(w[0])}</option>`).join('');
+  const PC = [['Один ПК', 1], ['Два ПК', 1.7], ['Три ПК', 2.1]];
+  const three = () => {
+    const t = +$('#w-t').value, s = +$('#w-s').value / 100, g = +$('#w-g').value, n = +$('#w-n').value;
+    $('#ow-t').textContent = nf(t, 0); $('#ow-s').textContent = nf(s * 100, 0); $('#ow-g').textContent = nf(g, 1); $('#ow-n').textContent = nf(n, 0);
+    const net = g * 8000 / n, time = PC.map(([, w], i) => i ? t * s + t * (1 - s) / w + net : t), x = t / time[2];
+    $('#w-out').innerHTML = `${x >= 1 ? `У ${nf(x, 2)} раза швидше` : `Повільніше: ${nf(x, 2)} колишньої швидкості`}<small>${x > 1.05 ? `Замість ${nf(t, 0)} с робота займе ${nf(time[2], 0)} с, із них мережа ${nf(net, 0)} с.` : 'Ділити таку роботу не варто: мережа й неподільна частина з\'їдають виграш.'}</small>`;
+    bars($('#g-pc'), PC.map(([n], i) => ({n, v: time[i], k: ['c1', 'c2', 'c4'][i]})), {unit: 'с', lw: '26%'});
+  };
+  $('#w-work').addEventListener('change', e => { const w = WORK[+e.target.value]; $('#w-s').value = w[1]; $('#w-g').value = w[2]; three(); });
+  const rate = (x, r, c) => 1000 / (c + x * (r + .09));
+  const cutDraw = plot($('#g-cut'), 250, w => {
+    const r = +$('#n-r').value, c = +$('#n-c').value, now = +$('#n-x').value, L = 38, base = 206, top = rate(0, r, c) * 1.12;
+    const X = v => L + v / 48 * (w - L - 12), Y = v => base - v / top * 184;
+    const grid = [0, .5, 1].map(k => { const v = rate(0, r, c) * k; return `<line class="grid" x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end">${nf(v, 0)}</text>`; }).join('');
+    const line = Array.from({length: 49}, (_, i) => `${X(i)} ${Y(rate(i, r, c))}`).join('L');
+    return `${grid}<path d="M${line}" fill="none" stroke="var(--c1)" stroke-width="2.5"/><circle cx="${X(now)}" cy="${Y(rate(now, r, c))}" r="8" fill="var(--cream)" stroke="var(--panel)" stroke-width="2"/>` +
+      [0, 12, 24, 36, 48].map(v => `<text x="${X(v)}" y="${base + 20}" text-anchor="middle">${v}</text>`).join('') + `<text x="${L}" y="${base + 40}">обмінів на токен; ліворуч ток/с</text>`;
+  });
+  const cut = () => {
+    const x = +$('#n-x').value, r = +$('#n-r').value, c = +$('#n-c').value, v = rate(x, r, c);
+    $('#on-x').textContent = x; $('#on-r').textContent = nf(r, 1); $('#on-c').textContent = nf(c, 0);
+    $('#n-out').innerHTML = `${nf(v, 1)} ток/с<small>Без мережі було б ${nf(1000 / c, 1)}. Мережа займає ${nf((1 - v * c / 1000) * 100, 0)} % часу.</small>`;
+    cutDraw();
+  };
+  for (const [ids, fn] of [[['f-dev', 'f-p', 'f-q', 'f-c'], fit], [['w-t', 'w-s', 'w-g', 'w-n'], three], [['n-x', 'n-r', 'n-c'], cut]]) {
+    ids.forEach(i => $('#' + i).addEventListener('input', fn));
+    fn();
+  }
+}
+{
+  const {$, esc} = A, SEV = {3: ['h', 'терміново', '▲'], 2: ['m', 'важливо', '●'], 1: ['l', 'дрібниця', '○']};
+  const items = D.issues.map(([sev, proj, title, more, next, lost, effort]) => ({sev, proj, title, more, next, lost: !!lost, effort}));
+  function priority({sev, lost, effort}) {
+    return sev * 10 + (lost ? 5 : 0) - effort;
+  }
+  items.sort((a, b) => priority(b) - priority(a));
+  $('#fig-issues').textContent = items.length;
+  let sev = 'all';
+  const sel = $('#is-proj');
+  sel.innerHTML = '<option value="">Усі проєкти</option>' + [...new Set(items.map(i => i.proj))].sort((a, b) => a.localeCompare(b, 'uk')).map(p => `<option>${esc(p)}</option>`).join('');
+  const draw = () => {
+    const rows = items.filter(i => (sev === 'all' || i.sev === +sev) && (!sel.value || i.proj === sel.value));
+    $('#is-count').textContent = rows.length ? `Показано: ${rows.length} із ${items.length}` : 'Для цього поєднання відкритих проблем немає.';
+    $('#is-list').innerHTML = rows.map(i => `<details><summary><span class="sev ${SEV[i.sev][0]}">${SEV[i.sev][2]} ${SEV[i.sev][1]}</span><b>${esc(i.title)}</b><em>${esc(i.proj)}</em></summary><p>${esc(i.more)}</p><p><b style="color:var(--cream)">Що зробити:</b> ${esc(i.next)}</p>${i.lost ? '<p>Втраченого тут не відновити.</p>' : ''}</details>`).join('');
+  };
+  A.seg($('#is-sev'), [{v: 'all', t: 'Усі'}, {v: '2', t: '● Важливо'}, {v: '1', t: '○ Дрібниці'}], 'all', v => { sev = v; draw(); });
+  sel.addEventListener('change', draw);
+  draw();
+}
+
+</script>
+</body>
+</html>
