@@ -1,0 +1,3 @@
+# Библиотека C внутри exe: программа запускается без Visual C++ Redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

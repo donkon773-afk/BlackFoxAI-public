@@ -24,6 +24,8 @@ The atlas pages request Onest, Unbounded and JetBrains Mono (SIL OFL 1.1) from G
 
 `bf-hub.exe` and `bf-agent.exe` include open-source Rust crates under MIT, Apache-2.0, BSD, ISC, Zlib, Unicode-3.0, bzip2-1.0.6 and CDLA-Permissive-2.0 licenses. The full list and license texts are in `THIRD_PARTY_LICENSES.txt`, which must be shipped with every binary release.
 
+`BlackFoxAtlas.exe` (`atlas-app/`) has its own list: `atlas-app/THIRD_PARTY_LICENSES.txt`.
+
 ## Programs the hub can install or control
 
 llama.cpp, Gitea, JupyterLab, code-server, GraphHopper, OpenWebRX+, rtl-sdr, rtl_433, readsb, AIS-catcher, SoapyRemote, Blender, draw.io and others are not part of this repository. They are downloaded or installed separately under their own licenses.

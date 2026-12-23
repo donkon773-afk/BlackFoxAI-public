@@ -6,7 +6,7 @@ This is a learning guide. It explains how to build your own system out of home c
 
 ![BlackFox atlas: project map](images/atlas-en.png)
 
-> **Interactive version.** The same data is available in an atlas with charts and calculators. GitHub does not run such pages on its own, so download the single file and open it in a browser: [atlas.en.html](atlas/atlas.en.html).
+> **Interactive version.** The same data is available in an atlas with charts and calculators. GitHub does not run such pages on its own, so download the single file and open it in a browser: [atlas.en.html](atlas/atlas.en.html). For Windows there is also [an app with the atlas inside](../../atlas-app/README.md).
 
 ## How to read this guide
 

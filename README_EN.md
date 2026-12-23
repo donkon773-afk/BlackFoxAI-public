@@ -69,7 +69,7 @@ Taken with demo data; the interface is also available in English.
 
 ## 📚 Learning guide
 
-How the whole BlackFox ecosystem works: 21 projects, history, benchmarks, lessons and exercises with answers. Read it in [English](docs/guide/README.md) · [Ukrainian](docs/guide/README.uk.md) · [Russian](docs/guide/README.ru.md). The folder also holds an interactive atlas, one file per language.
+How the whole BlackFox ecosystem works: 21 projects, history, benchmarks, lessons and exercises with answers. Read it in [English](docs/guide/README.md) · [Ukrainian](docs/guide/README.uk.md) · [Russian](docs/guide/README.ru.md). The folder also holds an interactive atlas, one file per language. For Windows there is [an app with the atlas inside](atlas-app/README.md).
 
 ## Features
 
