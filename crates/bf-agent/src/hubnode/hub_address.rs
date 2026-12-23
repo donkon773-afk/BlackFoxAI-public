@@ -21,6 +21,13 @@ fn lan_ip(url: &str) -> Option<Ipv4Addr> {
     shield::split_url(url)?.0.parse::<Ipv4Addr>().ok().filter(Ipv4Addr::is_private)
 }
 
+/// Правило уже добавил администратор: узел из автозапуска работает без его прав и сам добавить не может. Вывод netsh
+/// переведён на язык Windows, поэтому сверяются только значения; действует ли правило, покажет проверка связи хабом.
+fn rule_ready(shown: &str, ip: Ipv4Addr, port: u16) -> bool {
+    let has = |want: &str| shown.lines().any(|l| l.split_whitespace().last() == Some(want));
+    (has(&format!("{ip}/32")) || has(&ip.to_string())) && has(&port.to_string())
+}
+
 /// Правило входа на порт агента: ровно для адреса `ip`; None — убрать.
 fn firewall(node: &HubNode, ip: Option<Ipv4Addr>) -> Result<(), String> {
     let run = |args: Vec<String>| {
@@ -41,11 +48,11 @@ fn firewall(node: &HubNode, ip: Option<Ipv4Addr>) -> Result<(), String> {
         "profile=any".into(),
         format!("remoteip={ip}"),
     ]);
-    if o.code == 0 {
+    if o.code == 0 || rule_ready(&run(vec!["show".into(), "rule".into(), format!("name={RULE}")]).out(), ip, node.port()) {
         return Ok(());
     }
     let why: String = format!("{} {}", o.out().trim(), o.err().trim()).trim().chars().take(200).collect();
-    Err(format!("правило брандмауэра для {ip} не добавлено — агенту нужны права администратора ({why})"))
+    Err(format!("правило брандмауэра для {ip} не добавлено — узлу нужны права администратора; добавьте правило «{RULE}» вручную: TCP {}, только с {ip} ({why})", node.port()))
 }
 
 fn probe(node: &HubNode, url: &str) -> Result<(), String> {
@@ -117,5 +124,23 @@ pub fn change(node: &HubNode, body: &Value) -> Value {
             node.audit(&format!("hub-node адрес хаба не сменён: {e}"));
             json!({"ok": false, "error": e})
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_ready_rule_must_match_address_and_port() {
+        let ip = "192.168.7.5".parse().unwrap();
+        let shown = |remote: &str, port: &str| {
+            format!("\r\nИмя правила:   {RULE}\r\n---\r\nУдаленный IP-адрес:   {remote}\r\nПротокол:   TCP\r\nЛокальный порт:   {port}\r\nУдаленный порт:   Любой\r\n")
+        };
+        assert!(rule_ready(&shown("192.168.7.5/32", "8766"), ip, 8766));
+        assert!(!rule_ready(&shown("192.168.7.50/32", "8766"), ip, 8766));
+        assert!(!rule_ready(&shown("192.168.7.5/24", "8766"), ip, 8766));
+        assert!(!rule_ready(&shown("192.168.7.5/32", "18766"), ip, 8766));
+        assert!(!rule_ready("Правила, соответствующие указанным условиям, не найдены.", ip, 8766));
     }
 }
